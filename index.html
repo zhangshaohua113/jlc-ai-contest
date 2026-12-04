@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>硬件流水线驾驶舱 · v0.2 局域网版</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --line:#e3e5ea;
+    --text:#24272e; --muted:#7a7f8a;
+    --teal:#0f8a68; --teal-bg:#e6f6f0;
+    --blue:#2563c4; --blue-bg:#e9f1fb;
+    --amber:#a06a08; --amber-bg:#fdf3e0;
+    --red:#c0392b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;padding:0 0 60px}
+  .topbar{background:#fff;border-bottom:1px solid var(--line);padding:14px 16px 10px;position:sticky;top:0;z-index:9}
+  .wrap{max-width:980px;margin:0 auto}
+  h1{font-size:19px;font-weight:600;display:inline-block}
+  .sub{color:var(--muted);font-size:12px;margin-top:2px}
+  nav{margin-top:8px}
+  nav a{display:inline-block;margin-right:14px;font-size:13px;color:var(--blue);text-decoration:none;padding:2px 0}
+  nav a:hover{border-bottom:1px solid var(--blue)}
+  .lannote{background:var(--amber-bg);color:var(--amber);font-size:12px;border-radius:8px;padding:8px 12px;margin:14px auto 0;max-width:980px}
+  section{max-width:980px;margin:26px auto 0;padding:0 16px}
+  h2{font-size:16px;font-weight:600;margin-bottom:10px;padding-left:10px;border-left:4px solid var(--blue)}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;margin-left:6px;vertical-align:middle}
+  .tag-ai{background:var(--teal-bg);color:var(--teal)}
+  .tag-jump{background:var(--blue-bg);color:var(--blue)}
+  .tag-wait{background:#eee;color:var(--muted)}
+  .cards{display:flex;flex-wrap:wrap;gap:10px}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:140px;flex:1;cursor:pointer}
+  .mini:hover{border-color:var(--blue)}
+  .mini b{font-size:13px}
+  .mini span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;vertical-align:top}
+  th{background:#eef1f5;font-weight:600;font-size:12px;color:#4a5060;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  input[type=text],input[type=number],select{border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:13px;font-family:inherit;background:#fff}
+  input[type=text]{width:100%}
+  .btn{display:inline-block;border:none;border-radius:7px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-ok{background:var(--teal);color:#fff}
+  .btn-plain{background:#fff;color:var(--text);border:1px solid var(--line)}
+  .btn-danger{background:#fff;color:var(--red);border:1px solid #e5b6b1;padding:5px 10px}
+  .btn-wait{background:#e8e8ea;color:#9a9ea8;cursor:not-allowed}
+  .btn-sm{padding:4px 10px;font-size:12px}
+  .station{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+  .station h3{font-size:15px;font-weight:600;margin-bottom:2px}
+  .station .desc{color:var(--muted);font-size:13px;margin-bottom:10px}
+  .row{display:flex;flex-wrap:wrap;gap:12px}
+  .col{flex:1;min-width:270px}
+  .links a{display:inline-block;margin:2px 10px 2px 0;font-size:13px;color:var(--blue);text-decoration:none;border-bottom:1px dashed #b9c9e6}
+  .links a:hover{color:#1a4a9e}
+  .chk{background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px}
+  .chk summary{cursor:pointer;font-size:13px;font-weight:600;color:#4a5060;outline:none}
+  .chk ul{list-style:none;margin-top:8px}
+  .chk li{padding:2px 0;font-size:13px}
+  .chk input{margin-right:6px;vertical-align:-2px}
+  .done-bar{font-size:12px;color:var(--muted);margin-top:8px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-size:13px}
+  .stat b{font-size:16px;margin-right:4px}
+  .calc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+  .calc h3{font-size:14px;font-weight:600;margin-bottom:8px}
+  .calc .f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+  .calc input[type=number]{width:90px}
+  .calc .out{margin-top:8px;background:var(--teal-bg);color:var(--teal);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;display:inline-block}
+  .calc .tip{font-size:12px;color:var(--muted);margin-top:6px}
+  .logline{border-bottom:1px dashed var(--line);padding:6px 2px;font-size:13px;background:var(--card)}
+  .logline .t{color:var(--muted);font-size:12px;margin-right:8px}
+  .empty{color:var(--muted);font-size:13px;padding:14px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:10px}
+  footer{max-width:980px;margin:34px auto 0;padding:12px 16px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+  .curbar{background:var(--teal-bg);border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .curbar b{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <h1>硬件流水线驾驶舱</h1><span class="tag tag-wait">v0.2 局域网版</span>
+    <div class="sub">需求 → 方案 → 选型 → 原理图 → 仿真 → 阻抗计算 → DFM 检查：AI 是调度员，专业工具是工位，完成一个登记一个</div>
+    <nav>
+      <a href="#sec-ledger">项目台账</a><a href="#sec-stations">工位面板</a><a href="#sec-log">项目日志</a><a href="#sec-tools">工具箱</a><a href="#sec-kb">知识库</a>
+    </nav>
+  </div>
+</div>
+<div class="wrap"><div class="lannote">
+  局域网访问模式：手机/其他电脑用 <b>http://电脑IP:8780</b> 打开。
+  注意：各设备的清单勾选和台账数据<b>相互独立</b>（存在各自浏览器里），正式发布到线上后才会共用云端数据。换电脑前先用台账区的「导出备份」存档。
+</div></div>
+
+<section id="sec-stats">
+  <div class="stats" id="stats"></div>
+</section>
+
+<section id="sec-ledger">
+  <h2>项目台账 <span class="tag tag-wait">localStorage 存储</span></h2>
+  <div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap">
+    <input type="text" id="newName" placeholder="新项目名称，如：RS232 扩展板" style="width:220px">
+    <button class="btn btn-primary" onclick="addProject()">+ 新建项目</button>
+    <button class="btn btn-plain" onclick="exportData()">导出备份</button>
+    <button class="btn btn-plain" onclick="document.getElementById('impFile').click()">导入恢复</button>
+    <input type="file" id="impFile" accept=".json" style="display:none" onchange="importData(this)">
+  </div>
+  <div id="ledger"></div>
+</section>
+
+<section id="sec-stations">
+  <h2>工位面板</h2>
+  <div class="curbar">
+    当前项目：<b id="curName">未选择</b>
+    <select id="curProject" onchange="curChanged()"><option value="">— 选择 —</option></select>
+    <span style="font-size:12px;color:var(--muted)">检查清单的勾选按当前项目分别保存</span>
+  </div>
+  <div class="cards" id="miniCards" style="margin-bottom:14px"></div>
+  <div id="stations"></div>
+</section>
+
+<section id="sec-log">
+  <h2>项目日志</h2>
+  <div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap">
+    <select id="logPick" style="min-width:180px"><option value="">选择项目…</option></select>
+    <input type="text" id="logText" placeholder="记录：做了什么/结论/踩坑" style="width:320px">
+    <button class="btn btn-ok btn-sm" onclick="addLog()">+ 记一条</button>
+  </div>
+  <div id="logList"></div>
+</section>
+
+<section id="sec-tools">
+  <h2>工具箱（嵌入计算器）</h2>
+  <div class="calc">
+    <h3>走线载流计算（IPC-2221）</h3>
+    <div class="f">
+      线宽 <input type="number" id="c_w" value="20"> mil
+      铜厚 <select id="c_oz"><option value="0.5">0.5 oz</option><option value="1" selected>1 oz</option><option value="2">2 oz</option></select>
+      允许温升 <input type="number" id="c_dt" value="10"> ℃
+      <select id="c_layer"><option value="0.048" selected>外层</option><option value="0.024">内层</option></select>
+      <button class="btn btn-primary btn-sm" onclick="calcCurrent()">计算</button>
+    </div>
+    <div class="out" id="c_out">—</div>
+    <div class="tip">公式 I = k·ΔT^0.44·A^0.725，A=线宽×铜厚(mil²)。结果为理论值，大电流路径请再对照 Saturn PCB / 华秋DFM 复核。</div>
+  </div>
+  <div class="calc">
+    <h3>分压电阻计算</h3>
+    <div class="f">
+      输入电压 <input type="number" id="d_vin" value="5"> V
+      R1 <input type="number" id="d_r1" value="10"> kΩ
+      R2 <input type="number" id="d_r2" value="10"> kΩ
+      <button class="btn btn-primary btn-sm" onclick="calcDivider()">计算</button>
+    </div>
+    <div class="out" id="d_out">—</div>
+    <div class="tip">Vout = Vin·R2/(R1+R2)。ADC 分压采样请核对 MCU 引脚最大输入电流与阻抗匹配建议。</div>
+  </div>
+</section>
+
+<section id="sec-kb">
+  <h2>知识库入口（阶段二供血源）</h2>
+  <div class="calc">
+    <h3>四层知识库 · 现在可用的入口</h3>
+    <div class="links">
+      <a href="https://ima.qq.com" target="_blank">ima 知识库（建「硬件库」：数据手册/公众号教程/复盘）</a>
+      <a href="https://oshwhub.com" target="_blank">立创开源广场（找参考设计/开源工程）</a>
+    </div>
+    <div class="tip" style="margin-top:8px">
+      模块卡统一格式（阶段二做成表格库）：名称 / 接口 / 保护电路 / 关键 R·C 取值及出处 / 验证状态 / 工程文件路径。<br>
+      走线规则卡：按信号类型记规则（差分阻抗、等长公差、参考层、包地、跨分割禁忌），来源标注教程原文链接。
+    </div>
+  </div>
+</section>
+
+<footer>
+  阶段一（本页）：局域网版原型，数据存各设备浏览器 localStorage，可导出备份 · 阶段二：工位 1/2 接 AI，知识库供血 · 阶段三（远期）：本地后端自动化<br>
+  详细路线见同目录《路线图.md》 · 打包发布线上等跑顺后再做 · v0.2 · 2026-12-03
+</footer>
+
+<script>
+var STATIONS=[
+ {id:1,name:"需求出方案",type:"ai",tag:"AI 内嵌 · 阶段二接入",tagCls:"tag-ai",
+  desc:"输入项目需求，AI 检索模块复用库和历史项目复盘，给出 2~3 个方案候选与取舍理由。",
+  tools:[{n:"ima 知识库",u:"https://ima.qq.com"},{n:"立创开源广场（找参考设计）",u:"https://oshwhub.com"}],
+  toolNote:"现阶段：去 ima「硬件库」提问或翻模块卡；AI 按钮阶段二接入。",
+  chkTitle:"立项检查清单",chk:["需求三要素是否写清（供电/接口/尺寸或场景）","模块库里有没有可直接复用的方案","历史项目有没有踩过同类坑","开源广场有没有同类成熟设计可参考","工期和打样周期是否冲突"]},
+ {id:2,name:"器件选型",type:"ai",tag:"AI 建议 + 商城比价",tagCls:"tag-ai",
+  desc:"AI 按方案列 BOM 候选（含替代料），人工到立创商城核对现货、价格、封装库是否有。",
+  tools:[{n:"立创商城（查现货/价格/手册）",u:"https://www.szlcsc.com"}],
+  toolNote:"AI 选型按钮阶段二接入；选型原则：优先选商城现货、有立创封装库的型号。",
+  chkTitle:"选型核对清单",chk:["每个关键器件在立创商城有现货（非期货）","封装库立创可直接用（不用自己画）","替代料已备注","关键器件数据手册已下载（入库 ima）","停产/绝版风险型号已避开"]},
+ {id:3,name:"原理图绘制",type:"jump",tag:"跳转工具",tagCls:"tag-jump",
+  desc:"在嘉立创EDA 在线版画图。画之前先过下面的清单；模块直接引用专业版的「电路模块」功能复用。",
+  tools:[{n:"嘉立创EDA 专业版（在线）",u:"https://pro.lceda.cn/editor"},{n:"标准版（在线）",u:"https://lceda.cn/editor"},{n:"开源广场参考工程",u:"https://oshwhub.com"}],
+  toolNote:"专业版支持「模块化设计」：验证过的电路做成模块，下次直接拖用。",
+  chkTitle:"画原理图前注意",chk:["电源树已规划（几路电、各路电流）","关键芯片按手册「典型应用电路」核对过","保护电路齐了：ESD/TVS/防反接/自恢复保险","预留测试点（关键电源和信号）","接口器件已做 ESD 和滤波","去耦电容按手册布局要求标齐"]},
+ {id:4,name:"仿真验证",type:"jump",tag:"跳转工具",tagCls:"tag-jump",
+  desc:"关键电路先仿真再画板：电源时序、运放增益、接口电平。嘉立创EDA 自带在线仿真，复杂模拟电路用 LTspice / TINA-TI。",
+  tools:[{n:"嘉立创EDA（编辑器内开仿真模式）",u:"https://pro.lceda.cn/editor"},{n:"LTspice（ADI 官网免费）",u:"https://www.analog.com/en/design-center/design-tools-and-calculators/ltspice-simulator.html"},{n:"TINA-TI（TI 免费仿真）",u:"https://www.ti.com/tool/TINA-TI"}],
+  toolNote:"只仿关键电路（电源/模拟前端/接口），不必全板；仿真结论记入项目日志。",
+  chkTitle:"仿真要点",chk:["只仿关键电路（电源/模拟前端/接口）","仿真模型来自厂家官网或立创商城","关键波形/数值已记录进项目日志"]},
+ {id:5,name:"阻抗走线计算",type:"jump",tag:"跳转工具 + 嵌入计算器",tagCls:"tag-jump",
+  desc:"确定叠层和特殊走线参数：差分/等长/阻抗匹配/线宽载流。计算交给专业工具，本页工具箱有快速载流估算。",
+  tools:[{n:"嘉立创阻抗/叠层计算（官方）",u:"https://www.jlc.com/portal/q7i37381.html"},{n:"华秋DFM 内置阻抗计算",u:"https://dfm.hqpcb.com/viewer"},{n:"Saturn PCB Toolkit 下载",u:"https://www.saturnpcb.com/pcb-toolkit/"}],
+  toolNote:"Polar SI9000 是业界标准（板厂都用），个人用嘉立创/华秋/Saturn 免费替代足够。",
+  chkTitle:"画 PCB 前注意",chk:["层数和板厚已定（对照嘉立创叠层模板）","需要控阻抗的网络已列清单（目标阻抗+线宽线距）","板框尺寸/安装孔/接插件位置已定","布局分区：电源/数字/模拟/接口分开","高速线（差分/时钟）路径已预想","大电流路径线宽已按载流核算（本页工具箱可估）"]},
+ {id:6,name:"DFM 检查复盘",type:"jump",tag:"跳转工具",tagCls:"tag-jump",
+  desc:"导出 Gerber 后拖进华秋DFM 在线版，查 23+ 项制造风险；下单前再核对打样参数；打板回来把踩的坑写进项目日志并回存知识库。",
+  tools:[{n:"华秋DFM 在线版（拖文件即查）",u:"https://dfm.hqpcb.com/viewer"},{n:"嘉立创下单（打样/SMT）",u:"https://www.jlc.com"},{n:"华秋PCB 下单",u:"https://www.hqpcb.com"}],
+  toolNote:"检查分数和问题清单摘录记入项目日志；复盘回存 ima。",
+  chkTitle:"DFM 与打样检查",chk:["华秋DFM 全项跑过，高危问题清零","线宽载流核对过（大电流路径）","丝印/极性标识齐全（贴片不抓瞎）","拼板/工艺边需求确认","打样参数与叠层一致（板厚/铜厚/阻焊）","BOM 和坐标文件已导出核对"]}
+];
+
+var LS_P="hw_pipeline_projects",LS_C="hw_pipeline_checks",LS_L="hw_pipeline_logs",LS_CUR="hw_pipeline_cur";
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+var projects=load(LS_P,[]);
+var checks=load(LS_C,{});
+var logs=load(LS_L,{});
+var cur=load(LS_CUR,"");
+function stageName(s){return s>=7?"已打样/复盘":("工位"+s+" "+STATIONS[s-1].name)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function getP(id){for(var i=0;i<projects.length;i++)if(String(projects[i].id)===String(id))return projects[i];return null}
+
+function renderStats(){
+  var dist=[0,0,0,0,0,0,0,0];
+  for(var i=0;i<projects.length;i++)dist[projects[i].stage]++;
+  var h='<div class="stat"><b>'+projects.length+'</b>个项目</div>';
+  for(var s=1;s<=6;s++)h+='<div class="stat"><b>'+dist[s]+'</b>'+STATIONS[s-1].name+'</div>';
+  h+='<div class="stat"><b>'+dist[7]+'</b>已打样</div>';
+  document.getElementById("stats").innerHTML=h;
+}
+
+function renderLedger(){
+  var el=document.getElementById("ledger");
+  if(!projects.length){el.innerHTML='<div class="empty">还没有项目，先在上面新建一个</div>';return}
+  var h='<table><tr><th>项目</th><th>立项日期</th><th>当前工位</th><th>进展备注</th><th>文件位置</th><th style="width:70px">操作</th></tr>';
+  for(var i=0;i<projects.length;i++){var p=projects[i];
+    h+='<tr><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.date)+'</td>'
+      +'<td><select onchange="setStage('+p.id+',this.value)">';
+    for(var s=1;s<=6;s++)h+='<option value="'+s+'"'+(p.stage===s?" selected":"")+'>工位'+s+' '+STATIONS[s-1].name+'</option>';
+    h+='<option value="7"'+(p.stage===7?" selected":"")+'>已打样/复盘</option></select></td>'
+      +'<td><input type="text" value="'+esc(p.note||"")+'" onchange="setNote('+p.id+',this.value,\'note\')"></td>'
+      +'<td><input type="text" value="'+esc(p.files||"")+'" onchange="setNote('+p.id+',this.value,\'files\')"></td>'
+      +'<td><button class="btn btn-danger btn-sm" onclick="delProject('+p.id+')">删除</button></td></tr>';
+  }
+  el.innerHTML=h+'</table>';
+}
+
+function renderMinis(){
+  var h="";
+  for(var i=0;i<STATIONS.length;i++){var s=STATIONS[i];
+    h+='<div class="mini" onclick="scrollToStation('+s.id+')"><b>'+s.id+' '+s.name+'</b><span>'+(s.type==="ai"?"AI 内嵌":"跳转工具")+'</span></div>';}
+  document.getElementById("miniCards").innerHTML=h;
+}
+
+function renderStations(){
+  var h="";
+  for(var i=0;i<STATIONS.length;i++){var s=STATIONS[i];
+    var links="";
+    for(var j=0;j<s.tools.length;j++)links+='<a href="'+s.tools[j].u+'" target="_blank">'+s.tools[j].n+'</a>';
+    var aiBtn=s.type==="ai"
+      ?'<button class="btn btn-wait" title="阶段二接入 AI 后可用">AI 出结果（阶段二接入）</button>'
+      :"";
+    h+='<div class="station" id="station'+s.id+'">'
+      +'<h3>工位'+s.id+' · '+s.name+'<span class="tag '+s.tagCls+'">'+s.tag+'</span></h3>'
+      +'<div class="desc">'+s.desc+'</div>'
+      +'<div class="row">'
+      +'<div class="col"><div class="links">'+links+'</div>'
+      +'<div style="font-size:12px;color:var(--muted);margin-top:4px">'+s.toolNote+'</div>'
+      +'<div style="margin-top:8px">'+aiBtn
+      +'<button class="btn btn-ok btn-sm" onclick="finish('+s.id+')">当前项目此工位完成</button></div></div>'
+      +'<div class="col"><details class="chk" '+(s.id===3?"open":"")+'><summary>'+s.chkTitle+'（按当前项目保存）</summary><ul id="chk'+s.id+'"></ul></details></div>'
+      +'</div><div class="done-bar" id="donebar'+s.id+'"></div></div>';
+  }
+  document.getElementById("stations").innerHTML=h;
+  renderAllChecks();
+}
+
+function renderChecks(sid){
+  var s=STATIONS[sid-1];
+  var done=(cur&&checks[cur]&&checks[cur]["s"+sid])||[];
+  var h="";
+  for(var i=0;i<s.chk.length;i++){
+    var on=done.indexOf(i)>=0;
+    h+='<li><input type="checkbox" '+(on?"checked":"")+' onchange="toggleCheck('+sid+','+i+',this.checked)">'+esc(s.chk[i])+'</li>';
+  }
+  document.getElementById("chk"+sid).innerHTML=h;
+  var bar=document.getElementById("donebar"+sid);
+  var p=cur?getP(cur):null;
+  bar.textContent=p?("「"+p.name+"」已勾 "+done.length+" / "+s.chk.length+" 项 · 当前："+stageName(p.stage)):"提示：先在上方选择「当前项目」";
+}
+
+function toggleCheck(sid,idx,on){
+  if(!cur){alert("请先选择「当前项目」");renderChecks(sid);return}
+  if(!checks[cur])checks[cur]={};
+  if(!checks[cur]["s"+sid])checks[cur]["s"+sid]=[];
+  var arr=checks[cur]["s"+sid];
+  var p=arr.indexOf(idx);
+  if(on&&p<0)arr.push(idx);
+  if(!on&&p>=0)arr.splice(p,1);
+  save(LS_C,checks);
+  renderChecks(sid);
+}
+
+function curChanged(){
+  cur=document.getElementById("curProject").value;
+  save(LS_CUR,cur);
+  var p=cur?getP(cur):null;
+  document.getElementById("curName").textContent=p?p.name:"未选择";
+  renderAllChecks();
+}
+
+function fillCurPicker(){
+  var sel=document.getElementById("curProject");
+  var h='<option value="">— 选择 —</option>';
+  for(var j=0;j<projects.length;j++)h+='<option value="'+projects[j].id+'"'+(String(projects[j].id)===String(cur)?" selected":"")+'>'+esc(projects[j].name)+'</option>';
+  sel.innerHTML=h;
+  var p=cur?getP(cur):null;
+  document.getElementById("curName").textContent=p?p.name:"未选择";
+}
+
+function addProject(){
+  var inp=document.getElementById("newName");
+  var name=(inp.value||"").trim();
+  if(!name){alert("先填项目名");return}
+  var d=new Date();
+  var ds=d.getFullYear()+"-"+(d.getMonth()+1<10?"0":"")+(d.getMonth()+1)+"-"+(d.getDate()<10?"0":"")+d.getDate();
+  projects.push({id:Date.now(),name:name,date:ds,stage:1,note:"",files:""});
+  save(LS_P,projects);
+  inp.value="";
+  renderLedger();fillCurPicker();fillLogPick();renderStats();
+}
+
+function delProject(id){
+  if(!confirm("确定删除该项目？台账、清单勾选、日志都会清除"))return;
+  projects=projects.filter(function(p){return String(p.id)!==String(id)});
+  delete checks[id];delete logs[id];
+  if(String(cur)===String(id)){cur="";save(LS_CUR,cur)}
+  save(LS_P,projects);save(LS_C,checks);save(LS_L,logs);
+  renderLedger();fillCurPicker();fillLogPick();renderAllChecks();renderLog();renderStats();
+}
+
+function setStage(id,v){var p=getP(id);if(p)p.stage=+v;save(LS_P,projects);renderStats()}
+function setNote(id,v,f){var p=getP(id);if(p)p[f]=v;save(LS_P,projects)}
+
+function finish(sid){
+  if(!cur){alert("请先选择「当前项目」");return}
+  var p=getP(cur);
+  var next=sid<6?sid+1:7;
+  p.stage=next;save(LS_P,projects);
+  addLogEntry(cur,"完成工位"+sid+"「"+STATIONS[sid-1].name+"」→ "+stageName(next));
+  renderLedger();renderStats();renderChecks(sid);
+}
+
+function nowStr(){var d=new Date();return (d.getMonth()+1)+"-"+(d.getDate()<10?"0":"")+d.getDate()+" "+(d.getHours()<10?"0":"")+d.getHours()+":"+(d.getMinutes()<10?"0":"")+d.getMinutes()}
+
+function fillLogPick(){
+  var sel=document.getElementById("logPick");
+  var cv=sel.value;
+  var h='<option value="">选择项目…</option>';
+  for(var j=0;j<projects.length;j++)h+='<option value="'+projects[j].id+'"'+(String(projects[j].id)===cv?" selected":"")+'>'+esc(projects[j].name)+'</option>';
+  sel.innerHTML=h;
+}
+function addLog(){var sel=document.getElementById("logPick");var t=document.getElementById("logText").value.trim();
+  if(!sel.value){alert("先选项目");return}
+  if(!t){alert("先填日志内容");return}
+  addLogEntry(sel.value,t);document.getElementById("logText").value="";}
+function addLogEntry(pid,txt){
+  if(!logs[pid])logs[pid]=[];
+  logs[pid].unshift({t:nowStr(),txt:txt});
+  save(LS_L,logs);renderLog();
+}
+function renderLog(){
+  var sel=document.getElementById("logPick");
+  var el=document.getElementById("logList");
+  if(!sel.value){el.innerHTML='<div class="empty">选择项目后查看/记录日志</div>';return}
+  var arr=logs[sel.value]||[];
+  if(!arr.length){el.innerHTML='<div class="empty">该项目还没有日志</div>';return}
+  var h="";
+  for(var i=0;i<arr.length;i++)h+='<div class="logline"><span class="t">'+esc(arr[i].t)+'</span>'+esc(arr[i].txt)+'</div>';
+  el.innerHTML=h;
+}
+
+function calcCurrent(){
+  var w=+document.getElementById("c_w").value, oz=+document.getElementById("c_oz").value;
+  var dt=+document.getElementById("c_dt").value, k=+document.getElementById("c_layer").value;
+  if(!(w>0&&dt>0)){document.getElementById("c_out").textContent="参数无效";return}
+  var t=oz*1.37, A=w*t, I=k*Math.pow(dt,0.44)*Math.pow(A,0.725);
+  document.getElementById("c_out").textContent="约 "+I.toFixed(2)+" A（"+(k>0.03?"外层":"内层")+"，"+w+"mil/"+oz+"oz，ΔT="+dt+"℃）";
+}
+function calcDivider(){
+  var vin=+document.getElementById("d_vin").value, r1=+document.getElementById("d_r1").value, r2=+document.getElementById("d_r2").value;
+  if(!(r1>0&&r2>0)){document.getElementById("d_out").textContent="参数无效";return}
+  var vo=vin*r2/(r1+r2), i=vin/(r1+r2);
+  document.getElementById("d_out").textContent="Vout ≈ "+vo.toFixed(3)+" V · 分压电流 ≈ "+(i*1000).toFixed(2)+" mA";
+}
+
+function exportData(){
+  var blob=new Blob([JSON.stringify({projects:projects,checks:checks,logs:logs,exported:nowStr()},null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="驾驶舱备份_"+nowStr().replace(/[ :]/g,"-")+".json";
+  a.click();
+}
+function importData(inp){
+  var f=inp.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var d=JSON.parse(r.result);
+      if(!d.projects)throw 0;
+      if(!confirm("导入将覆盖当前全部数据（"+d.projects.length+" 个项目），确定？"))return;
+      projects=d.projects||[];checks=d.checks||{};logs=d.logs||{};
+      save(LS_P,projects);save(LS_C,checks);save(LS_L,logs);
+      renderLedger();fillCurPicker();fillLogPick();renderAllChecks();renderLog();renderStats();
+      alert("导入完成");
+    }catch(e){alert("文件格式不对，导入失败")}
+  };
+  r.readAsText(f);inp.value="";
+}
+
+function renderAllChecks(){for(var i=0;i<STATIONS.length;i++)renderChecks(STATIONS[i].id)}
+function scrollToStation(id){var el=document.getElementById("station"+id);if(el)el.scrollIntoView({behavior:"smooth"})}
+
+renderStats();renderLedger();renderMinis();renderStations();fillCurPicker();fillLogPick();renderLog();
+</script>
+</body>
+</html>
