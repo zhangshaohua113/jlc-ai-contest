@@ -54,9 +54,10 @@ node eda-bridge/scripts/check_sch.mjs
 | NET_EXTRA | 网络里多出期望没有的成员 | warn | `expect/nets.json` 对比 |
 | SINGLE_PIN | 一个网络只连了 1 个引脚（孤立符号/残留飞线） | warn | 网表 |
 | OVERLAP | 两个元件引脚包围盒相交 | error | Source 引脚坐标 |
+| OVERLAP_BODY | 编辑器内置的元件本体轮廓重叠 | error | `sch_Document.checkComponentOverlaps` |
 | PIN_COLLIDE | 两个引脚落在同一坐标但网络不同（隐性短路） | error | Source 引脚坐标 + 网表 |
 | GRID | 元件坐标不在 50mil 栅格 | warn | Source 坐标 |
-| DRC | `eda.sch_Drc.check()` 返回 false | error | 编辑器 DRC |
+| DRC_* | 编辑器 DRC 逐条明细，规则名后缀即 DRC 规则 | error / warn | `sch_Drc.check(true,false,true)` |
 
 ## 五、期望网表（验收基准）
 
@@ -69,8 +70,11 @@ node eda-bridge/scripts/check_sch.mjs
 ## 六、已知限制
 
 - **元件本体轮廓拿不到**：Source API 只给引脚坐标，OVERLAP 用引脚包围盒近似，元件体比引脚大，相邻但不重叠的元件可能漏判/误判。真正确认要看导出的 PNG。
-- **netflag / netport 无法按数据读朝向**：Source 侧只有 `addNetFlag` / `removeNetFlag`，没有读取接口；GND 朝下、电源朝上只能靠 PNG 肉眼确认。
-- **DRC 只有布尔**：`sch_Drc.check()` 不返回明细，`error` 时要让用户打开 DRC 面板看具体条目。
+- **netflag / netport 读取**：Source 侧没有读取接口，但 `sch_Document.getElementsInRegion({region:{minX,minY,maxX,maxY}, schematicName, pageName})`
+  能列出区域内全部图元（含 `NetFlag` 的坐标/朝向、`Wire` 的折线、`NetLabel`、`Component`），删改前先用它取 `primitiveId`。
+- **DRC 必须用明细模式**：无参 `sch_Drc.check()` 返回布尔，且 `strict` 下 **warning 也算不通过**，
+  会让人误判为「有 error」。正确用法是 `check(true, false, true)` 拿条目数组，按 `type`
+  区分 `warn` / `error`。本项目当前 5 条全是 warn（4 个 GND 不在栅格 + R3 物料匹配码）。
 - 校验器是**只读**的：它只调 `getNetlistFile` / `sch_SourcePrimitiveComponent.get` / `sch_Drc.check` / `getPngFile` 四个读接口。
 
 ## 七、脚本与数据位置

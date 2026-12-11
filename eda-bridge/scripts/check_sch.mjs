@@ -99,6 +99,14 @@ function analyze(snap) {
     }
   }
 
+  // ---- 规则 4b：编辑器内置的元件本体级重叠（比引脚包围盒准）----
+  if (snap.builtinOverlaps && snap.builtinOverlaps.list && snap.builtinOverlaps.list.length) {
+    for (const o of snap.builtinOverlaps.list) {
+      const names = (o.primitives || o.components || []).map((p) => p.name || p.primitiveId).join(' × ');
+      add('error', 'OVERLAP_BODY', `元件本体重叠：${names || JSON.stringify(o)}`);
+    }
+  }
+
   // ---- 规则 5：两个元件的引脚落在同一坐标但网络不同（隐性短路）----
   const pinAt = new Map();
   for (const c of comps) {
@@ -124,9 +132,17 @@ function analyze(snap) {
     }
   }
 
-  // ---- 规则 7：DRC ----
-  if (snap.drc === false) add('error', 'DRC', 'sch_Drc.check() 返回 false：DRC 面板仍有报错，需人工查看');
-  else if (typeof snap.drc === 'string') add('warn', 'DRC', `DRC 接口异常：${snap.drc}`);
+  // ---- 规则 7：DRC 明细（error/warn 分开报，warning 不再一票否决）----
+  const drc = snap.drc || {};
+  if (drc.error) {
+    add('warn', 'DRC', `DRC 接口异常：${drc.error}`);
+  } else {
+    for (const v of drc.items || []) {
+      const who = (v.primitives || []).map((p) => p.name || p.primitiveId).join(' ');
+      const level = v.type === 'warn' ? 'warn' : 'error';
+      add(level, `DRC_${v.rule || 'UNKNOWN'}`, `${who || '（无图元信息）'}${v.description ? ' — ' + v.description : ''}`);
+    }
+  }
 
   const summary = {
     project: snap.identity ? snap.identity.projectName : '',
@@ -189,7 +205,11 @@ const main = async () => {
 
   console.log(`\n=== 原理图校验报告 ===`);
   console.log(`工程 ${report.summary.project} / 图页 ${report.summary.page}`);
-  console.log(`元件 ${report.summary.components} · 网络 ${report.summary.nets} · DRC ${JSON.stringify(snap.drc)}`);
+  const drcItems = (snap.drc && snap.drc.items) || [];
+  const drcErr = drcItems.filter((v) => v.type !== 'warn').length;
+  const drcWarn = drcItems.filter((v) => v.type === 'warn').length;
+  const gate = snap.drc ? snap.drc.gate : null;
+  console.log(`元件 ${report.summary.components} · 网络 ${report.summary.nets} · DRC error ${drcErr} / warn ${drcWarn} · 门禁 ${gate === true ? '通过' : gate === false ? '不通过（strict 含 warning）' : '未知'}`);
   console.log(`error ${report.summary.errors} · warn ${report.summary.warnings}\n`);
   if (report.issues.length === 0) console.log('✅ 未发现问题');
   else for (const i of report.issues) console.log(`[${i.level.toUpperCase()}] ${i.rule}: ${i.detail}`);

@@ -69,8 +69,25 @@ for (const c of components) {
   }
 }
 
-let drc = null;
-try { drc = await eda.sch_Drc.check(); } catch (e) { drc = 'ERR:' + String(e && e.message || e); }
+// DRC：check(strict, userInterface, includeVerboseError)
+// 无参调用只返回布尔，且 strict 下 warning 也算不通过 → 必须用明细模式
+let drc = { gate: null, items: [], error: null };
+try {
+  const items = await eda.sch_Drc.check(true, false, true);
+  drc.items = Array.isArray(items) ? items : [];
+  drc.gate = await eda.sch_Drc.check(true, false, false);
+} catch (e) {
+  drc.error = String(e && e.message || e);
+}
 
-return { identity, pageName: page.name, pageSize, drc, components, nets, errors };
+// 编辑器内置的元件本体级重叠检查（比引脚包围盒准确）
+let builtinOverlaps = null;
+try {
+  const r = await eda.sch_Document.checkComponentOverlaps();
+  builtinOverlaps = { checked: r.checkedCount, list: r.overlaps || [], unchecked: r.uncheckedComponents || [] };
+} catch (e) {
+  builtinOverlaps = { error: String(e && e.message || e) };
+}
+
+return { identity, pageName: page.name, pageSize, drc, builtinOverlaps, components, nets, errors };
 `;
