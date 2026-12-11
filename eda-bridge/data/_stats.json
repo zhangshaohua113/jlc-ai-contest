@@ -1,0 +1,1141 @@
+{
+  "pages": [
+    {
+      "index": 1,
+      "name": "RK3588_POWER",
+      "all": 158,
+      "parts": 73,
+      "nonPart": 85,
+      "prefix": {
+        "C": 68,
+        "U": 5
+      },
+      "xRange": [
+        470,
+        1955
+      ],
+      "yRange": [
+        425,
+        1455
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.521,
+      "align5": 1
+    },
+    {
+      "index": 2,
+      "name": "RK3588_OSC/PLL/PMUIO1/2",
+      "all": 52,
+      "parts": 27,
+      "nonPart": 25,
+      "prefix": {
+        "X": 1,
+        "R": 11,
+        "C": 13,
+        "U": 2
+      },
+      "xRange": [
+        535,
+        1790
+      ],
+      "yRange": [
+        191,
+        1425
+      ],
+      "gcdX": 1,
+      "gcdY": 1,
+      "align10": 0.556,
+      "align5": 0.963
+    },
+    {
+      "index": 3,
+      "name": "RK3588_DDR",
+      "all": 100,
+      "parts": 37,
+      "nonPart": 63,
+      "prefix": {
+        "R": 4,
+        "C": 31,
+        "U": 2
+      },
+      "xRange": [
+        315,
+        1970
+      ],
+      "yRange": [
+        230,
+        1300
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.486,
+      "align5": 1
+    },
+    {
+      "index": 4,
+      "name": "RK3588_TYPEC/DP",
+      "all": 26,
+      "parts": 11,
+      "nonPart": 15,
+      "prefix": {
+        "C": 8,
+        "R": 2,
+        "U": 1
+      },
+      "xRange": [
+        660,
+        995
+      ],
+      "yRange": [
+        690,
+        1235
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.818,
+      "align5": 1
+    },
+    {
+      "index": 5,
+      "name": "RK3588_USB2.0_HOST/OTG",
+      "all": 19,
+      "parts": 8,
+      "nonPart": 11,
+      "prefix": {
+        "R": 4,
+        "C": 3,
+        "U": 1
+      },
+      "xRange": [
+        795,
+        1150
+      ],
+      "yRange": [
+        665,
+        1350
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.875,
+      "align5": 1
+    },
+    {
+      "index": 6,
+      "name": "RK3588_SARADC/OTP",
+      "all": 34,
+      "parts": 19,
+      "nonPart": 15,
+      "prefix": {
+        "C": 9,
+        "R": 9,
+        "U": 1
+      },
+      "xRange": [
+        375,
+        1665
+      ],
+      "yRange": [
+        615,
+        1300
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.474,
+      "align5": 1
+    },
+    {
+      "index": 7,
+      "name": "RK3588_MIPI_D/C_PHY0/1",
+      "all": 27,
+      "parts": 11,
+      "nonPart": 16,
+      "prefix": {
+        "C": 9,
+        "U": 2
+      },
+      "xRange": [
+        630,
+        1900
+      ],
+      "yRange": [
+        645,
+        1040
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.545,
+      "align5": 1
+    },
+    {
+      "index": 8,
+      "name": "RK3588_MIPI_DPHY_CSI_RX_PHY",
+      "all": 16,
+      "parts": 6,
+      "nonPart": 10,
+      "prefix": {
+        "C": 5,
+        "U": 1
+      },
+      "xRange": [
+        565,
+        840
+      ],
+      "yRange": [
+        660,
+        1055
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.167,
+      "align5": 1
+    },
+    {
+      "index": 9,
+      "name": "RK3588_HDMI2.1_TX/HDMI2.0_RX",
+      "all": 47,
+      "parts": 21,
+      "nonPart": 26,
+      "prefix": {
+        "R": 3,
+        "C": 16,
+        "U": 2
+      },
+      "xRange": [
+        645,
+        1845
+      ],
+      "yRange": [
+        555,
+        1155
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.381,
+      "align5": 1
+    },
+    {
+      "index": 10,
+      "name": "RK3588_PCIE20/30",
+      "all": 45,
+      "parts": 18,
+      "nonPart": 27,
+      "prefix": {
+        "C": 14,
+        "R": 2,
+        "U": 2
+      },
+      "xRange": [
+        415,
+        1845
+      ],
+      "yRange": [
+        635,
+        1175
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.333,
+      "align5": 1
+    },
+    {
+      "index": 11,
+      "name": "RK3588_VCCIO1/3",
+      "all": 23,
+      "parts": 16,
+      "nonPart": 7,
+      "prefix": {
+        "C": 2,
+        "R": 12,
+        "U": 2
+      },
+      "xRange": [
+        475,
+        1790
+      ],
+      "yRange": [
+        130,
+        1460
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.438,
+      "align5": 1
+    },
+    {
+      "index": 12,
+      "name": "RK3588_EMMCIO/TF 卡",
+      "all": 15,
+      "parts": 8,
+      "nonPart": 7,
+      "prefix": {
+        "R": 3,
+        "C": 3,
+        "U": 2
+      },
+      "xRange": [
+        630,
+        1160
+      ],
+      "yRange": [
+        345,
+        1205
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.875,
+      "align5": 1
+    },
+    {
+      "index": 13,
+      "name": "RK3588_VCCIO4/5",
+      "all": 27,
+      "parts": 17,
+      "nonPart": 10,
+      "prefix": {
+        "R": 11,
+        "C": 4,
+        "U": 2
+      },
+      "xRange": [
+        530,
+        1890
+      ],
+      "yRange": [
+        60,
+        1430
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.824,
+      "align5": 1
+    },
+    {
+      "index": 14,
+      "name": "RK3588_VCCIO6",
+      "all": 14,
+      "parts": 7,
+      "nonPart": 7,
+      "prefix": {
+        "C": 2,
+        "U": 1,
+        "R": 4
+      },
+      "xRange": [
+        750,
+        1850
+      ],
+      "yRange": [
+        610,
+        1065
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.714,
+      "align5": 1
+    },
+    {
+      "index": 15,
+      "name": "Power IN/FAN/5V0",
+      "all": 77,
+      "parts": 42,
+      "nonPart": 35,
+      "prefix": {
+        "DC": 1,
+        "C": 17,
+        "U": 5,
+        "R": 15,
+        "L": 1,
+        "Q": 2,
+        "D": 1
+      },
+      "xRange": [
+        460,
+        2235
+      ],
+      "yRange": [
+        515,
+        1385
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.548,
+      "align5": 1
+    },
+    {
+      "index": 16,
+      "name": "4V0 /Power_LED/SYS_LED",
+      "all": 50,
+      "parts": 28,
+      "nonPart": 22,
+      "prefix": {
+        "U": 1,
+        "R": 12,
+        "C": 11,
+        "L": 1,
+        "LED": 2,
+        "Q": 1
+      },
+      "xRange": [
+        790,
+        1730
+      ],
+      "yRange": [
+        560,
+        1375
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.571,
+      "align5": 1
+    },
+    {
+      "index": 17,
+      "name": "VDD_CPU_BIG0/BIG1/NPU/1V1_NLDO_S3",
+      "all": 108,
+      "parts": 55,
+      "nonPart": 53,
+      "prefix": {
+        "U": 8,
+        "C": 35,
+        "R": 10,
+        "L": 2
+      },
+      "xRange": [
+        215,
+        2030
+      ],
+      "yRange": [
+        200,
+        1485
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.527,
+      "align5": 1
+    },
+    {
+      "index": 18,
+      "name": "PMIC_RK806-1",
+      "all": 209,
+      "parts": 102,
+      "nonPart": 107,
+      "prefix": {
+        "C": 68,
+        "R": 19,
+        "L": 10,
+        "U": 3,
+        "D": 2
+      },
+      "xRange": [
+        125,
+        1825
+      ],
+      "yRange": [
+        125,
+        1540
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.441,
+      "align5": 1
+    },
+    {
+      "index": 19,
+      "name": "EMMC",
+      "all": 35,
+      "parts": 18,
+      "nonPart": 17,
+      "prefix": {
+        "R": 5,
+        "U": 2,
+        "C": 11
+      },
+      "xRange": [
+        765,
+        1845
+      ],
+      "yRange": [
+        635,
+        1275
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.444,
+      "align5": 1
+    },
+    {
+      "index": 20,
+      "name": "LPDDR5-1",
+      "all": 170,
+      "parts": 77,
+      "nonPart": 93,
+      "prefix": {
+        "U": 4,
+        "L": 2,
+        "R": 4,
+        "C": 67
+      },
+      "xRange": [
+        395,
+        2180
+      ],
+      "yRange": [
+        255,
+        1575
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.481,
+      "align5": 1
+    },
+    {
+      "index": 21,
+      "name": "LPDDR5-2",
+      "all": 145,
+      "parts": 67,
+      "nonPart": 78,
+      "prefix": {
+        "U": 3,
+        "R": 1,
+        "C": 63
+      },
+      "xRange": [
+        325,
+        2140
+      ],
+      "yRange": [
+        355,
+        1160
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.522,
+      "align5": 1
+    },
+    {
+      "index": 22,
+      "name": "TF  Card",
+      "all": 42,
+      "parts": 23,
+      "nonPart": 19,
+      "prefix": {
+        "U": 8,
+        "R": 9,
+        "CARD": 1,
+        "C": 5
+      },
+      "xRange": [
+        640,
+        1570
+      ],
+      "yRange": [
+        675,
+        1225
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.348,
+      "align5": 1
+    },
+    {
+      "index": 23,
+      "name": "ETH_0",
+      "all": 116,
+      "parts": 68,
+      "nonPart": 48,
+      "prefix": {
+        "U": 1,
+        "R": 39,
+        "C": 21,
+        "X": 1,
+        "RJ": 1,
+        "L": 3,
+        "Q": 1,
+        "D": 1
+      },
+      "xRange": [
+        125,
+        1910
+      ],
+      "yRange": [
+        355,
+        1370
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.588,
+      "align5": 1
+    },
+    {
+      "index": 24,
+      "name": "ETH_1",
+      "all": 104,
+      "parts": 62,
+      "nonPart": 42,
+      "prefix": {
+        "U": 1,
+        "R": 38,
+        "C": 19,
+        "X": 1,
+        "RJ": 1,
+        "L": 2
+      },
+      "xRange": [
+        125,
+        1910
+      ],
+      "yRange": [
+        465,
+        1370
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.548,
+      "align5": 1
+    },
+    {
+      "index": 25,
+      "name": "MIPI_DSI1/2",
+      "all": 109,
+      "parts": 54,
+      "nonPart": 55,
+      "prefix": {
+        "U": 12,
+        "FPC": 4,
+        "D": 3,
+        "L": 2,
+        "R": 20,
+        "C": 12,
+        "Q": 1
+      },
+      "xRange": [
+        180,
+        1905
+      ],
+      "yRange": [
+        145,
+        1515
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.315,
+      "align5": 1
+    },
+    {
+      "index": 26,
+      "name": "MIPI_CSI0/1",
+      "all": 89,
+      "parts": 42,
+      "nonPart": 47,
+      "prefix": {
+        "FPC": 2,
+        "U": 6,
+        "C": 26,
+        "R": 8
+      },
+      "xRange": [
+        395,
+        1900
+      ],
+      "yRange": [
+        205,
+        1510
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.5,
+      "align5": 1
+    },
+    {
+      "index": 27,
+      "name": "MIPI_CSI2/3",
+      "all": 89,
+      "parts": 42,
+      "nonPart": 47,
+      "prefix": {
+        "FPC": 2,
+        "U": 6,
+        "R": 8,
+        "C": 26
+      },
+      "xRange": [
+        395,
+        1900
+      ],
+      "yRange": [
+        205,
+        1510
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.5,
+      "align5": 1
+    },
+    {
+      "index": 28,
+      "name": "eDP1.3",
+      "all": 38,
+      "parts": 21,
+      "nonPart": 17,
+      "prefix": {
+        "FPC": 1,
+        "C": 11,
+        "R": 7,
+        "Q": 1,
+        "U": 1
+      },
+      "xRange": [
+        535,
+        1455
+      ],
+      "yRange": [
+        425,
+        1145
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.524,
+      "align5": 1
+    },
+    {
+      "index": 29,
+      "name": "DP+OTG",
+      "all": 71,
+      "parts": 40,
+      "nonPart": 31,
+      "prefix": {
+        "R": 16,
+        "USB": 1,
+        "C": 15,
+        "U": 8
+      },
+      "xRange": [
+        375,
+        2045
+      ],
+      "yRange": [
+        210,
+        1430
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.45,
+      "align5": 1
+    },
+    {
+      "index": 30,
+      "name": "USB 3.0",
+      "all": 44,
+      "parts": 25,
+      "nonPart": 19,
+      "prefix": {
+        "USB": 1,
+        "R": 10,
+        "C": 8,
+        "U": 6
+      },
+      "xRange": [
+        395,
+        1990
+      ],
+      "yRange": [
+        490,
+        1320
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.52,
+      "align5": 1
+    },
+    {
+      "index": 31,
+      "name": "USB 2.0",
+      "all": 47,
+      "parts": 27,
+      "nonPart": 20,
+      "prefix": {
+        "U": 5,
+        "R": 11,
+        "X": 1,
+        "C": 9,
+        "USB": 1
+      },
+      "xRange": [
+        225,
+        2030
+      ],
+      "yRange": [
+        360,
+        1410
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.63,
+      "align5": 1
+    },
+    {
+      "index": 32,
+      "name": "HDMI TX0",
+      "all": 90,
+      "parts": 54,
+      "nonPart": 36,
+      "prefix": {
+        "USB": 1,
+        "U": 8,
+        "C": 12,
+        "D": 1,
+        "R": 22,
+        "Q": 10
+      },
+      "xRange": [
+        295,
+        1865
+      ],
+      "yRange": [
+        145,
+        1365
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.444,
+      "align5": 1
+    },
+    {
+      "index": 33,
+      "name": "HDMI TX1",
+      "all": 90,
+      "parts": 54,
+      "nonPart": 36,
+      "prefix": {
+        "USB": 1,
+        "U": 8,
+        "C": 12,
+        "D": 1,
+        "R": 22,
+        "Q": 10
+      },
+      "xRange": [
+        215,
+        1865
+      ],
+      "yRange": [
+        245,
+        1375
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.463,
+      "align5": 1
+    },
+    {
+      "index": 34,
+      "name": "HDMI 2.0 RX",
+      "all": 70,
+      "parts": 40,
+      "nonPart": 30,
+      "prefix": {
+        "USB": 1,
+        "U": 8,
+        "C": 1,
+        "Q": 6,
+        "R": 22,
+        "D": 2
+      },
+      "xRange": [
+        520,
+        1715
+      ],
+      "yRange": [
+        435,
+        1245
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.65,
+      "align5": 1
+    },
+    {
+      "index": 35,
+      "name": "PCIE3.0_CLK",
+      "all": 73,
+      "parts": 39,
+      "nonPart": 34,
+      "prefix": {
+        "U": 2,
+        "C": 12,
+        "R": 24,
+        "X": 1
+      },
+      "xRange": [
+        555,
+        1470
+      ],
+      "yRange": [
+        525,
+        1300
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.692,
+      "align5": 1
+    },
+    {
+      "index": 36,
+      "name": "PCIE3.0",
+      "all": 55,
+      "parts": 37,
+      "nonPart": 18,
+      "prefix": {
+        "U": 3,
+        "C": 25,
+        "R": 8,
+        "L": 1
+      },
+      "xRange": [
+        650,
+        1690
+      ],
+      "yRange": [
+        495,
+        1305
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.622,
+      "align5": 1
+    },
+    {
+      "index": 37,
+      "name": "PCIE2.0 E-KEY WLAN",
+      "all": 51,
+      "parts": 32,
+      "nonPart": 19,
+      "prefix": {
+        "CN": 1,
+        "R": 10,
+        "C": 16,
+        "U": 4,
+        "L": 1
+      },
+      "xRange": [
+        655,
+        1855
+      ],
+      "yRange": [
+        470,
+        1265
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.469,
+      "align5": 1
+    },
+    {
+      "index": 38,
+      "name": "mini PCIE",
+      "all": 72,
+      "parts": 41,
+      "nonPart": 31,
+      "prefix": {
+        "CN": 1,
+        "U": 7,
+        "R": 14,
+        "C": 17,
+        "CARD": 1,
+        "L": 1
+      },
+      "xRange": [
+        405,
+        2135
+      ],
+      "yRange": [
+        545,
+        1240
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.537,
+      "align5": 1
+    },
+    {
+      "index": 39,
+      "name": "ES8388 CODEC",
+      "all": 150,
+      "parts": 91,
+      "nonPart": 59,
+      "prefix": {
+        "U": 17,
+        "R": 27,
+        "C": 35,
+        "MIC": 1,
+        "Q": 3,
+        "AUDIO": 1,
+        "H": 3,
+        "L": 4
+      },
+      "xRange": [
+        255,
+        2720
+      ],
+      "yRange": [
+        140,
+        1490
+      ],
+      "gcdX": 5,
+      "gcdY": 1,
+      "align10": 0.319,
+      "align5": 1
+    },
+    {
+      "index": 40,
+      "name": "RTC & DEBUG & IR",
+      "all": 53,
+      "parts": 25,
+      "nonPart": 28,
+      "prefix": {
+        "X": 2,
+        "C": 7,
+        "U": 7,
+        "R": 8,
+        "CN": 1
+      },
+      "xRange": [
+        505,
+        1330
+      ],
+      "yRange": [
+        225,
+        1385
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.4,
+      "align5": 1
+    },
+    {
+      "index": 41,
+      "name": "ADC & KEY",
+      "all": 39,
+      "parts": 17,
+      "nonPart": 22,
+      "prefix": {
+        "C": 2,
+        "SW": 4,
+        "U": 5,
+        "R": 4,
+        "X": 2
+      },
+      "xRange": [
+        375,
+        1030
+      ],
+      "yRange": [
+        350,
+        1095
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.588,
+      "align5": 1
+    },
+    {
+      "index": 42,
+      "name": "CAN",
+      "all": 58,
+      "parts": 27,
+      "nonPart": 31,
+      "prefix": {
+        "M": 4,
+        "C": 6,
+        "U": 7,
+        "X": 2,
+        "R": 8
+      },
+      "xRange": [
+        370,
+        1495
+      ],
+      "yRange": [
+        220,
+        905
+      ],
+      "gcdX": 5,
+      "gcdY": 5,
+      "align10": 0.63,
+      "align5": 1
+    }
+  ],
+  "total": 2947,
+  "prefixAll": {
+    "C": 756,
+    "R": 466,
+    "U": 182,
+    "Q": 35,
+    "L": 30,
+    "X": 11,
+    "D": 11,
+    "FPC": 9,
+    "USB": 6,
+    "SW": 4,
+    "M": 4,
+    "CN": 3,
+    "H": 3,
+    "LED": 2,
+    "CARD": 2,
+    "RJ": 2,
+    "DC": 1,
+    "MIC": 1,
+    "AUDIO": 1
+  },
+  "deviceTop": {
+    "GRM033R61A104KE15D": 294,
+    "GRM033R60J105KEA2D": 120,
+    "CL05A106MQ5NUNC": 69,
+    "0201WMF1002TEE": 67,
+    "CL10A226MQ8NRNC": 66,
+    "0201WMF0000TEE": 58,
+    "ESD5341N-ES": 51,
+    "RC0201FR-0722RL": 38,
+    "0201WMF4701TEE": 37,
+    "CL05A105KA5NQNC": 33,
+    "RK3588_C5156490_1": 26,
+    "0201WMF2201TEE": 26,
+    "CL05B104KB54PNC": 25,
+    "CC0201KRX5R6BB224": 24,
+    "CL05A475MP5NRNC": 23,
+    "0201WMF1003TEE": 20,
+    "2SK3018_C194460": 19,
+    "CL21A226MAQNNNE": 18,
+    "0201WMF220KTEE": 18,
+    "0201WMF5900TEE": 16,
+    "CL10A106MA8NRNC": 13,
+    "ESD5304D": 13,
+    "0201CG120J500NT": 12,
+    "0805W8F0000T5E": 12,
+    "GRM21BR61A476ME15L": 11,
+    "0201WMF1001TEE": 11,
+    "0201WMF1000TEE": 11,
+    "MT9700-N": 11,
+    "0402WGF1003TCE": 9,
+    "0402WGF0000TCE": 9,
+    "0201WMF4702TEE": 9,
+    "GRM033R71H102KA12D": 8,
+    "0402WGF1000TCE": 8,
+    "ESD5451N": 8,
+    "BLM18KG101TN1D": 8,
+    "WNM6002-3/TR": 8,
+    "0201WMF2000TEE": 7,
+    "0402CG101J500NT": 7,
+    "0402WGF3401TCE": 7,
+    "0201WMF2400TEE": 6
+  },
+  "rotation": {
+    "0": 509,
+    "90": 830,
+    "180": 89,
+    "270": 101
+  },
+  "mirror": 45,
+  "alignment": {}
+}

@@ -1,0 +1,254 @@
+[
+  {
+    "index": 1,
+    "uuid": "7138aba225ecc3b9",
+    "name": "RK3588_POWER",
+    "count": 158
+  },
+  {
+    "index": 2,
+    "uuid": "4d2c385d82e511a9",
+    "name": "RK3588_OSC/PLL/PMUIO1/2",
+    "count": 52
+  },
+  {
+    "index": 3,
+    "uuid": "b8fcdf8a541115f2",
+    "name": "RK3588_DDR",
+    "count": 100
+  },
+  {
+    "index": 4,
+    "uuid": "e34d05e9a3a6f216",
+    "name": "RK3588_TYPEC/DP",
+    "count": 26
+  },
+  {
+    "index": 5,
+    "uuid": "6a209a1d778e127a",
+    "name": "RK3588_USB2.0_HOST/OTG",
+    "count": 19
+  },
+  {
+    "index": 6,
+    "uuid": "ed7be16c41fc1551",
+    "name": "RK3588_SARADC/OTP",
+    "count": 34
+  },
+  {
+    "index": 7,
+    "uuid": "89a07f68dcd22ca2",
+    "name": "RK3588_MIPI_D/C_PHY0/1",
+    "count": 27
+  },
+  {
+    "index": 8,
+    "uuid": "73b905e467d11152",
+    "name": "RK3588_MIPI_DPHY_CSI_RX_PHY",
+    "count": 16
+  },
+  {
+    "index": 9,
+    "uuid": "3046307403d8b76d",
+    "name": "RK3588_HDMI2.1_TX/HDMI2.0_RX",
+    "count": 47
+  },
+  {
+    "index": 10,
+    "uuid": "9e342c263bc484e6",
+    "name": "RK3588_PCIE20/30",
+    "count": 45
+  },
+  {
+    "index": 11,
+    "uuid": "b8cfa9782fea6b35",
+    "name": "RK3588_VCCIO1/3",
+    "count": 23
+  },
+  {
+    "index": 12,
+    "uuid": "087a607e9af337f0",
+    "name": "RK3588_EMMCIO/TF 卡",
+    "count": 15
+  },
+  {
+    "index": 13,
+    "uuid": "0def91a2772233e8",
+    "name": "RK3588_VCCIO4/5",
+    "count": 27
+  },
+  {
+    "index": 14,
+    "uuid": "23e90f0b620a138f",
+    "name": "RK3588_VCCIO6",
+    "count": 14
+  },
+  {
+    "index": 15,
+    "uuid": "a770799c4056b176",
+    "name": "Power IN/FAN/5V0",
+    "count": 77
+  },
+  {
+    "index": 16,
+    "uuid": "e7b760a4e655c4c8",
+    "name": "4V0 /Power_LED/SYS_LED",
+    "count": 50
+  },
+  {
+    "index": 17,
+    "uuid": "45cb7e29cf580839",
+    "name": "VDD_CPU_BIG0/BIG1/NPU/1V1_NLDO_S3",
+    "count": 108
+  },
+  {
+    "index": 18,
+    "uuid": "1e2a6e31e7fea97a",
+    "name": "PMIC_RK806-1",
+    "count": 209
+  },
+  {
+    "index": 19,
+    "uuid": "0782391bf73dceb9",
+    "name": "EMMC",
+    "count": 35
+  },
+  {
+    "index": 20,
+    "uuid": "c173678db8b7ddbb",
+    "name": "LPDDR5-1",
+    "count": 170
+  },
+  {
+    "index": 21,
+    "uuid": "55f13b1104fa82bc",
+    "name": "LPDDR5-2",
+    "count": 145
+  },
+  {
+    "index": 22,
+    "uuid": "ae944bddcd49a745",
+    "name": "TF  Card",
+    "count": 42
+  },
+  {
+    "index": 23,
+    "uuid": "af27c88deb0f9d37",
+    "name": "ETH_0",
+    "count": 116
+  },
+  {
+    "index": 24,
+    "uuid": "ba564e910e371957",
+    "name": "ETH_1",
+    "count": 104
+  },
+  {
+    "index": 25,
+    "uuid": "7ecfe40773252c93",
+    "name": "MIPI_DSI1/2",
+    "count": 109
+  },
+  {
+    "index": 26,
+    "uuid": "104d4ffdce498edb",
+    "name": "MIPI_CSI0/1",
+    "count": 89
+  },
+  {
+    "index": 27,
+    "uuid": "7b8a9bcbaf3b31d8",
+    "name": "MIPI_CSI2/3",
+    "count": 89
+  },
+  {
+    "index": 28,
+    "uuid": "2d3e83d340df716f",
+    "name": "eDP1.3",
+    "count": 38
+  },
+  {
+    "index": 29,
+    "uuid": "6386563c2d7b73b6",
+    "name": "DP+OTG",
+    "count": 71
+  },
+  {
+    "index": 30,
+    "uuid": "67aa884eabbcf786",
+    "name": "USB 3.0",
+    "count": 44
+  },
+  {
+    "index": 31,
+    "uuid": "4ed518e57b9b21ec",
+    "name": "USB 2.0",
+    "count": 47
+  },
+  {
+    "index": 32,
+    "uuid": "7feb71c6e9976e69",
+    "name": "HDMI TX0",
+    "count": 90
+  },
+  {
+    "index": 33,
+    "uuid": "42c61465df182f3e",
+    "name": "HDMI TX1",
+    "count": 90
+  },
+  {
+    "index": 34,
+    "uuid": "d3aeafcb06edbc7b",
+    "name": "HDMI 2.0 RX",
+    "count": 70
+  },
+  {
+    "index": 35,
+    "uuid": "5b75a1406da7e869",
+    "name": "PCIE3.0_CLK",
+    "count": 73
+  },
+  {
+    "index": 36,
+    "uuid": "88803ff51a61fbb9",
+    "name": "PCIE3.0",
+    "count": 55
+  },
+  {
+    "index": 37,
+    "uuid": "43db047fabe4fe9a",
+    "name": "PCIE2.0 E-KEY WLAN",
+    "count": 51
+  },
+  {
+    "index": 38,
+    "uuid": "0c938259ca977e22",
+    "name": "mini PCIE",
+    "count": 72
+  },
+  {
+    "index": 39,
+    "uuid": "b932d325a72a023f",
+    "name": "ES8388 CODEC",
+    "count": 150
+  },
+  {
+    "index": 40,
+    "uuid": "322fcf057a64e6a9",
+    "name": "RTC & DEBUG & IR",
+    "count": 53
+  },
+  {
+    "index": 41,
+    "uuid": "0b21f9e4f1cb46d3",
+    "name": "ADC & KEY",
+    "count": 39
+  },
+  {
+    "index": 42,
+    "uuid": "483655cc85673880",
+    "name": "CAN",
+    "count": 58
+  }
+]

@@ -1,0 +1,359 @@
+{
+  "totalPins": 6032,
+  "netCount": 1010,
+  "autoNetCount": 329,
+  "namedNetCount": 681,
+  "devByPrefix": {
+    "C": 756,
+    "X": 11,
+    "R": 466,
+    "U": 150,
+    "DC": 1,
+    "L": 30,
+    "Q": 35,
+    "D": 11,
+    "LED": 2,
+    "CARD": 2,
+    "RJ": 2,
+    "FPC": 9,
+    "USB": 6,
+    "CN": 3,
+    "MIC": 1,
+    "AUDIO": 1,
+    "H": 3,
+    "SW": 4,
+    "M": 4
+  },
+  "classSummary": {
+    "gnd": 1,
+    "power": 66,
+    "diff": 87,
+    "ctrl": 13,
+    "local": 329,
+    "other": 514
+  },
+  "topNets": [
+    {
+      "net": "GND",
+      "pins": 1807,
+      "devs": 969
+    },
+    {
+      "net": "VDD2H_DDR_S3",
+      "pins": 190,
+      "devs": 70
+    },
+    {
+      "net": "VDDQ_DDR_CK_S0",
+      "pins": 158,
+      "devs": 69
+    },
+    {
+      "net": "VCC_3V3_S3",
+      "pins": 73,
+      "devs": 66
+    },
+    {
+      "net": "VCC5V0_SYS",
+      "pins": 68,
+      "devs": 61
+    },
+    {
+      "net": "VCC4V0_SYS",
+      "pins": 64,
+      "devs": 42
+    },
+    {
+      "net": "VCC_1V8_S0",
+      "pins": 62,
+      "devs": 50
+    },
+    {
+      "net": "VDD2L_0V9_DDR_S3",
+      "pins": 55,
+      "devs": 25
+    },
+    {
+      "net": "VCC_1V8_S3",
+      "pins": 42,
+      "devs": 31
+    },
+    {
+      "net": "VCCA_1V8_S0",
+      "pins": 39,
+      "devs": 27
+    },
+    {
+      "net": "VCC_3V3_S0",
+      "pins": 38,
+      "devs": 38
+    },
+    {
+      "net": "VDD_GPU_S0",
+      "pins": 34,
+      "devs": 19
+    },
+    {
+      "net": "VDD_CPU_BIG0_S0",
+      "pins": 34,
+      "devs": 21
+    },
+    {
+      "net": "VDD_CPU_BIG1_S0",
+      "pins": 32,
+      "devs": 21
+    },
+    {
+      "net": "VDD_DDR_S0",
+      "pins": 31,
+      "devs": 18
+    },
+    {
+      "net": "VDD_LOG_S0",
+      "pins": 29,
+      "devs": 18
+    },
+    {
+      "net": "VDD_NPU_S0",
+      "pins": 29,
+      "devs": 19
+    },
+    {
+      "net": "VDD_CPU_LIT_S0",
+      "pins": 29,
+      "devs": 18
+    },
+    {
+      "net": "VDD_0V75_S0",
+      "pins": 27,
+      "devs": 18
+    },
+    {
+      "net": "VDD_VDENC_S0",
+      "pins": 26,
+      "devs": 17
+    },
+    {
+      "net": "VCC3V3_PCIE30",
+      "pins": 26,
+      "devs": 18
+    },
+    {
+      "net": "VDD_12V",
+      "pins": 25,
+      "devs": 22
+    },
+    {
+      "net": "3V3_DVDD_PHY1",
+      "pins": 19,
+      "devs": 16
+    },
+    {
+      "net": "VCC3V3_PCIE20_E-KEY",
+      "pins": 17,
+      "devs": 14
+    },
+    {
+      "net": "VDDA_0V85_S0",
+      "pins": 16,
+      "devs": 10
+    },
+    {
+      "net": "MINIPICE_3V3",
+      "pins": 16,
+      "devs": 12
+    },
+    {
+      "net": "MIPI_CSI_PWREN_H",
+      "pins": 13,
+      "devs": 13
+    },
+    {
+      "net": "HDMI_VDDA0V85_S0",
+      "pins": 13,
+      "devs": 10
+    },
+    {
+      "net": "VCC3V3_CLK",
+      "pins": 13,
+      "devs": 13
+    },
+    {
+      "net": "HT6872_AGND",
+      "pins": 13,
+      "devs": 11
+    }
+  ],
+  "powerNets": [
+    "VDD2H_DDR_S3",
+    "VDDQ_DDR_CK_S0",
+    "VCC_3V3_S3",
+    "VCC5V0_SYS",
+    "VCC4V0_SYS",
+    "VCC_1V8_S0",
+    "VDD2L_0V9_DDR_S3",
+    "VCC_1V8_S3",
+    "VCCA_1V8_S0",
+    "VCC_3V3_S0",
+    "VDD_GPU_S0",
+    "VDD_CPU_BIG0_S0",
+    "VDD_CPU_BIG1_S0",
+    "VDD_DDR_S0",
+    "VDD_LOG_S0",
+    "VDD_NPU_S0",
+    "VDD_CPU_LIT_S0",
+    "VDD_0V75_S0",
+    "VDD_VDENC_S0",
+    "VCC3V3_PCIE30",
+    "VDD_12V",
+    "3V3_DVDD_PHY1",
+    "VCC3V3_PCIE20_E-KEY",
+    "VDDA_0V85_S0",
+    "VCC3V3_CLK",
+    "VCCA_3V3_S0",
+    "3V3_DVDD_PHY0",
+    "1V8_DVDD_PHY0",
+    "VCC_3V3_mipi0",
+    "VCC_1V1_NLDO_S3",
+    "VCC_3V3_mipi1",
+    "VCCA3V3_CODEC",
+    "1V05_AVDD_PHY0",
+    "1V05_AVDD_PHY1",
+    "VCCA1V8_CODEC",
+    "VCC3V3_SD",
+    "VDD_CPU_BIG1_MEM_S0",
+    "VCC1V8_PMU_DDR_S3",
+    "VDDA_DDR_PLL_S0",
+    "VDDQ_DDR_CKE_S3",
+    "VDDA_1V2_S0",
+    "VCC_2V0_PLDO_S3",
+    "VCC_3V3_CAN1",
+    "VCC_5V0_CAN",
+    "VCC_3V3_CAN0",
+    "VDD_0V75_S3",
+    "1V05_PHY0",
+    "1V05_PHY1",
+    "VCC2V8_MIPI_CSI_0",
+    "VCC2V8_MIPI_CSI_1",
+    "VCC2V8_MIPI_CSI_2",
+    "VCC2V8_MIPI_CSI_3",
+    "VCC5V_HDMI_TX0",
+    "VCC5V_HDMI_TX1",
+    "VCCIO_SD_S0",
+    "1V05_DVDD_PHY0",
+    "1V05_DVDD_PHY1",
+    "VCC1V8_MIPI_CSI_0",
+    "VCC1V2_MIPI_CSI_0",
+    "VCC1V2_MIPI_CSI_1",
+    "VCC1V8_MIPI_CSI_1",
+    "VCC1V8_MIPI_CSI_2",
+    "VCC1V2_MIPI_CSI_2",
+    "VCC1V8_MIPI_CSI_3",
+    "VCC1V2_MIPI_CSI_3",
+    "VCC_ADC_1V8"
+  ],
+  "diffNets": [
+    "OTG0_DM",
+    "OTG0_DP",
+    "HDMI0_TX2P_PORT",
+    "HDMI0_TX2N_PORT",
+    "HDMI0_TX1P_PORT",
+    "HDMI0_TX1N_PORT",
+    "HDMI0_TX0P_PORT",
+    "HDMI0_TX0N_PORT",
+    "HDMI0_TX3P_PORT",
+    "HDMI0_TX3N_PORT",
+    "HDMI1_TX2P_PORT",
+    "HDMI1_TX2N_PORT",
+    "HDMI1_TX1P_PORT",
+    "HDMI1_TX1N_PORT",
+    "HDMI1_TX0P_PORT",
+    "HDMI1_TX0N_PORT",
+    "HDMI1_TX3P_PORT",
+    "HDMI1_TX3N_PORT",
+    "TYPEC1_SSRX1N",
+    "TYPEC1_SSRX1P",
+    "USB30_SSRXP",
+    "USB30_SSRXN",
+    "OTG1_DM",
+    "OTG1_DP",
+    "HOST0_DM",
+    "HOST0_DP",
+    "USB30_2_SSTX_N",
+    "USB30_2_SSTX_P",
+    "DP_AUX_P",
+    "DP_AUX_N",
+    "CAM2_PWDN",
+    "CAM0_PWDN",
+    "CAM1_PWDN",
+    "CAM3_PWDN",
+    "TYPEC0_OTG_DM",
+    "TYPEC0_OTG_DP",
+    "TYPEC1_OTG_DM",
+    "TYPEC1_OTG_DP",
+    "USB20_HOST1_DM",
+    "USB20_HOST1_DP",
+    "USB20_HOST0_DM",
+    "USB20_HOST0_DP",
+    "TYPEC0_SSTX2P",
+    "TYPEC0_SSRX2N",
+    "TYPEC0_SSTX1P",
+    "TYPEC0_SSRX1N",
+    "DP1_TX3P",
+    "DP1_TX2N",
+    "TYPEC1_SSTX1P",
+    "TYPEC0_SSTX2N",
+    "TYPEC0_SSRX2P",
+    "TYPEC0_SSTX1N",
+    "TYPEC0_SSRX1P",
+    "DP1_TX3N",
+    "DP1_TX2P",
+    "TYPEC1_SSTX1N",
+    "PCIE20_1_TXN",
+    "PCIE20_1_TXP",
+    "PCIE20_1_RXN",
+    "PCIE20_1_RXP",
+    "USB30_SSTXP",
+    "USB30_SSTXN",
+    "PCIE20_0_RXN",
+    "PCIE20_0_RXP",
+    "PCIE20_0_TXP",
+    "PCIE20_0_TXN",
+    "PCIE30_PORT0_RX0N",
+    "PCIE30_PORT0_RX0P",
+    "PCIE30_PORT0_RX1N",
+    "PCIE30_PORT0_RX1P",
+    "PCIE30_PORT0_TX0N",
+    "PCIE30_PORT0_TX0P",
+    "PCIE30_PORT0_TX1N",
+    "PCIE30_PORT0_TX1P",
+    "PCIE30_PORT1_RX3P",
+    "PCIE30_PORT1_TX3P",
+    "PCIE30_PORT1_RX2P",
+    "PCIE30_PORT1_RX3N",
+    "PCIE30_PORT1_TX2P",
+    "PCIE30_PORT1_TX3N",
+    "PCIE30_PORT1_RX2N",
+    "PCIE30_PORT1_TX2N",
+    "HDMI0_TX0_SBDP",
+    "HDMI0_TX0_SBDN",
+    "HDMI1_TX1_SBDN",
+    "HDMI1_TX1_SBDP",
+    "CLK_PDN"
+  ],
+  "ctrlNets": [
+    "PMIC_RESET",
+    "BOOT_SARADC_IN0",
+    "PMIC_SPI_MOSI",
+    "PMIC_FB9",
+    "PMIC_PWR_CTRL3",
+    "PMIC_PWR_CTRL2",
+    "PMIC_INT_L",
+    "PMIC_SPI_CS",
+    "PMIC_SPI_CLK",
+    "PMIC_PWR_CTRL1",
+    "PMIC_EXT_EN",
+    "PWRON_KEY",
+    "CLK_OE"
+  ]
+}

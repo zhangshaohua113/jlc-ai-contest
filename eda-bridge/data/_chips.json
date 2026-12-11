@@ -1,0 +1,4136 @@
+[
+  {
+    "model": "ESD5341N-ES",
+    "count": 51,
+    "packs": {
+      "DFN1006-2L-RD": 51
+    },
+    "val": "",
+    "desc": "极性:单向;反向截止电压(Vrwm):5V;最大钳位电压:15V;峰值脉冲电流(Ipp):4A;峰值脉冲功率(Ppp):80W;击穿电压:6V;",
+    "instances": [
+      {
+        "des": "U19",
+        "nets": {
+          "1": "SDMMC0_CLK",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U18",
+        "nets": {
+          "1": "$21N11164",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U21",
+        "nets": {
+          "1": "$21N11166",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U20",
+        "nets": {
+          "1": "$21N11168",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U17",
+        "nets": {
+          "1": "$21N11165",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U16",
+        "nets": {
+          "1": "$21N11157",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U22",
+        "nets": {
+          "1": "$21N11167",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U49",
+        "nets": {
+          "1": "TYPEC0_CC1",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U50",
+        "nets": {
+          "1": "TYPEC0_CC2",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U76",
+        "nets": {
+          "1": "HDMI0_EARC+",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U75",
+        "nets": {
+          "1": "HDMI0_EARC-",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U74",
+        "nets": {
+          "1": "HDMI0_TX_SDA_PORT",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U72",
+        "nets": {
+          "1": "HDMI0_TX_CEC_PORT",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U73",
+        "nets": {
+          "1": "HDMI0_TX_SCL_PORT",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U80",
+        "nets": {
+          "1": "HDMI1_TX_CEC_PORT",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U81",
+        "nets": {
+          "1": "HDMI1_TX_SCL_PORT",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U83",
+        "nets": {
+          "1": "HDMI1_EARC-",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U82",
+        "nets": {
+          "1": "HDMI1_TX_SDA_PORT",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U84",
+        "nets": {
+          "1": "HDMI1_EARC+",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U92",
+        "nets": {
+          "1": "$35N3111",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U91",
+        "nets": {
+          "1": "RX_HPD_PORT",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U90",
+        "nets": {
+          "1": "RX_SDA_PORT",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U88",
+        "nets": {
+          "1": "RX_CEC_PORT",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U89",
+        "nets": {
+          "1": "RX_SCL_PORT",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U99",
+        "nets": {
+          "1": "$38N638",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U98",
+        "nets": {
+          "1": "$38N633",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U107",
+        "nets": {
+          "1": "HUB_DM1",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U108",
+        "nets": {
+          "1": "HUB_DP1",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U104",
+        "nets": {
+          "1": "$37N13012",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U105",
+        "nets": {
+          "1": "$37N13013",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U106",
+        "nets": {
+          "1": "$37N13014",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U113",
+        "nets": {
+          "1": "MIC2P",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U114",
+        "nets": {
+          "1": "MIC2N",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U121",
+        "nets": {
+          "1": "$40N5145",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U126",
+        "nets": {
+          "1": "MIC1P",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U122",
+        "nets": {
+          "1": "$40N5139",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U123",
+        "nets": {
+          "1": "$40N5162",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U124",
+        "nets": {
+          "1": "$40N22984",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U125",
+        "nets": {
+          "1": "$40N30660",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U117",
+        "nets": {
+          "1": "$40N22329",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U118",
+        "nets": {
+          "1": "$40N22320",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U131",
+        "nets": {
+          "1": "$41N1749",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U130",
+        "nets": {
+          "1": "$41N1737",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U136",
+        "nets": {
+          "1": "$42N1292",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U135",
+        "nets": {
+          "1": "$42N1298",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U134",
+        "nets": {
+          "1": "$42N1297",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U137",
+        "nets": {
+          "1": "$42N1294",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U48",
+        "nets": {
+          "1": "CAN0_RX_M0",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U51",
+        "nets": {
+          "1": "CAN0_TX_M0",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U52",
+        "nets": {
+          "1": "CAN1_TX_M1",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U100",
+        "nets": {
+          "1": "CAN1_RX_M1",
+          "2": "GND"
+        }
+      }
+    ]
+  },
+  {
+    "model": "ESD5304D",
+    "count": 13,
+    "packs": {
+      "DFN2510-10_L2.5-W1.0-P0.50-BL": 13
+    },
+    "val": "",
+    "desc": "极性:单向;反向截止电压(Vrwm):5V;钳位电压:16V;峰值脉冲电流(Ipp):4A;峰值脉冲功率(Ppp):80W;击穿电压:7V;",
+    "instances": [
+      {
+        "des": "U53",
+        "nets": {
+          "1": "SSTX_1N",
+          "2": "SSTX_1P",
+          "3": "GND",
+          "4": "SSRX_1P",
+          "5": "SSRX_1N",
+          "6": "SSRX_1N",
+          "7": "SSRX_1P",
+          "8": "GND",
+          "9": "SSTX_1P",
+          "10": "SSTX_1N"
+        }
+      },
+      {
+        "des": "U54",
+        "nets": {
+          "1": "SSTX_2N",
+          "2": "SSTX_2P",
+          "3": "GND",
+          "4": "SSRX_2P",
+          "5": "SSRX_2N",
+          "6": "SSRX_2N",
+          "7": "SSRX_2P",
+          "8": "GND",
+          "9": "SSTX_2P",
+          "10": "SSTX_2N"
+        }
+      },
+      {
+        "des": "U55",
+        "nets": {
+          "1": "SBU_1",
+          "2": "SBU_2",
+          "3": "GND",
+          "4": "OTG0_DM",
+          "5": "OTG0_DP",
+          "6": "OTG0_DP",
+          "7": "OTG0_DM",
+          "8": "GND",
+          "9": "SBU_2",
+          "10": "SBU_1"
+        }
+      },
+      {
+        "des": "U62",
+        "nets": {
+          "1": "TYPEC1_SSTX_1P",
+          "2": "TYPEC1_SSTX_1N",
+          "3": "GND",
+          "4": "TYPEC1_SSRX1P",
+          "5": "TYPEC1_SSRX1N",
+          "6": "TYPEC1_SSRX1N",
+          "7": "TYPEC1_SSRX1P",
+          "8": "GND",
+          "9": "TYPEC1_SSTX_1N",
+          "10": "TYPEC1_SSTX_1P"
+        }
+      },
+      {
+        "des": "U63",
+        "nets": {
+          "1": "USB30_SSRXN",
+          "2": "USB30_SSRXP",
+          "3": "GND",
+          "4": "HOST0_DP",
+          "5": "HOST0_DM",
+          "6": "HOST0_DM",
+          "7": "HOST0_DP",
+          "8": "GND",
+          "9": "USB30_SSRXP",
+          "10": "USB30_SSRXN"
+        }
+      },
+      {
+        "des": "U64",
+        "nets": {
+          "1": "USB30_2_SSTX_N",
+          "2": "USB30_2_SSTX_P",
+          "3": "GND",
+          "4": "OTG1_DP",
+          "5": "OTG1_DM",
+          "6": "OTG1_DM",
+          "7": "OTG1_DP",
+          "8": "GND",
+          "9": "USB30_2_SSTX_P",
+          "10": "USB30_2_SSTX_N"
+        }
+      },
+      {
+        "des": "U162",
+        "nets": {
+          "1": "DM4",
+          "2": "DP4",
+          "3": "GND",
+          "4": "DM3",
+          "5": "DP3",
+          "6": "DP3",
+          "7": "DM3",
+          "8": "GND",
+          "9": "DP4",
+          "10": "DM4"
+        }
+      },
+      {
+        "des": "U69",
+        "nets": {
+          "1": "HDMI0_TX1N_PORT",
+          "2": "HDMI0_TX1P_PORT",
+          "3": "GND",
+          "4": "HDMI0_TX2N_PORT",
+          "5": "HDMI0_TX2P_PORT",
+          "6": "HDMI0_TX2P_PORT",
+          "7": "HDMI0_TX2N_PORT",
+          "8": "GND",
+          "9": "HDMI0_TX1P_PORT",
+          "10": "HDMI0_TX1N_PORT"
+        }
+      },
+      {
+        "des": "U70",
+        "nets": {
+          "1": "HDMI0_TX3N_PORT",
+          "2": "HDMI0_TX3P_PORT",
+          "3": "GND",
+          "4": "HDMI0_TX0N_PORT",
+          "5": "HDMI0_TX0P_PORT",
+          "6": "HDMI0_TX0P_PORT",
+          "7": "HDMI0_TX0N_PORT",
+          "8": "GND",
+          "9": "HDMI0_TX3P_PORT",
+          "10": "HDMI0_TX3N_PORT"
+        }
+      },
+      {
+        "des": "U77",
+        "nets": {
+          "1": "HDMI1_TX1N_PORT",
+          "2": "HDMI1_TX1P_PORT",
+          "3": "GND",
+          "4": "HDMI1_TX2N_PORT",
+          "5": "HDMI1_TX2P_PORT",
+          "6": "HDMI1_TX2P_PORT",
+          "7": "HDMI1_TX2N_PORT",
+          "8": "GND",
+          "9": "HDMI1_TX1P_PORT",
+          "10": "HDMI1_TX1N_PORT"
+        }
+      },
+      {
+        "des": "U78",
+        "nets": {
+          "1": "HDMI1_TX3N_PORT",
+          "2": "HDMI1_TX3P_PORT",
+          "3": "GND",
+          "4": "HDMI1_TX0N_PORT",
+          "5": "HDMI1_TX0P_PORT",
+          "6": "HDMI1_TX0P_PORT",
+          "7": "HDMI1_TX0N_PORT",
+          "8": "GND",
+          "9": "HDMI1_TX3P_PORT",
+          "10": "HDMI1_TX3N_PORT"
+        }
+      },
+      {
+        "des": "U85",
+        "nets": {
+          "1": "RX_D1N_PORT",
+          "2": "RX_D1P_PORT",
+          "3": "GND",
+          "4": "RX_D2N_PORT",
+          "5": "RX_D2P_PORT",
+          "6": "RX_D2P_PORT",
+          "7": "RX_D2N_PORT",
+          "8": "GND",
+          "9": "RX_D1P_PORT",
+          "10": "RX_D1N_PORT"
+        }
+      },
+      {
+        "des": "U86",
+        "nets": {
+          "1": "RX_CLKN_PORT",
+          "2": "RX_CLKP_PORT",
+          "3": "GND",
+          "4": "RX_D0N_PORT",
+          "5": "RX_D0P_PORT",
+          "6": "RX_D0P_PORT",
+          "7": "RX_D0N_PORT",
+          "8": "GND",
+          "9": "RX_CLKP_PORT",
+          "10": "RX_CLKN_PORT"
+        }
+      }
+    ]
+  },
+  {
+    "model": "MT9700-N",
+    "count": 11,
+    "packs": {
+      "SOT-23-5_L2.9-W1.6-P0.95-LS2.9-BL": 11
+    },
+    "val": "",
+    "desc": "类型:限流开关;通道数:1;输入控制逻辑:高电平有效;最大连续电流:2A;工作电压:2.4V~5.5V;导通电阻:80mΩ;",
+    "instances": [
+      {
+        "des": "U11",
+        "nets": {
+          "1": "VCC3V3_SD",
+          "2": "GND",
+          "3": "$21N11184",
+          "4": "VCC_3V3_S3",
+          "5": "VCC_3V3_S3"
+        }
+      },
+      {
+        "des": "U148",
+        "nets": {
+          "1": "VCC_3V3_mipi1",
+          "2": "GND",
+          "3": "$26N12916",
+          "4": "VCC_3V3_S0",
+          "5": "VCC_3V3_S3"
+        }
+      },
+      {
+        "des": "U149",
+        "nets": {
+          "1": "VCC_3V3_mipi0",
+          "2": "GND",
+          "3": "$26N12924",
+          "4": "VCC_3V3_S0",
+          "5": "VCC_3V3_S3"
+        }
+      },
+      {
+        "des": "U150",
+        "nets": {
+          "1": "EDP_3V3",
+          "2": "GND",
+          "3": "$29N7225",
+          "4": "VCC_3V3_S0",
+          "5": "VCC_3V3_S3"
+        }
+      },
+      {
+        "des": "U60",
+        "nets": {
+          "1": "USB_VBUS0",
+          "2": "GND",
+          "3": "$31N1148",
+          "4": "$31N1969",
+          "5": "VCC5V0_SYS"
+        }
+      },
+      {
+        "des": "U61",
+        "nets": {
+          "1": "USB_VBUS1",
+          "2": "GND",
+          "3": "$31N1387",
+          "4": "$31N1970",
+          "5": "VCC5V0_SYS"
+        }
+      },
+      {
+        "des": "U66",
+        "nets": {
+          "1": "USB_VBUS2",
+          "2": "GND",
+          "3": "$32N1343",
+          "4": "$32N6503",
+          "5": "VCC5V0_SYS"
+        }
+      },
+      {
+        "des": "U67",
+        "nets": {
+          "1": "USB_VBUS3",
+          "2": "GND",
+          "3": "$32N1346",
+          "4": "$32N6502",
+          "5": "VCC5V0_SYS"
+        }
+      },
+      {
+        "des": "U145",
+        "nets": {
+          "1": "VCC_5V0_CAN",
+          "2": "GND",
+          "3": "$43N39",
+          "4": "VCC5V0_SYS",
+          "5": "VCC5V0_SYS"
+        }
+      },
+      {
+        "des": "U103",
+        "nets": {
+          "1": "VCC_3V3_CAN1",
+          "2": "GND",
+          "3": "$43N44",
+          "4": "VCC_3V3_S0",
+          "5": "VCC_3V3_S3"
+        }
+      },
+      {
+        "des": "U147",
+        "nets": {
+          "1": "VCC_3V3_CAN0",
+          "2": "GND",
+          "3": "$43N50",
+          "4": "VCC_3V3_S3",
+          "5": "VCC_3V3_S3"
+        }
+      }
+    ]
+  },
+  {
+    "model": "ESD5451N",
+    "count": 8,
+    "packs": {
+      "DFN1006-2L-BI": 8
+    },
+    "val": "",
+    "desc": "",
+    "instances": [
+      {
+        "des": "U29",
+        "nets": {
+          "1": "GND",
+          "2": "$26N1122"
+        }
+      },
+      {
+        "des": "U28",
+        "nets": {
+          "1": "GND",
+          "2": "$26N1124"
+        }
+      },
+      {
+        "des": "U27",
+        "nets": {
+          "1": "GND",
+          "2": "$26N1126"
+        }
+      },
+      {
+        "des": "U26",
+        "nets": {
+          "1": "GND",
+          "2": "$26N1128"
+        }
+      },
+      {
+        "des": "U34",
+        "nets": {
+          "1": "GND",
+          "2": "$26N12564"
+        }
+      },
+      {
+        "des": "U33",
+        "nets": {
+          "1": "GND",
+          "2": "$26N12557"
+        }
+      },
+      {
+        "des": "U32",
+        "nets": {
+          "1": "GND",
+          "2": "$26N2541"
+        }
+      },
+      {
+        "des": "U31",
+        "nets": {
+          "1": "GND",
+          "2": "$26N2543"
+        }
+      }
+    ]
+  },
+  {
+    "model": "BLM18KG101TN1D",
+    "count": 8,
+    "packs": {
+      "L0603": 8
+    },
+    "val": "",
+    "desc": "标称阻抗@测试频率:100Ω@100MHz;误差:±25%;直流电阻(RDC):30mΩ;",
+    "instances": [
+      {
+        "des": "U56",
+        "nets": {
+          "1": "$30N959",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U59",
+        "nets": {
+          "1": "$31N873",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U68",
+        "nets": {
+          "1": "$32N1935",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U71",
+        "nets": {
+          "1": "$33N1651",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U79",
+        "nets": {
+          "1": "$34N1651",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U87",
+        "nets": {
+          "1": "$35N3188",
+          "2": "GND"
+        }
+      },
+      {
+        "des": "U110",
+        "nets": {
+          "1": "VCC_1V8_S0",
+          "2": "VCCA1V8_CODEC"
+        }
+      },
+      {
+        "des": "U112",
+        "nets": {
+          "1": "VCCA_3V3_S0",
+          "2": "VCCA3V3_CODEC"
+        }
+      }
+    ]
+  },
+  {
+    "model": "TP5108E23E-18",
+    "count": 5,
+    "packs": {
+      "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL": 5
+    },
+    "val": "",
+    "desc": "输出类型:-;",
+    "instances": [
+      {
+        "des": "U36",
+        "nets": {
+          "1": "VCC_3V3_S3",
+          "2": "GND",
+          "3": "$27N1315",
+          "4": "",
+          "5": "VCC1V8_MIPI_CSI_0"
+        }
+      },
+      {
+        "des": "U39",
+        "nets": {
+          "1": "VCC_3V3_S3",
+          "2": "GND",
+          "3": "$27N2801",
+          "4": "",
+          "5": "VCC1V8_MIPI_CSI_1"
+        }
+      },
+      {
+        "des": "U42",
+        "nets": {
+          "1": "VCC_3V3_S3",
+          "2": "GND",
+          "3": "$28N1315",
+          "4": "",
+          "5": "VCC1V8_MIPI_CSI_2"
+        }
+      },
+      {
+        "des": "U45",
+        "nets": {
+          "1": "VCC_3V3_S3",
+          "2": "GND",
+          "3": "$28N2801",
+          "4": "",
+          "5": "VCC1V8_MIPI_CSI_3"
+        }
+      },
+      {
+        "des": "U138",
+        "nets": {
+          "1": "VCC5V0_SYS",
+          "2": "GND",
+          "3": "VCC5V0_SYS",
+          "4": "",
+          "5": "VCC_ADC_1V8"
+        }
+      }
+    ]
+  },
+  {
+    "model": "TP5108E23E-28",
+    "count": 4,
+    "packs": {
+      "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL": 4
+    },
+    "val": "",
+    "desc": "输出类型:-;",
+    "instances": [
+      {
+        "des": "U35",
+        "nets": {
+          "1": "VCC_3V3_S3",
+          "2": "GND",
+          "3": "$27N1314",
+          "4": "",
+          "5": "VCC2V8_MIPI_CSI_0"
+        }
+      },
+      {
+        "des": "U38",
+        "nets": {
+          "1": "VCC_3V3_S3",
+          "2": "GND",
+          "3": "$27N2823",
+          "4": "",
+          "5": "VCC2V8_MIPI_CSI_1"
+        }
+      },
+      {
+        "des": "U41",
+        "nets": {
+          "1": "VCC_3V3_S3",
+          "2": "GND",
+          "3": "$28N1314",
+          "4": "",
+          "5": "VCC2V8_MIPI_CSI_2"
+        }
+      },
+      {
+        "des": "U44",
+        "nets": {
+          "1": "VCC_3V3_S3",
+          "2": "GND",
+          "3": "$28N2823",
+          "4": "",
+          "5": "VCC2V8_MIPI_CSI_3"
+        }
+      }
+    ]
+  },
+  {
+    "model": "TPRT9013-12GB",
+    "count": 4,
+    "packs": {
+      "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL": 4
+    },
+    "val": "",
+    "desc": "输出类型:固定;工作电压:7V;输出电压:1.2V;输出电流:500mA;电源纹波抑制比(PSRR):70dB@(1kHz);输出极性:正极;",
+    "instances": [
+      {
+        "des": "U37",
+        "nets": {
+          "1": "VCC_3V3_S3",
+          "2": "GND",
+          "3": "$27N1600",
+          "4": "",
+          "5": "VCC1V2_MIPI_CSI_0"
+        }
+      },
+      {
+        "des": "U40",
+        "nets": {
+          "1": "VCC_3V3_S3",
+          "2": "GND",
+          "3": "$27N2817",
+          "4": "",
+          "5": "VCC1V2_MIPI_CSI_1"
+        }
+      },
+      {
+        "des": "U43",
+        "nets": {
+          "1": "VCC_3V3_S3",
+          "2": "GND",
+          "3": "$28N1600",
+          "4": "",
+          "5": "VCC1V2_MIPI_CSI_2"
+        }
+      },
+      {
+        "des": "U46",
+        "nets": {
+          "1": "VCC_3V3_S3",
+          "2": "GND",
+          "3": "$28N2817",
+          "4": "",
+          "5": "VCC1V2_MIPI_CSI_3"
+        }
+      }
+    ]
+  },
+  {
+    "model": "FTC252012SR24MBCA",
+    "count": 3,
+    "packs": {
+      "IND-SMD_L2.5-W2.0_MHCHL2520": 3
+    },
+    "val": "240nH",
+    "desc": "电感值:240nH;精度:±20%;额定电流:8A;饱和电流(Isat):9.3A;类型:一体成型电感;",
+    "instances": [
+      {
+        "des": "U10",
+        "nets": {
+          "1": "$18N3258",
+          "2": "VDD_CPU_BIG1_S0"
+        }
+      },
+      {
+        "des": "U12",
+        "nets": {
+          "1": "$18N3280",
+          "2": "VDD_NPU_S0"
+        }
+      },
+      {
+        "des": "U8",
+        "nets": {
+          "1": "$18N3303",
+          "2": "VDD_CPU_BIG0_S0"
+        }
+      }
+    ]
+  },
+  {
+    "model": "HDMI-001C",
+    "count": 3,
+    "packs": {
+      "HDMI-SMD_HDMI-001C": 3
+    },
+    "val": "",
+    "desc": "",
+    "instances": [
+      {
+        "des": "USB4",
+        "nets": {
+          "1": "HDMI0_TX2P_PORT",
+          "2": "GND",
+          "3": "HDMI0_TX2N_PORT",
+          "4": "HDMI0_TX1P_PORT",
+          "5": "GND",
+          "6": "HDMI0_TX1N_PORT",
+          "7": "HDMI0_TX0P_PORT",
+          "8": "GND",
+          "9": "HDMI0_TX0N_PORT",
+          "10": "HDMI0_TX3P_PORT",
+          "11": "GND",
+          "12": "HDMI0_TX3N_PORT",
+          "13": "HDMI0_TX_CEC_PORT",
+          "14": "HDMI0_EARC+",
+          "15": "HDMI0_TX_SCL_PORT",
+          "16": "HDMI0_TX_SDA_PORT",
+          "17": "GND",
+          "18": "VCC5V_HDMI_TX0",
+          "19": "HDMI0_EARC-",
+          "20": "$33N1651"
+        }
+      },
+      {
+        "des": "USB5",
+        "nets": {
+          "1": "HDMI1_TX2P_PORT",
+          "2": "GND",
+          "3": "HDMI1_TX2N_PORT",
+          "4": "HDMI1_TX1P_PORT",
+          "5": "GND",
+          "6": "HDMI1_TX1N_PORT",
+          "7": "HDMI1_TX0P_PORT",
+          "8": "GND",
+          "9": "HDMI1_TX0N_PORT",
+          "10": "HDMI1_TX3P_PORT",
+          "11": "GND",
+          "12": "HDMI1_TX3N_PORT",
+          "13": "HDMI1_TX_CEC_PORT",
+          "14": "HDMI1_EARC+",
+          "15": "HDMI1_TX_SCL_PORT",
+          "16": "HDMI1_TX_SDA_PORT",
+          "17": "GND",
+          "18": "VCC5V_HDMI_TX1",
+          "19": "HDMI1_EARC-",
+          "20": "$34N1651"
+        }
+      },
+      {
+        "des": "USB6",
+        "nets": {
+          "1": "RX_D2P_PORT",
+          "2": "GND",
+          "3": "RX_D2N_PORT",
+          "4": "RX_D1P_PORT",
+          "5": "GND",
+          "6": "RX_D1N_PORT",
+          "7": "RX_D0P_PORT",
+          "8": "GND",
+          "9": "RX_D0N_PORT",
+          "10": "RX_CLKP_PORT",
+          "11": "GND",
+          "12": "RX_CLKN_PORT",
+          "13": "RX_CEC_PORT",
+          "14": "",
+          "15": "RX_SCL_PORT",
+          "16": "RX_SDA_PORT",
+          "17": "GND",
+          "18": "$35N3111",
+          "19": "RX_HPD_PORT",
+          "20": "$35N3188"
+        }
+      }
+    ]
+  },
+  {
+    "model": "SMTWE2050MTJ",
+    "count": 3,
+    "packs": {
+      "SMD_BD4.4-L4.4-D2.8": 3
+    },
+    "val": "",
+    "desc": "M2x4.35xL5+1.4",
+    "instances": [
+      {
+        "des": "U96",
+        "nets": {
+          "1": "GND"
+        }
+      },
+      {
+        "des": "U47",
+        "nets": {
+          "1": "GND"
+        }
+      },
+      {
+        "des": "U102",
+        "nets": {
+          "1": "GND"
+        }
+      }
+    ]
+  },
+  {
+    "model": "SM8103ADC",
+    "count": 3,
+    "packs": {
+      "TSOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL": 3
+    },
+    "val": "",
+    "desc": "功能类型:降压型;工作电压:4.2V~18V;输出电压:-;输出电流:3A;输出类型:可调;",
+    "instances": [
+      {
+        "des": "U97",
+        "nets": {
+          "1": "$39N7248",
+          "2": "GND",
+          "3": "$39N7484",
+          "4": "$39N7115",
+          "5": "VCC5V0_SYS",
+          "6": "$39N7212"
+        }
+      },
+      {
+        "des": "U101",
+        "nets": {
+          "1": "$38N6268",
+          "2": "GND",
+          "3": "$38N6282",
+          "4": "$38N6258",
+          "5": "VCC5V0_SYS",
+          "6": "$38N6263"
+        }
+      },
+      {
+        "des": "U109",
+        "nets": {
+          "1": "$37N10728",
+          "2": "GND",
+          "3": "$37N10742",
+          "4": "$37N10718",
+          "5": "VCC5V0_SYS",
+          "6": "$37N10723"
+        }
+      }
+    ]
+  },
+  {
+    "model": "MP8759GD-Z",
+    "count": 2,
+    "packs": {
+      "QFN-12_L3.0-W2.0-P0.5-TL_NB680": 2
+    },
+    "val": "",
+    "desc": "功能类型:降压型;工作电压:4.5V~26V;输出电压:600mV~5.5V;输出电流:8A;输出类型:可调;",
+    "instances": [
+      {
+        "des": "U5",
+        "nets": {
+          "1": "VDD_12V",
+          "2": "GND",
+          "3": "$16N1912",
+          "4": "",
+          "5": "VCC5V0_SYS",
+          "6": "$16N1913",
+          "7": "$16N1925",
+          "8": "$16N1924",
+          "9": "$16N1916",
+          "10": "GND",
+          "11": "$16N1926",
+          "12": "$16N1906"
+        }
+      },
+      {
+        "des": "U6",
+        "nets": {
+          "1": "VDD_12V",
+          "2": "GND",
+          "3": "$17N1195",
+          "4": "",
+          "5": "VCC4V0_SYS",
+          "6": "$17N1196",
+          "7": "$17N1203",
+          "8": "$17N1202",
+          "9": "$17N1198",
+          "10": "GND",
+          "11": "$17N1204",
+          "12": "$17N12114"
+        }
+      }
+    ]
+  },
+  {
+    "model": "RK860-2",
+    "count": 2,
+    "packs": {
+      "WLCSP-20_L2.0-W1.6-R5-C4-P0.40-TL": 2
+    },
+    "val": "",
+    "desc": "功能类型:降压型;输出类型:-;工作电压:2.7V~5.5V;输出电压:-;输出电流:7A;",
+    "instances": [
+      {
+        "des": "U7",
+        "nets": {
+          "A1": "CPU_BIG0_VSEL",
+          "A2": "BIG/NPU_EN",
+          "A3": "I2C0_SCL_M2",
+          "A4": "VDD_CPU_BIG0_S0",
+          "B1": "I2C0_SDA_M2",
+          "B2": "GND",
+          "B3": "GND",
+          "B4": "GND",
+          "C1": "GND",
+          "C2": "GND",
+          "C3": "GND",
+          "C4": "GND",
+          "D1": "VCC4V0_SYS",
+          "D2": "VCC4V0_SYS",
+          "D3": "$18N3303",
+          "D4": "$18N3303",
+          "E1": "VCC4V0_SYS",
+          "E2": "VCC4V0_SYS",
+          "E3": "$18N3303",
+          "E4": "$18N3303"
+        }
+      },
+      {
+        "des": "U3",
+        "nets": {
+          "A1": "NPU_VSEL",
+          "A2": "BIG/NPU_EN",
+          "A3": "I2C1_SCL_M2",
+          "A4": "VDD_NPU_S0",
+          "B1": "I2C1_SDA_M2",
+          "B2": "GND",
+          "B3": "GND",
+          "B4": "GND",
+          "C1": "GND",
+          "C2": "GND",
+          "C3": "GND",
+          "C4": "GND",
+          "D1": "VCC4V0_SYS",
+          "D2": "VCC4V0_SYS",
+          "D3": "$18N3280",
+          "D4": "$18N3280",
+          "E1": "VCC4V0_SYS",
+          "E2": "VCC4V0_SYS",
+          "E3": "$18N3280",
+          "E4": "$18N3280"
+        }
+      }
+    ]
+  },
+  {
+    "model": "TMI3112H",
+    "count": 2,
+    "packs": {
+      "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR": 2
+    },
+    "val": "",
+    "desc": "功能类型:降压型;输出类型:-;工作电压:2.7V~5.5V;输出电压:-;输出电流:2A;",
+    "instances": [
+      {
+        "des": "U13",
+        "nets": {
+          "1": "$18N3314",
+          "2": "GND",
+          "3": "$18N3316",
+          "4": "VCC4V0_SYS",
+          "5": "$18N3320"
+        }
+      },
+      {
+        "des": "U15",
+        "nets": {
+          "1": "$22N9068",
+          "2": "GND",
+          "3": "$22N9063",
+          "4": "VCC4V0_SYS",
+          "5": "$22N9065"
+        }
+      }
+    ]
+  },
+  {
+    "model": "LPW5209AB5F",
+    "count": 2,
+    "packs": {
+      "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL": 2
+    },
+    "val": "",
+    "desc": "类型:高侧开关;通道数:1;输入控制逻辑:高电平有效;工作电压:2.5V~6V;导通电阻:80mΩ;",
+    "instances": [
+      {
+        "des": "U14",
+        "nets": {
+          "1": "VCC_3V3_S0",
+          "2": "GND",
+          "3": "$18N3329",
+          "4": "$18N3326",
+          "5": "VCC_3V3_S3"
+        }
+      },
+      {
+        "des": "U58",
+        "nets": {
+          "1": "OTG30_VBUS",
+          "2": "GND",
+          "3": "$30N25541",
+          "4": "$30N25533",
+          "5": "VCC5V0_SYS"
+        }
+      }
+    ]
+  },
+  {
+    "model": "LPDDR5",
+    "count": 2,
+    "packs": {
+      "LPDDR5-315ball": 2
+    },
+    "val": "",
+    "desc": "",
+    "instances": [
+      {
+        "des": "U143",
+        "nets": {
+          "D1": "DDR_CH0_DQ0_A",
+          "C2": "DDR_CH0_DQ1_A",
+          "E2": "DDR_CH0_DQ2_A",
+          "D3": "DDR_CH0_DQ3_A",
+          "B5": "DDR_CH0_DQ4_A",
+          "C6": "DDR_CH0_DQ5_A",
+          "E6": "DDR_CH0_DQ6_A",
+          "F5": "DDR_CH0_DQ7_A",
+          "B3": "DDR_CH0_DQS0P_A",
+          "C4": "DDR_CH0_DQS0N_A",
+          "A4": "DDR_CH0_DM0_A",
+          "E4": "DDR_CH0_WCK0P_A",
+          "D5": "DDR_CH0_WCK0N_A",
+          "D15": "DDR_CH0_DQ8_A",
+          "C14": "DDR_CH0_DQ9_A",
+          "E14": "DDR_CH0_DQ10_A",
+          "D13": "DDR_CH0_DQ11_A",
+          "B11": "DDR_CH0_DQ12_A",
+          "C10": "DDR_CH0_DQ13_A",
+          "E10": "DDR_CH0_DQ14_A",
+          "F11": "DDR_CH0_DQ15_A",
+          "B13": "DDR_CH0_DQS1P_A",
+          "C12": "DDR_CH0_DQS1N_A",
+          "A12": "DDR_CH0_DM1_A",
+          "E12": "DDR_CH0_WCK1P_A",
+          "D11": "DDR_CH0_WCK1N_A",
+          "W15": "DDR_CH0_DQ0_B",
+          "Y14": "DDR_CH0_DQ1_B",
+          "V14": "DDR_CH0_DQ2_B",
+          "W13": "DDR_CH0_DQ3_B",
+          "AA11": "DDR_CH0_DQ4_B",
+          "Y10": "DDR_CH0_DQ5_B",
+          "V10": "DDR_CH0_DQ6_B",
+          "T11": "DDR_CH0_DQ7_B",
+          "W1": "DDR_CH0_DQ8_B",
+          "Y2": "DDR_CH0_DQ9_B",
+          "V2": "DDR_CH0_DQ10_B",
+          "W3": "DDR_CH0_DQ11_B",
+          "AA5": "DDR_CH0_DQ12_B",
+          "Y6": "DDR_CH0_DQ13_B",
+          "V6": "DDR_CH0_DQ14_B",
+          "T5": "DDR_CH0_DQ15_B",
+          "AA13": "DDR_CH0_DQS0P_B",
+          "Y12": "DDR_CH0_DQS0N_B",
+          "AB12": "DDR_CH0_DM0_B",
+          "V12": "DDR_CH0_WCK0P_B",
+          "W11": "DDR_CH0_WCK0N_B",
+          "AA3": "DDR_CH0_DQS1P_B",
+          "Y4": "DDR_CH0_DQS1N_B",
+          "AB4": "DDR_CH0_DM1_B",
+          "V4": "DDR_CH0_WCK1P_B",
+          "W5": "DDR_CH0_WCK1N_B",
+          "G4": "DDR_CH0_A0_A",
+          "H5": "DDR_CH0_A1_A",
+          "G8": "DDR_CH0_A2_A",
+          "H11": "DDR_CH0_A3_A",
+          "G10": "DDR_CH0_A4_A",
+          "H13": "DDR_CH0_A5_A",
+          "G12": "DDR_CH0_A6_A",
+          "R12": "DDR_CH0_A0_B",
+          "P11": "DDR_CH0_A1_B",
+          "R8": "DDR_CH0_A2_B",
+          "P5": "DDR_CH0_A3_B",
+          "R6": "DDR_CH0_A4_B",
+          "P3": "DDR_CH0_A5_B",
+          "R4": "DDR_CH0_A6_B",
+          "P7": "DDR_CH0_CLKP_B",
+          "N7": "DDR_CH0_CLKN_B",
+          "P9": "DDR_CH0_LP4/4X_CKE0/LP5_CS0_B",
+          "R10": "DDR_CH0_LP4/4X_CKE1/LP5_CS1_B",
+          "H1": "DDR_RESET",
+          "H9": "DDR_CH0_CLKP_A",
+          "J9": "DDR_CH0_CLKN_A",
+          "H7": "DDR_CH0_LP4/4X_CKE0/LP5_CS0_A",
+          "G6": "DDR_CH0_LP4/4X_CKE1/LP5_CS1_A",
+          "H15": "$22N9080",
+          "A7": "VDD2H_DDR_S3",
+          "A8": "VDD2H_DDR_S3",
+          "A9": "VDD2H_DDR_S3",
+          "B7": "VDD2H_DDR_S3",
+          "B9": "VDD2H_DDR_S3",
+          "C7": "VDD2H_DDR_S3",
+          "C9": "VDD2H_DDR_S3",
+          "D8": "VDD2H_DDR_S3",
+          "E7": "VDD2H_DDR_S3",
+          "E9": "VDD2H_DDR_S3",
+          "F6": "VDD2H_DDR_S3",
+          "F7": "VDD2H_DDR_S3",
+          "F9": "VDD2H_DDR_S3",
+          "F10": "VDD2H_DDR_S3",
+          "J5": "VDD2H_DDR_S3",
+          "J11": "VDD2H_DDR_S3",
+          "K1": "VDD2H_DDR_S3",
+          "K2": "VDD2H_DDR_S3",
+          "K3": "VDD2H_DDR_S3",
+          "K4": "VDD2H_DDR_S3",
+          "K5": "VDD2H_DDR_S3",
+          "K6": "VDD2H_DDR_S3",
+          "K10": "VDD2H_DDR_S3",
+          "K11": "VDD2H_DDR_S3",
+          "K12": "VDD2H_DDR_S3",
+          "K13": "VDD2H_DDR_S3",
+          "K14": "VDD2H_DDR_S3",
+          "K15": "VDD2H_DDR_S3",
+          "L6": "VDD2H_DDR_S3",
+          "L7": "VDD2H_DDR_S3",
+          "L8": "VDD2H_DDR_S3",
+          "L9": "VDD2H_DDR_S3",
+          "L10": "VDD2H_DDR_S3",
+          "M1": "VDD2H_DDR_S3",
+          "M2": "VDD2H_DDR_S3",
+          "M3": "VDD2H_DDR_S3",
+          "M4": "VDD2H_DDR_S3",
+          "M5": "VDD2H_DDR_S3",
+          "M6": "VDD2H_DDR_S3",
+          "M10": "VDD2H_DDR_S3",
+          "M11": "VDD2H_DDR_S3",
+          "M12": "VDD2H_DDR_S3",
+          "M13": "VDD2H_DDR_S3",
+          "M14": "VDD2H_DDR_S3",
+          "M15": "VDD2H_DDR_S3",
+          "N5": "VDD2H_DDR_S3",
+          "N11": "VDD2H_DDR_S3",
+          "T6": "VDD2H_DDR_S3",
+          "T7": "VDD2H_DDR_S3",
+          "T9": "VDD2H_DDR_S3",
+          "T10": "VDD2H_DDR_S3",
+          "V7": "VDD2H_DDR_S3",
+          "V9": "VDD2H_DDR_S3",
+          "W8": "VDD2H_DDR_S3",
+          "Y7": "VDD2H_DDR_S3",
+          "Y9": "VDD2H_DDR_S3",
+          "AA7": "VDD2H_DDR_S3",
+          "AA9": "VDD2H_DDR_S3",
+          "AB7": "VDD2H_DDR_S3",
+          "AB8": "VDD2H_DDR_S3",
+          "AB9": "VDD2H_DDR_S3",
+          "J4": "",
+          "J6": "",
+          "P1": "",
+          "P15": "",
+          "A1": "",
+          "A2": "",
+          "A14": "",
+          "A15": "",
+          "B1": "",
+          "B15": "",
+          "A6": "VDD2L_0V9_DDR_S3",
+          "A10": "VDD2L_0V9_DDR_S3",
+          "B6": "VDD2L_0V9_DDR_S3",
+          "B10": "VDD2L_0V9_DDR_S3",
+          "H2": "VDD2L_0V9_DDR_S3",
+          "H14": "VDD2L_0V9_DDR_S3",
+          "J2": "VDD2L_0V9_DDR_S3",
+          "J14": "VDD2L_0V9_DDR_S3",
+          "N2": "VDD2L_0V9_DDR_S3",
+          "N14": "VDD2L_0V9_DDR_S3",
+          "P2": "VDD2L_0V9_DDR_S3",
+          "P14": "VDD2L_0V9_DDR_S3",
+          "AA6": "VDD2L_0V9_DDR_S3",
+          "AA10": "VDD2L_0V9_DDR_S3",
+          "AB6": "VDD2L_0V9_DDR_S3",
+          "AB10": "VDD2L_0V9_DDR_S3",
+          "A3": "VDDQ_DDR_CK_S0",
+          "A13": "VDDQ_DDR_CK_S0",
+          "B2": "VDDQ_DDR_CK_S0",
+          "B14": "VDDQ_DDR_CK_S0",
+          "C3": "VDDQ_DDR_CK_S0",
+          "C13": "VDDQ_DDR_CK_S0",
+          "D4": "VDDQ_DDR_CK_S0",
+          "D12": "VDDQ_DDR_CK_S0",
+          "E5": "VDDQ_DDR_CK_S0",
+          "E11": "VDDQ_DDR_CK_S0",
+          "F1": "VDDQ_DDR_CK_S0",
+          "F3": "VDDQ_DDR_CK_S0",
+          "F4": "VDDQ_DDR_CK_S0",
+          "F12": "VDDQ_DDR_CK_S0",
+          "F13": "VDDQ_DDR_CK_S0",
+          "F15": "VDDQ_DDR_CK_S0",
+          "G1": "VDDQ_DDR_CK_S0",
+          "G2": "VDDQ_DDR_CK_S0",
+          "G14": "VDDQ_DDR_CK_S0",
+          "G15": "VDDQ_DDR_CK_S0",
+          "R1": "VDDQ_DDR_CK_S0",
+          "R2": "VDDQ_DDR_CK_S0",
+          "R14": "VDDQ_DDR_CK_S0",
+          "R15": "VDDQ_DDR_CK_S0",
+          "T1": "VDDQ_DDR_CK_S0",
+          "T3": "VDDQ_DDR_CK_S0",
+          "T4": "VDDQ_DDR_CK_S0",
+          "T12": "VDDQ_DDR_CK_S0",
+          "T13": "VDDQ_DDR_CK_S0",
+          "T15": "VDDQ_DDR_CK_S0",
+          "V5": "VDDQ_DDR_CK_S0",
+          "V11": "VDDQ_DDR_CK_S0",
+          "W4": "VDDQ_DDR_CK_S0",
+          "W12": "VDDQ_DDR_CK_S0",
+          "Y3": "VDDQ_DDR_CK_S0",
+          "Y13": "VDDQ_DDR_CK_S0",
+          "AA2": "VDDQ_DDR_CK_S0",
+          "AA14": "VDDQ_DDR_CK_S0",
+          "AB3": "VDDQ_DDR_CK_S0",
+          "AB13": "VDDQ_DDR_CK_S0",
+          "C1": "VCC_1V8_S3",
+          "C15": "VCC_1V8_S3",
+          "Y1": "VCC_1V8_S3",
+          "Y15": "VCC_1V8_S3",
+          "AA1": "",
+          "AA15": "",
+          "AB1": "",
+          "AB2": "",
+          "AB14": "",
+          "AB15": "",
+          "A5": "GND",
+          "A11": "GND",
+          "B4": "GND",
+          "B8": "GND",
+          "B12": "GND",
+          "C5": "GND",
+          "C8": "GND",
+          "C11": "GND",
+          "D2": "GND",
+          "D6": "GND",
+          "D7": "GND",
+          "D9": "GND",
+          "D10": "GND",
+          "D14": "GND",
+          "E1": "GND",
+          "E3": "GND",
+          "E8": "GND",
+          "E13": "GND",
+          "E15": "GND",
+          "F2": "GND",
+          "F8": "GND",
+          "F14": "GND",
+          "G3": "GND",
+          "G5": "GND",
+          "G7": "GND",
+          "G9": "GND",
+          "G11": "GND",
+          "G13": "GND",
+          "H3": "GND",
+          "H4": "GND",
+          "H6": "GND",
+          "H8": "GND",
+          "H10": "GND",
+          "H12": "GND",
+          "J1": "GND",
+          "J3": "GND",
+          "J7": "GND",
+          "J8": "GND",
+          "J10": "GND",
+          "J12": "GND",
+          "J13": "GND",
+          "J15": "GND",
+          "K7": "GND",
+          "K8": "GND",
+          "K9": "GND",
+          "L1": "GND",
+          "L2": "GND",
+          "L3": "GND",
+          "L4": "GND",
+          "L5": "GND",
+          "L11": "GND",
+          "L12": "GND",
+          "L13": "GND",
+          "L14": "GND",
+          "L15": "GND",
+          "M7": "GND",
+          "M8": "GND",
+          "M9": "GND",
+          "N1": "GND",
+          "N3": "GND",
+          "N4": "GND",
+          "N6": "GND",
+          "N8": "GND",
+          "N9": "GND",
+          "N10": "GND",
+          "N12": "GND",
+          "N13": "GND",
+          "N15": "GND",
+          "P4": "GND",
+          "P6": "GND",
+          "P8": "GND",
+          "P10": "GND",
+          "P12": "GND",
+          "P13": "GND",
+          "R3": "GND",
+          "R5": "GND",
+          "R7": "GND",
+          "R9": "GND",
+          "R11": "GND",
+          "R13": "GND",
+          "T2": "GND",
+          "T8": "GND",
+          "T14": "GND",
+          "V1": "GND",
+          "V3": "GND",
+          "V8": "GND",
+          "V13": "GND",
+          "V15": "GND",
+          "W2": "GND",
+          "W6": "GND",
+          "W7": "GND",
+          "W9": "GND",
+          "W10": "GND",
+          "W14": "GND",
+          "Y5": "GND",
+          "Y8": "GND",
+          "Y11": "GND",
+          "AA4": "GND",
+          "AA8": "GND",
+          "AA12": "GND",
+          "AB5": "GND",
+          "AB11": "GND"
+        }
+      },
+      {
+        "des": "U144",
+        "nets": {
+          "D1": "DDR_CH1_DQ0_C",
+          "C2": "DDR_CH1_DQ1_C",
+          "E2": "DDR_CH1_DQ2_C",
+          "D3": "DDR_CH1_DQ3_C",
+          "B5": "DDR_CH1_DQ4_C",
+          "C6": "DDR_CH1_DQ5_C",
+          "E6": "DDR_CH1_DQ6_C",
+          "F5": "DDR_CH1_DQ7_C",
+          "B3": "DDR_CH1_DQS0P_C",
+          "C4": "DDR_CH1_DQS0N_C",
+          "A4": "DDR_CH1_DM0_C",
+          "E4": "DDR_CH1_WCK0P_C",
+          "D5": "DDR_CH1_WCK0N_C",
+          "D15": "DDR_CH1_DQ8_C",
+          "C14": "DDR_CH1_DQ9_C",
+          "E14": "DDR_CH1_DQ10_C",
+          "D13": "DDR_CH1_DQ11_C",
+          "B11": "DDR_CH1_DQ12_C",
+          "C10": "DDR_CH1_DQ13_C",
+          "E10": "DDR_CH1_DQ14_C",
+          "F11": "DDR_CH1_DQ15_C",
+          "B13": "DDR_CH1_DQS1P_C",
+          "C12": "DDR_CH1_DQS1N_C",
+          "A12": "DDR_CH1_DM1_C",
+          "E12": "DDR_CH1_WCK1P_C",
+          "D11": "DDR_CH1_WCK1N_C",
+          "W15": "DDR_CH1_DQ0_D",
+          "Y14": "DDR_CH1_DQ1_D",
+          "V14": "DDR_CH1_DQ2_D",
+          "W13": "DDR_CH1_DQ3_D",
+          "AA11": "DDR_CH1_DQ4_D",
+          "Y10": "DDR_CH1_DQ5_D",
+          "V10": "DDR_CH1_DQ6_D",
+          "T11": "DDR_CH1_DQ7_D",
+          "W1": "DDR_CH1_DQ8_D",
+          "Y2": "DDR_CH1_DQ9_D",
+          "V2": "DDR_CH1_DQ10_D",
+          "W3": "DDR_CH1_DQ11_D",
+          "AA5": "DDR_CH1_DQ12_D",
+          "Y6": "DDR_CH1_DQ13_D",
+          "V6": "DDR_CH1_DQ14_D",
+          "T5": "DDR_CH1_DQ15_D",
+          "AA13": "DDR_CH1_DQS0P_D",
+          "Y12": "DDR_CH1_DQS0N_D",
+          "AB12": "DDR_CH1_DM0_D",
+          "V12": "DDR_CH1_WCK0P_D",
+          "W11": "DDR_CH1_WCK0N_D",
+          "AA3": "DDR_CH1_DQS1P_D",
+          "Y4": "DDR_CH1_DQS1N_D",
+          "AB4": "DDR_CH1_DM1_D",
+          "V4": "DDR_CH1_WCK1P_D",
+          "W5": "DDR_CH1_WCK1N_D",
+          "G4": "DDR_CH1_A0_C",
+          "H5": "DDR_CH1_A1_C",
+          "G8": "DDR_CH1_A2_C",
+          "H11": "DDR_CH1_A3_C",
+          "G10": "DDR_CH1_A4_C",
+          "H13": "DDR_CH1_A5_C",
+          "G12": "DDR_CH1_A6_C",
+          "R12": "DDR_CH1_A0_D",
+          "P11": "DDR_CH1_A1_D",
+          "R8": "DDR_CH1_A2_D",
+          "P5": "DDR_CH1_A3_D",
+          "R6": "DDR_CH1_A4_D",
+          "P3": "DDR_CH1_A5_D",
+          "R4": "DDR_CH1_A6_D",
+          "P7": "DDR_CH1_CLKP_D",
+          "N7": "DDR_CH1_CLKN_D",
+          "P9": "DDR_CH1_LP4/4X_CKE0/LP5_CS0_D",
+          "R10": "DDR_CH1_LP4/4X_CKE1/LP5_CS1_D",
+          "H1": "DDR_RESET",
+          "H9": "DDR_CH1_CLKP_C",
+          "J9": "DDR_CH1_CLKN_C",
+          "H7": "DDR_CH1_LP4/4X_CKE0/LP5_CS0_C",
+          "G6": "DDR_CH1_LP4/4X_CKE1/LP5_CS1_C",
+          "H15": "$23N4330",
+          "A7": "VDD2H_DDR_S3",
+          "A8": "VDD2H_DDR_S3",
+          "A9": "VDD2H_DDR_S3",
+          "B7": "VDD2H_DDR_S3",
+          "B9": "VDD2H_DDR_S3",
+          "C7": "VDD2H_DDR_S3",
+          "C9": "VDD2H_DDR_S3",
+          "D8": "VDD2H_DDR_S3",
+          "E7": "VDD2H_DDR_S3",
+          "E9": "VDD2H_DDR_S3",
+          "F6": "VDD2H_DDR_S3",
+          "F7": "VDD2H_DDR_S3",
+          "F9": "VDD2H_DDR_S3",
+          "F10": "VDD2H_DDR_S3",
+          "J5": "VDD2H_DDR_S3",
+          "J11": "VDD2H_DDR_S3",
+          "K1": "VDD2H_DDR_S3",
+          "K2": "VDD2H_DDR_S3",
+          "K3": "VDD2H_DDR_S3",
+          "K4": "VDD2H_DDR_S3",
+          "K5": "VDD2H_DDR_S3",
+          "K6": "VDD2H_DDR_S3",
+          "K10": "VDD2H_DDR_S3",
+          "K11": "VDD2H_DDR_S3",
+          "K12": "VDD2H_DDR_S3",
+          "K13": "VDD2H_DDR_S3",
+          "K14": "VDD2H_DDR_S3",
+          "K15": "VDD2H_DDR_S3",
+          "L6": "VDD2H_DDR_S3",
+          "L7": "VDD2H_DDR_S3",
+          "L8": "VDD2H_DDR_S3",
+          "L9": "VDD2H_DDR_S3",
+          "L10": "VDD2H_DDR_S3",
+          "M1": "VDD2H_DDR_S3",
+          "M2": "VDD2H_DDR_S3",
+          "M3": "VDD2H_DDR_S3",
+          "M4": "VDD2H_DDR_S3",
+          "M5": "VDD2H_DDR_S3",
+          "M6": "VDD2H_DDR_S3",
+          "M10": "VDD2H_DDR_S3",
+          "M11": "VDD2H_DDR_S3",
+          "M12": "VDD2H_DDR_S3",
+          "M13": "VDD2H_DDR_S3",
+          "M14": "VDD2H_DDR_S3",
+          "M15": "VDD2H_DDR_S3",
+          "N5": "VDD2H_DDR_S3",
+          "N11": "VDD2H_DDR_S3",
+          "T6": "VDD2H_DDR_S3",
+          "T7": "VDD2H_DDR_S3",
+          "T9": "VDD2H_DDR_S3",
+          "T10": "VDD2H_DDR_S3",
+          "V7": "VDD2H_DDR_S3",
+          "V9": "VDD2H_DDR_S3",
+          "W8": "VDD2H_DDR_S3",
+          "Y7": "VDD2H_DDR_S3",
+          "Y9": "VDD2H_DDR_S3",
+          "AA7": "VDD2H_DDR_S3",
+          "AA9": "VDD2H_DDR_S3",
+          "AB7": "VDD2H_DDR_S3",
+          "AB8": "VDD2H_DDR_S3",
+          "AB9": "VDD2H_DDR_S3",
+          "J4": "",
+          "J6": "",
+          "P1": "",
+          "P15": "",
+          "A1": "",
+          "A2": "",
+          "A14": "",
+          "A15": "",
+          "B1": "",
+          "B15": "",
+          "A6": "VDD2L_0V9_DDR_S3",
+          "A10": "VDD2L_0V9_DDR_S3",
+          "B6": "VDD2L_0V9_DDR_S3",
+          "B10": "VDD2L_0V9_DDR_S3",
+          "H2": "VDD2L_0V9_DDR_S3",
+          "H14": "VDD2L_0V9_DDR_S3",
+          "J2": "VDD2L_0V9_DDR_S3",
+          "J14": "VDD2L_0V9_DDR_S3",
+          "N2": "VDD2L_0V9_DDR_S3",
+          "N14": "VDD2L_0V9_DDR_S3",
+          "P2": "VDD2L_0V9_DDR_S3",
+          "P14": "VDD2L_0V9_DDR_S3",
+          "AA6": "VDD2L_0V9_DDR_S3",
+          "AA10": "VDD2L_0V9_DDR_S3",
+          "AB6": "VDD2L_0V9_DDR_S3",
+          "AB10": "VDD2L_0V9_DDR_S3",
+          "A3": "VDDQ_DDR_CK_S0",
+          "A13": "VDDQ_DDR_CK_S0",
+          "B2": "VDDQ_DDR_CK_S0",
+          "B14": "VDDQ_DDR_CK_S0",
+          "C3": "VDDQ_DDR_CK_S0",
+          "C13": "VDDQ_DDR_CK_S0",
+          "D4": "VDDQ_DDR_CK_S0",
+          "D12": "VDDQ_DDR_CK_S0",
+          "E5": "VDDQ_DDR_CK_S0",
+          "E11": "VDDQ_DDR_CK_S0",
+          "F1": "VDDQ_DDR_CK_S0",
+          "F3": "VDDQ_DDR_CK_S0",
+          "F4": "VDDQ_DDR_CK_S0",
+          "F12": "VDDQ_DDR_CK_S0",
+          "F13": "VDDQ_DDR_CK_S0",
+          "F15": "VDDQ_DDR_CK_S0",
+          "G1": "VDDQ_DDR_CK_S0",
+          "G2": "VDDQ_DDR_CK_S0",
+          "G14": "VDDQ_DDR_CK_S0",
+          "G15": "VDDQ_DDR_CK_S0",
+          "R1": "VDDQ_DDR_CK_S0",
+          "R2": "VDDQ_DDR_CK_S0",
+          "R14": "VDDQ_DDR_CK_S0",
+          "R15": "VDDQ_DDR_CK_S0",
+          "T1": "VDDQ_DDR_CK_S0",
+          "T3": "VDDQ_DDR_CK_S0",
+          "T4": "VDDQ_DDR_CK_S0",
+          "T12": "VDDQ_DDR_CK_S0",
+          "T13": "VDDQ_DDR_CK_S0",
+          "T15": "VDDQ_DDR_CK_S0",
+          "V5": "VDDQ_DDR_CK_S0",
+          "V11": "VDDQ_DDR_CK_S0",
+          "W4": "VDDQ_DDR_CK_S0",
+          "W12": "VDDQ_DDR_CK_S0",
+          "Y3": "VDDQ_DDR_CK_S0",
+          "Y13": "VDDQ_DDR_CK_S0",
+          "AA2": "VDDQ_DDR_CK_S0",
+          "AA14": "VDDQ_DDR_CK_S0",
+          "AB3": "VDDQ_DDR_CK_S0",
+          "AB13": "VDDQ_DDR_CK_S0",
+          "C1": "VCC_1V8_S3",
+          "C15": "VCC_1V8_S3",
+          "Y1": "VCC_1V8_S3",
+          "Y15": "VCC_1V8_S3",
+          "AA1": "",
+          "AA15": "",
+          "AB1": "",
+          "AB2": "",
+          "AB14": "",
+          "AB15": "",
+          "A5": "GND",
+          "A11": "GND",
+          "B4": "GND",
+          "B8": "GND",
+          "B12": "GND",
+          "C5": "GND",
+          "C8": "GND",
+          "C11": "GND",
+          "D2": "GND",
+          "D6": "GND",
+          "D7": "GND",
+          "D9": "GND",
+          "D10": "GND",
+          "D14": "GND",
+          "E1": "GND",
+          "E3": "GND",
+          "E8": "GND",
+          "E13": "GND",
+          "E15": "GND",
+          "F2": "GND",
+          "F8": "GND",
+          "F14": "GND",
+          "G3": "GND",
+          "G5": "GND",
+          "G7": "GND",
+          "G9": "GND",
+          "G11": "GND",
+          "G13": "GND",
+          "H3": "GND",
+          "H4": "GND",
+          "H6": "GND",
+          "H8": "GND",
+          "H10": "GND",
+          "H12": "GND",
+          "J1": "GND",
+          "J3": "GND",
+          "J7": "GND",
+          "J8": "GND",
+          "J10": "GND",
+          "J12": "GND",
+          "J13": "GND",
+          "J15": "GND",
+          "K7": "GND",
+          "K8": "GND",
+          "K9": "GND",
+          "L1": "GND",
+          "L2": "GND",
+          "L3": "GND",
+          "L4": "GND",
+          "L5": "GND",
+          "L11": "GND",
+          "L12": "GND",
+          "L13": "GND",
+          "L14": "GND",
+          "L15": "GND",
+          "M7": "GND",
+          "M8": "GND",
+          "M9": "GND",
+          "N1": "GND",
+          "N3": "GND",
+          "N4": "GND",
+          "N6": "GND",
+          "N8": "GND",
+          "N9": "GND",
+          "N10": "GND",
+          "N12": "GND",
+          "N13": "GND",
+          "N15": "GND",
+          "P4": "GND",
+          "P6": "GND",
+          "P8": "GND",
+          "P10": "GND",
+          "P12": "GND",
+          "P13": "GND",
+          "R3": "GND",
+          "R5": "GND",
+          "R7": "GND",
+          "R9": "GND",
+          "R11": "GND",
+          "R13": "GND",
+          "T2": "GND",
+          "T8": "GND",
+          "T14": "GND",
+          "V1": "GND",
+          "V3": "GND",
+          "V8": "GND",
+          "V13": "GND",
+          "V15": "GND",
+          "W2": "GND",
+          "W6": "GND",
+          "W7": "GND",
+          "W9": "GND",
+          "W10": "GND",
+          "W14": "GND",
+          "Y5": "GND",
+          "Y8": "GND",
+          "Y11": "GND",
+          "AA4": "GND",
+          "AA8": "GND",
+          "AA12": "GND",
+          "AB5": "GND",
+          "AB11": "GND"
+        }
+      }
+    ]
+  },
+  {
+    "model": "RTL8211F-CG",
+    "count": 2,
+    "packs": {
+      "WQFN-40_L5.0-W5.0-P0.4-BL-EP": 2
+    },
+    "val": "",
+    "desc": "应用功能:-;通道数:-;MAC接口:RGMII;",
+    "instances": [
+      {
+        "des": "U23",
+        "nets": {
+          "1": "$24N2548",
+          "2": "$24N2545",
+          "3": "1V05_AVDD_PHY0",
+          "4": "$24N2539",
+          "5": "$24N2542",
+          "6": "$24N2533",
+          "7": "$24N2536",
+          "8": "1V05_AVDD_PHY0",
+          "9": "$24N2527",
+          "10": "$24N2530",
+          "11": "3V3_DVDD_PHY0",
+          "12": "GMAC0_RSTN_3V3",
+          "13": "GMAC0_MDC",
+          "14": "GMAC0_MDIO",
+          "15": "GMAC0_TXD3",
+          "16": "GMAC0_TXD2",
+          "17": "GMAC0_TXD1",
+          "18": "GMAC0_TXD0",
+          "19": "GMAC0_TXEN",
+          "20": "GMAC0_TXCLK",
+          "21": "1V05_DVDD_PHY0",
+          "22": "$24N649",
+          "23": "$24N651",
+          "24": "$24N653",
+          "25": "$24N655",
+          "26": "$24N657",
+          "27": "$24N659",
+          "28": "1V8_DVDD_PHY0",
+          "29": "3V3_DVDD_PHY0",
+          "30": "$24N3139",
+          "31": "$24N1263",
+          "32": "$24N2002",
+          "33": "PHY0_LED1",
+          "34": "PHY0_LED2",
+          "35": "$24N1484",
+          "36": "PHY0_XTALIN",
+          "37": "PHY0_XTALOUT",
+          "38": "1V05_AVDD_PHY0",
+          "39": "$24N3341",
+          "40": "3V3_DVDD_PHY0",
+          "41": "GND"
+        }
+      },
+      {
+        "des": "U24",
+        "nets": {
+          "1": "$25N2548",
+          "2": "$25N2545",
+          "3": "1V05_AVDD_PHY1",
+          "4": "$25N2539",
+          "5": "$25N2542",
+          "6": "$25N2533",
+          "7": "$25N2536",
+          "8": "1V05_AVDD_PHY1",
+          "9": "$25N2527",
+          "10": "$25N2530",
+          "11": "3V3_DVDD_PHY1",
+          "12": "GMAC1_RSTN",
+          "13": "GMAC1_MDC",
+          "14": "GMAC1_MDIO",
+          "15": "GMAC1_TXD3",
+          "16": "GMAC1_TXD2",
+          "17": "GMAC1_TXD1",
+          "18": "GMAC1_TXD0",
+          "19": "GMAC1_TXEN",
+          "20": "GMAC1_TXCLK",
+          "21": "1V05_DVDD_PHY1",
+          "22": "$25N649",
+          "23": "$25N651",
+          "24": "$25N653",
+          "25": "$25N655",
+          "26": "$25N657",
+          "27": "$25N659",
+          "28": "3V3_DVDD_PHY1",
+          "29": "3V3_DVDD_PHY1",
+          "30": "$25N3139",
+          "31": "$25N1263",
+          "32": "$25N2002",
+          "33": "PHY1_LED1",
+          "34": "PHY1_LED2",
+          "35": "$25N1484",
+          "36": "PHY1_XTALIN",
+          "37": "PHY1_XTALOUT",
+          "38": "1V05_AVDD_PHY1",
+          "39": "$25N3341",
+          "40": "3V3_DVDD_PHY1",
+          "41": "GND"
+        }
+      }
+    ]
+  },
+  {
+    "model": "SY7201ABC",
+    "count": 2,
+    "packs": {
+      "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR": 2
+    },
+    "val": "",
+    "desc": "30V 大电流LED驱动IC",
+    "instances": [
+      {
+        "des": "U25",
+        "nets": {
+          "1": "$26N1064",
+          "2": "GND",
+          "3": "MIPI_LED-_0",
+          "4": "LCD0_BL_PWM7_M3",
+          "5": "MIPI_LED+_0",
+          "6": "VCC5V0_SYS"
+        }
+      },
+      {
+        "des": "U30",
+        "nets": {
+          "1": "$26N2471",
+          "2": "GND",
+          "3": "MIPI_LED-_1",
+          "4": "LCD1_BL_PWM15_M2",
+          "5": "MIPI_LED+_1",
+          "6": "VCC5V0_SYS"
+        }
+      }
+    ]
+  },
+  {
+    "model": "HT6872",
+    "count": 2,
+    "packs": {
+      "SOP-8_L4.9-W3.9-P1.27-LS6.0-BL": 2
+    },
+    "val": "",
+    "desc": "功放类型:D类功放;扬声器通道数:单声道;输出功率:3.85Wx1@4Ω;",
+    "instances": [
+      {
+        "des": "U115",
+        "nets": {
+          "1": "$40N22472",
+          "2": "$40N22368",
+          "3": "$40N21514",
+          "4": "$40N21510",
+          "5": "$40N22158",
+          "6": "VCC5V0_SYS",
+          "7": "HT6872_AGND",
+          "8": "$40N22232"
+        }
+      },
+      {
+        "des": "U119",
+        "nets": {
+          "1": "$40N23002",
+          "2": "$40N23004",
+          "3": "$40N22996",
+          "4": "$40N22998",
+          "5": "$40N23008",
+          "6": "VCC5V0_SYS",
+          "7": "HT6872_AGND",
+          "8": "$40N23006"
+        }
+      }
+    ]
+  },
+  {
+    "model": "WAFER-MX1.25-2PWB",
+    "count": 2,
+    "packs": {
+      "CONN-SMD_2P-P1.25_XUNPU_WAFER-MX1.25-2PWB": 2
+    },
+    "val": "",
+    "desc": "插针结构:1x2P;间距:1.25mm;安装方式:卧贴;参考系列:PicoBlade(MX 1.25);总PIN数:2P;排数:1;每排PIN数:2;行距:-;",
+    "instances": [
+      {
+        "des": "U116",
+        "nets": {
+          "1": "$40N22320",
+          "2": "$40N22329",
+          "3": "HT6872_AGND",
+          "4": "HT6872_AGND"
+        }
+      },
+      {
+        "des": "U120",
+        "nets": {
+          "1": "$40N30660",
+          "2": "$40N22984",
+          "3": "HT6872_AGND",
+          "4": "HT6872_AGND"
+        }
+      }
+    ]
+  },
+  {
+    "model": "74LVC1G125GW,125",
+    "count": 2,
+    "packs": {
+      "SOT-353_L2.1-W1.3-P0.65-LS2.3-BR": 2
+    },
+    "val": "",
+    "desc": "输入类型:-;工作电压:1.65V~5.5V;元件数:1;每个元件位数:1;灌电流(IOL):32mA;拉电流(IOH):32mA;",
+    "instances": [
+      {
+        "des": "U129",
+        "nets": {
+          "1": "GND",
+          "2": "UART2_TX_M0_DBG",
+          "3": "GND",
+          "4": "DBG_TX",
+          "5": "VCC_3V3_S3"
+        }
+      },
+      {
+        "des": "U132",
+        "nets": {
+          "1": "GND",
+          "2": "DBG_RX",
+          "3": "GND",
+          "4": "UART2_RX_M0_DBG",
+          "5": "VCC_3V3_S3"
+        }
+      }
+    ]
+  },
+  {
+    "model": "RK3588",
+    "count": 1,
+    "packs": {
+      "FCBGA-1088_L23.0-W23.0-P0.65-TL_RK3588": 1
+    },
+    "val": "",
+    "desc": "",
+    "instances": [
+      {
+        "des": "U139",
+        "nets": {
+          "F2": "DDR_CH0_DQ12_B",
+          "F1": "DDR_CH0_DQ4_B",
+          "E4": "DDR_CH0_DM1_B",
+          "E2": "DDR_CH0_DQ14_B",
+          "E1": "DDR_CH0_DQ13_B",
+          "D2": "DDR_CH0_DQ8_B",
+          "D1": "DDR_CH0_DQ15_B",
+          "C2": "DDR_CH0_DQ10_B",
+          "C1": "DDR_CH0_DQ9_B",
+          "B1": "DDR_CH0_DQ11_B",
+          "AC2": "DDR_CH0_DQ11_A",
+          "AC1": "DDR_CH0_DQ10_A",
+          "AB4": "DDR_CH0_DM1_A",
+          "AB2": "DDR_CH0_DQ8_A",
+          "AB1": "DDR_CH0_DQ9_A",
+          "AA5": "DDR_CH0_DQS1P_A",
+          "AA4": "DDR_CH0_DQS1N_A",
+          "AA2": "DDR_CH0_DQ15_A",
+          "AA1": "DDR_CH0_DQ14_A",
+          "H7": "$3N2762",
+          "H5": "DDR_CH0_WCK1N_B",
+          "H4": "DDR_CH0_WCK1P_B",
+          "H2": "DDR_CH0_DQ7_B",
+          "H1": "DDR_CH0_DQ0_B",
+          "G4": "DDR_CH0_DM0_B",
+          "G2": "DDR_CH0_DQ5_B",
+          "G1": "DDR_CH0_DQ6_B",
+          "F5": "DDR_CH0_DQS1P_B",
+          "F4": "DDR_CH0_DQS1N_B",
+          "W8": "$3N2756",
+          "W5": "DDR_CH0_WCK1N_A",
+          "W4": "DDR_CH0_WCK1P_A",
+          "W1": "DDR_CH0_DQ4_A",
+          "V7": "DDR_CH0_WCK0P_A",
+          "V6": "DDR_CH0_WCK0N_A",
+          "V2": "DDR_CH0_DQ5_A",
+          "V1": "DDR_CH0_DQ6_A",
+          "U11": "VDD_DDR_S0",
+          "U5": "DDR_CH0_DQS0P_A",
+          "U4": "DDR_CH0_DQS0N_A",
+          "U2": "DDR_CH0_DQ7_A",
+          "U1": "DDR_CH0_DQ0_A",
+          "Y4": "DDR_CH0_DM0_A",
+          "Y2": "DDR_CH0_DQ13_A",
+          "Y1": "DDR_CH0_DQ12_A",
+          "P13": "VDD_DDR_S0",
+          "P12": "VDD_DDR_S0",
+          "P10": "VDDQ_DDR_CK_S0",
+          "P7": "DDR_CH0_LP4/4X_CKE0/LP5_CS0_A",
+          "P5": "DDR_CH0_A3_A",
+          "P4": "DDR_CH0_A2_A",
+          "P2": "DDR_CH0_A5_A",
+          "N13": "VDD_DDR_S0",
+          "N12": "VDDA_DDR_PLL_S0",
+          "N10": "VDDQ_DDR_CK_S0",
+          "N8": "VDDQ_DDR_CKE_S3",
+          "N7": "DDR_CH0_LP4/4X_CKE1/LP5_CS1_A",
+          "N5": "DDR_CH0_A2_B",
+          "N4": "DDR_CH0_A3_B",
+          "N2": "DDR_CH0_CLKP_A",
+          "N1": "DDR_CH0_CLKN_A",
+          "T12": "VDD_DDR_S0",
+          "T10": "VDDQ_DDR_CK_S0",
+          "T8": "DDR_CH0_A1_A",
+          "T7": "DDR_CH0_A0_A",
+          "T5": "DDR_CH0_A6_A",
+          "T4": "DDR_RESET",
+          "T2": "DDR_CH0_DQ1_A",
+          "T1": "DDR_CH0_DQ2_A",
+          "R12": "VDD_DDR_S0",
+          "R10": "VDDQ_DDR_CK_S0",
+          "R7": "",
+          "R6": "",
+          "R2": "DDR_CH0_DQ3_A",
+          "R1": "DDR_CH0_A4_A",
+          "M12": "VCCA_1V8_S0",
+          "M11": "GND",
+          "M10": "VDDQ_DDR_CK_S0",
+          "M8": "DDR_CH0_A0_B",
+          "M7": "DDR_CH0_A6_B",
+          "M5": "DDR_CH0_A1_B",
+          "M2": "DDR_CH0_CLKP_B",
+          "M1": "DDR_CH0_CLKN_B",
+          "K7": "",
+          "K5": "DDR_CH0_WCK0P_B",
+          "K4": "DDR_CH0_WCK0N_B",
+          "K2": "DDR_CH0_DQ3_B",
+          "K1": "DDR_CH0_A4_B",
+          "J8": "DDR_CH0_DQS0P_B",
+          "J7": "DDR_CH0_DQS0N_B",
+          "J2": "DDR_CH0_DQ1_B",
+          "J1": "DDR_CH0_DQ2_B",
+          "L5": "DDR_CH0_LP4/4X_CKE0/LP5_CS0_B",
+          "L4": "DDR_CH0_LP4/4X_CKE1/LP5_CS1_B",
+          "L2": "DDR_CH0_A5_B",
+          "L10": "VDDQ_DDR_CK_S0",
+          "L8": "",
+          "L7": "",
+          "C19": "",
+          "B14": "DDR_CH1_A5_D",
+          "B13": "DDR_CH1_CLKP_D",
+          "B12": "DDR_CH1_CLKP_C",
+          "B10": "DDR_CH1_DQ3_C",
+          "B9": "DDR_CH1_DQ1_C",
+          "B8": "DDR_CH1_DQ7_C",
+          "B7": "DDR_CH1_DQ5_C",
+          "B5": "DDR_CH1_DQ13_C",
+          "B4": "DDR_CH1_DQ15_C",
+          "B3": "DDR_CH1_DQ9_C",
+          "B2": "DDR_CH1_DQ11_C",
+          "E21": "DDR_CH1_DQS1N_D",
+          "E19": "",
+          "E17": "DDR_CH1_WCK0P_D",
+          "E16": "DDR_CH1_LP4/4X_CKE1/LP5_CS1_D",
+          "E14": "DDR_CH1_A3_D",
+          "E11": "DDR_CH1_LP4/4X_CKE1/LP5_CS1_C",
+          "E10": "",
+          "E5": "DDR_CH1_DQS1P_C",
+          "D22": "DDR_CH1_DM1_D",
+          "D21": "DDR_CH1_DQS1P_D",
+          "D20": "DDR_CH1_DM0_D",
+          "D19": "",
+          "D17": "DDR_CH1_WCK0N_D",
+          "D16": "DDR_CH1_LP4/4X_CKE0/LP5_CS0_D",
+          "D14": "DDR_CH1_A6_D",
+          "D11": "DDR_CH1_LP4/4X_CKE0/LP5_CS0_C",
+          "D7": "DDR_CH1_WCK1P_C",
+          "H11": "",
+          "G18": "DDR_CH1_WCK1N_D",
+          "G16": "DDR_CH1_DQS0N_D",
+          "G14": "DDR_CH1_A1_D",
+          "G13": "DDR_CH1_A2_D",
+          "G11": "",
+          "G8": "$3N2761",
+          "F18": "$3N2765",
+          "H18": "DDR_CH1_WCK1P_D",
+          "H16": "DDR_CH1_DQS0P_D",
+          "H15": "DDR_CH1_A0_D",
+          "H13": "VDDQ_DDR_CKE_S3",
+          "K16": "VCCA_1V8_S0",
+          "K15": "VDDQ_DDR_CK_S0",
+          "K14": "VDDQ_DDR_CK_S0",
+          "K13": "VDDQ_DDR_CK_S0",
+          "K12": "VDDQ_DDR_CK_S0",
+          "K11": "VDDQ_DDR_CK_S0",
+          "M13": "VDDQ_DDR_CK_S0",
+          "L18": "VDD_DDR_S0",
+          "L17": "VDD_DDR_S0",
+          "L16": "GND",
+          "L15": "VDDA_DDR_PLL_S0",
+          "L14": "VDD_DDR_S0",
+          "L13": "VDD_DDR_S0",
+          "L12": "VDD_DDR_S0",
+          "L11": "VDD_DDR_S0",
+          "A15": "DDR_CH1_A4_D",
+          "A13": "DDR_CH1_CLKN_D",
+          "A12": "DDR_CH1_CLKN_C",
+          "A9": "DDR_CH1_DQ2_C",
+          "A8": "DDR_CH1_DQ0_C",
+          "A7": "DDR_CH1_DQ6_C",
+          "A6": "DDR_CH1_DQ4_C",
+          "A5": "DDR_CH1_DQ12_C",
+          "A4": "DDR_CH1_DQ14_C",
+          "A3": "DDR_CH1_DQ8_C",
+          "A2": "DDR_CH1_DQ10_C",
+          "B23": "DDR_CH1_DQ11_D",
+          "B22": "DDR_CH1_DQ9_D",
+          "B21": "DDR_CH1_DQ15_D",
+          "B20": "DDR_CH1_DQ13_D",
+          "B18": "DDR_CH1_DQ5_D",
+          "B17": "DDR_CH1_DQ7_D",
+          "B16": "DDR_CH1_DQ1_D",
+          "B15": "DDR_CH1_DQ3_D",
+          "A23": "DDR_CH1_DQ10_D",
+          "A22": "DDR_CH1_DQ8_D",
+          "A21": "DDR_CH1_DQ14_D",
+          "A20": "DDR_CH1_DQ12_D",
+          "A19": "DDR_CH1_DQ4_D",
+          "A18": "DDR_CH1_DQ6_D",
+          "A17": "DDR_CH1_DQ0_D",
+          "A16": "DDR_CH1_DQ2_D",
+          "E9": "DDR_CH1_DQS0P_C",
+          "E7": "DDR_CH1_WCK1N_C",
+          "D9": "DDR_CH1_DQS0N_C",
+          "D5": "DDR_CH1_DQS1N_C",
+          "D4": "DDR_CH1_DM1_C",
+          "F8": "DDR_CH1_DM0_C",
+          "H9": "DDR_CH1_WCK0N_C",
+          "G9": "DDR_CH1_WCK0P_C",
+          "B11": "DDR_CH1_A5_C",
+          "D13": "DDR_CH1_A3_C",
+          "D10": "DDR_CH1_A6_C",
+          "A10": "DDR_CH1_A4_C",
+          "E13": "DDR_CH1_A2_C",
+          "G12": "DDR_CH1_A0_C",
+          "F12": "DDR_CH1_A1_C",
+          "AA34": "$4N965",
+          "AA33": "EMMC_D3",
+          "AA32": "EMMC_D5",
+          "V34": "$4N967",
+          "V33": "EMMC_D7",
+          "V32": "EMMC_D2",
+          "V26": "VCC_1V8_S3",
+          "W34": "EMMC_CMD",
+          "W33": "EMMC_D1",
+          "W32": "EMMC_D6",
+          "Y34": "EMMC_STRB",
+          "Y33": "EMMC_D0",
+          "Y32": "EMMC_D4",
+          "AD2": "SDMMC0_D0",
+          "AD1": "SDMMC0_D1",
+          "AA7": "VCC_1V8_S0",
+          "AF2": "SDMMC0_D2",
+          "AF1": "SDMMC0_D3",
+          "AE2": "SDMMC0_CMD",
+          "AE1": "$4N1054",
+          "Y7": "VCCIO_SD_S0",
+          "T34": "$2N1673",
+          "R34": "$2N1678",
+          "N27": "VCCA_1V8_S0",
+          "V20": "VDD_0V75_S0",
+          "U19": "GND",
+          "U18": "VCCA_1V8_S0",
+          "M31": "PMIC_RESET",
+          "M30": "PMIC_INT_L",
+          "M29": "GND",
+          "L30": "RTC_INT_L",
+          "L29": "PMIC_SPI_MOSI",
+          "K30": "PMIC_SPI_CS",
+          "K29": "HP_PLUG_IN_DET",
+          "P31": "SDMMC0_DET",
+          "N31": "$2N1697",
+          "N30": "$2N1699",
+          "P33": "SYS_LED",
+          "P32": "TSADC_SHUT_H",
+          "R32": "PMIC_PWR_CTRL1",
+          "R31": "CPU_BIG0_VSEL",
+          "P27": "VDD_0V75_S3",
+          "N28": "VCC1V8_PMU_DDR_S3",
+          "R30": "M2_E_KEY_NWDISABLE",
+          "R29": "UART2_RX_M0_DBG",
+          "R27": "VCC1V8_PMU_DDR_S3",
+          "P30": "MIPI_CSI_PWREN_H",
+          "P29": "UART2_TX_M0_DBG",
+          "P28": "VCC_3V3_S3",
+          "T31": "CAN0_RX_M0",
+          "T30": "VSEL5",
+          "T29": "PCIE30X4_CLKREQN_M0",
+          "T28": "CAN0_TX_M0",
+          "W28": "CPU_BIG1_VSEL",
+          "V31": "PCIE30X4_WAKEN_M0",
+          "V29": "I2C1_SCL_M2",
+          "V28": "I2C1_SDA_M2",
+          "U33": "MIPI_DSI1_RST",
+          "U32": "NPU_VSEL",
+          "T32": "VSEL4",
+          "W31": "PCIE30X4_PERSTN_M0",
+          "W30": "I2C0_SCL_M2",
+          "W29": "I2C0_SDA_M2",
+          "G29": "I2C3_SDA_M0",
+          "G27": "I2C3_SCL_M0",
+          "G26": "EARPHONE_CTL",
+          "G20": "VCC_1V8_S0",
+          "F30": "I2S0_MCLK",
+          "F28": "HDMI0_TX_ON_H",
+          "F27": "I2C7_SDA_M0",
+          "F26": "I2C7_SCL_M0",
+          "E31": "I2S0_SCLK",
+          "E30": "CC_INT_L",
+          "E29": "I2S0_SDO0",
+          "E28": "HDMI1_TX_ON_H",
+          "D30": "I2S0_LRCK",
+          "D29": "LCD1_BL_PWM15_M2",
+          "D28": "I2S0_SDI0",
+          "AC34": "$7N1350",
+          "AC33": "$7N1346",
+          "AE34": "$7N1370",
+          "AE33": "$7N1355",
+          "AE31": "GMAC0_RXDV_CRS",
+          "AE30": "HDMI_RX_DET",
+          "AD32": "GMAC0_RXD0",
+          "AD31": "GMAC0_RXD1",
+          "AD30": "TYPE_C_PWR_EN_1V8",
+          "AB34": "GMAC0_MDC",
+          "AB33": "$7N1374",
+          "AB31": "CAM2_PWDN",
+          "AB30": "CAM2_NRST",
+          "AF34": "GMAC0_MCLKINOUT",
+          "AF33": "LCD0_BL_PWM7_M3",
+          "Y26": "$7N1083",
+          "AC32": "GMAC0_RXD2",
+          "AC31": "GMAC0_RXD3",
+          "AC30": "GMAC0_RSTN",
+          "AE32": "GMAC0_RXCLK",
+          "AD34": "$7N1360",
+          "AD33": "$7N1365",
+          "A27": "I2C4_SCL_M3",
+          "A26": "I2C4_SDA_M3",
+          "A25": "I2C2_SCL_M4",
+          "A24": "I2C2_SDA_M4",
+          "C27": "CAM3_NRST",
+          "C25": "TP0_RST_L_1V8",
+          "C24": "HDMI_TX1_HPDIN_M0",
+          "B26": "HDMI_TX0_HPDIN_M0",
+          "B25": "EDP_BL_EN_1V8",
+          "F25": "MIPI_DPHY_CSI3_CAM_CLKOUT",
+          "F24": "MIPI_DPHY_CSI2_CAM_CLKOUT",
+          "E27": "MIPI_DPHY_CSI1_CAM_CLKOUT",
+          "E26": "MIPI_DPHY_CSI0_CAM_CLKOUT",
+          "E25": "CAM0_NRST",
+          "E24": "CAM0_PWDN",
+          "D27": "CAM1_PWDN",
+          "D26": "CAM1_NRST",
+          "D25": "CAM3_PWDN",
+          "H21": "VCC_1V8_S0",
+          "H20": "VCC_1V8_S0",
+          "AC29": "MAC1_TXD1",
+          "AC28": "MAC1_TXD0",
+          "AB28": "SYS_FAN_PWM11_M3",
+          "AA30": "MAC1_TXD3",
+          "AA29": "MAC1_TXD2",
+          "AA28": "GMAC1_RSTN",
+          "AA27": "HDMI_RX_HPDOUT_M1",
+          "AH25": "HDMI_TX1_SDA_M1",
+          "AH24": "PCIE20X1_2_WAKEN_M0",
+          "AG29": "GMAC1_RXD0",
+          "AG28": "GMAC1_RXD1",
+          "AG26": "HDMI_TX1_SCL_M1",
+          "AG25": "HDMI_RX_SCL_M1",
+          "AG24": "HDMI_RX_SDA_M1",
+          "AG23": "PCIE20X1_2_PERSTN_M0",
+          "AE29": "GMAC1_MCLKINOUT",
+          "AE28": "PWM3_IR_M1",
+          "AE27": "GMAC1_RXD3",
+          "AD29": "MAC1_TXEN",
+          "AD28": "MAC1_TXCLK",
+          "AD27": "GMAC1_RXD2",
+          "AJ24": "PCIE20X1_2_CLKREQN_M0",
+          "AH30": "GMAC1_RXCLK",
+          "AH29": "GMAC1_RXDV_CRS",
+          "AH27": "MIPI_DSI0_RST",
+          "AH26": "HDMI_TX1_CEC_M2",
+          "Y31": "GMAC1_MDC",
+          "Y30": "$13N772",
+          "Y29": "TP0_INT_L",
+          "Y27": "MINIPCIE_NWDISABLE",
+          "W26": "VCC_3V3_S3",
+          "W25": "VCC_1V8_S3",
+          "AM29": "TP1_RST_L",
+          "AM27": "I2C5_SDA_M2",
+          "AM25": "CAN1_TX_M1",
+          "AL30": "TYPEC0_SBU2_DC",
+          "AL29": "PCIE30X1_0_CLKREQN_M1",
+          "AL28": "PCIE30X1_0_WAKEN_M1",
+          "AL27": "I2C5_SCL_M2",
+          "AL26": "TP1_INT_L",
+          "AL24": "I2C6_SCL_M3",
+          "AK30": "TYPEC0_SBU1_DC",
+          "AK27": "PCIE30X1_0_PERSTN_M1",
+          "AK26": "I2C6_SDA_M3",
+          "AK25": "CAN1_RX_M1",
+          "AK24": "HDMI_TX0_CEC_M0",
+          "AJ28": "HDMI_TX0_SCL_M0",
+          "AJ27": "EDP_BL_PWM13_M1",
+          "AJ26": "HDMI_RX_CEC_M0",
+          "AJ25": "HDMI_TX0_SDA_M0",
+          "AC26": "VCC_3V3_S0",
+          "AC25": "VCC_1V8_S0",
+          "AP12": "$6N1347",
+          "AP7": "$6N1353",
+          "AM14": "TYPEC0_USB20_VBUSDET",
+          "AM12": "TYPEC0_OTG_DM",
+          "AL12": "TYPEC0_OTG_DP",
+          "AL9": "TYPEC1_OTG_DM",
+          "AL8": "",
+          "AK9": "TYPEC1_OTG_DP",
+          "AK8": "",
+          "AL14": "TYPEC0_USB20_OTG_ID",
+          "AM7": "USB20_HOST1_DM",
+          "AL7": "USB20_HOST1_DP",
+          "AL6": "USB20_HOST0_DM",
+          "AH10": "VDD_0V75_S0",
+          "AH9": "$6N1360",
+          "AG11": "VCCA_1V8_S0",
+          "AG9": "$6N1357",
+          "AK6": "USB20_HOST0_DP",
+          "AJ10": "VCCA_3V3_S0",
+          "AP16": "TYPEC0_SSTX2P",
+          "AP15": "TYPEC0_SSRX2N",
+          "AP14": "TYPEC0_SSTX1P",
+          "AP13": "TYPEC0_SSRX1N",
+          "AP11": "DP1_TX3P",
+          "AP10": "DP1_TX2N",
+          "AP9": "TYPEC1_SSTX1P",
+          "AP8": "TYPEC1_SSRX1N",
+          "AN16": "TYPEC0_SSTX2N",
+          "AN15": "TYPEC0_SSRX2P",
+          "AN14": "TYPEC0_SSTX1N",
+          "AN13": "TYPEC0_SSRX1P",
+          "AN11": "DP1_TX3N",
+          "AN10": "DP1_TX2P",
+          "AN9": "TYPEC1_SSTX1N",
+          "AN8": "TYPEC1_SSRX1P",
+          "AM15": "TYPEC0_SBU2",
+          "AM10": "DP1_AUXN",
+          "AL15": "TYPEC0_SBU1",
+          "AH16": "$5N864",
+          "AH14": "VDDA_0V85_S0",
+          "AH13": "VDDA_0V85_S0",
+          "AG16": "$5N785",
+          "AG14": "VCCA_1V8_S0",
+          "AG13": "VCCA_1V8_S0",
+          "AJ14": "VDDA_0V85_S0",
+          "AJ13": "VDDA_0V85_S0",
+          "AL10": "DP1_AUXP",
+          "M28": "VDDA_0V85_S0",
+          "M27": "VCCA_1V8_S0",
+          "L33": "PCIE20_0_CLKN",
+          "L32": "PCIE20_0_CLKP",
+          "L28": "VDDA_0V85_S0",
+          "L27": "VCCA_1V8_S0",
+          "K34": "PCIE20_1_TXN",
+          "K33": "PCIE20_1_TXP",
+          "K28": "VDDA_0V85_S0",
+          "K27": "VCCA_1V8_S0",
+          "J34": "PCIE20_1_RXN",
+          "J33": "PCIE20_1_RXP",
+          "J31": "USB30_SSRXP",
+          "J30": "USB30_SSRXN",
+          "H33": "PCIE20_1_CLKN",
+          "H32": "PCIE20_1_CLKP",
+          "H30": "USB30_SSTXP",
+          "H29": "USB30_SSTXN",
+          "N34": "PCIE20_0_RXN",
+          "N33": "PCIE20_0_RXP",
+          "M34": "PCIE20_0_TXP",
+          "M33": "PCIE20_0_TXN",
+          "G31": "",
+          "G30": "",
+          "G34": "PCIE30_PORT0_RX0N",
+          "G33": "PCIE30_PORT0_RX0P",
+          "G24": "VDD_0V75_S0",
+          "G23": "VCCA_1V8_S0",
+          "F33": "PCIE30_PORT0_RX1N",
+          "F32": "PCIE30_PORT0_RX1P",
+          "D33": "PCIE30_PORT0_TX0N",
+          "D32": "PCIE30_PORT0_TX0P",
+          "E34": "PCIE30_PORT0_REFCLKN_IN",
+          "E33": "PCIE30_PORT0_REFCLKP_IN",
+          "C34": "PCIE30_PORT0_TX1N",
+          "C33": "PCIE30_PORT0_TX1P",
+          "C31": "PCIE30_PORT1_RX3P",
+          "C29": "PCIE30_PORT1_TX3P",
+          "B34": "$12N1129",
+          "B32": "PCIE30_PORT1_RX2P",
+          "B31": "PCIE30_PORT1_RX3N",
+          "B30": "PCIE30_PORT1_TX2P",
+          "B29": "PCIE30_PORT1_TX3N",
+          "B28": "PCIE30_PORT1_REFCLKN_IN",
+          "A33": "$12N1168",
+          "A32": "PCIE30_PORT1_RX2N",
+          "A30": "PCIE30_PORT1_TX2N",
+          "A28": "PCIE30_PORT1_REFCLKP_IN",
+          "H24": "VDD_0V75_S0",
+          "H23": "VCCA_1V8_S0",
+          "AB26": "VCC_1V8_S0",
+          "AB25": "VDD_0V75_S0",
+          "AA26": "VCC_1V8_S0",
+          "AA25": "VDD_0V75_S0",
+          "AM34": "",
+          "AM33": "",
+          "AM32": "",
+          "AM31": "",
+          "AL34": "MIPI_CSI0_RX_D3N",
+          "AL33": "MIPI_CSI0_RX_D3P",
+          "AL32": "MIPI_CSI1_RX_D3N",
+          "AL31": "MIPI_CSI1_RX_D3P",
+          "AK34": "MIPI_CSI0_RX_D2N",
+          "AK33": "MIPI_CSI0_RX_D2P",
+          "AK32": "MIPI_CSI1_RX_D2N",
+          "AK31": "MIPI_CSI1_RX_D2P",
+          "AJ34": "MIPI_CSI0_RX_CLK0N",
+          "AJ33": "MIPI_CSI0_RX_CLK0P",
+          "AJ32": "MIPI_CSI1_RX_CLK0N",
+          "AJ31": "MIPI_CSI1_RX_CLK0P",
+          "AH34": "MIPI_CSI0_RX_D1N",
+          "AH33": "MIPI_CSI0_RX_D1P",
+          "AH32": "MIPI_CSI1_RX_D1N",
+          "AH31": "MIPI_CSI1_RX_D1P",
+          "AG34": "MIPI_CSI0_RX_D0N",
+          "AG33": "MIPI_CSI0_RX_D0P",
+          "AG32": "MIPI_CSI1_RX_D0N",
+          "AG31": "MIPI_CSI1_RX_D0P",
+          "AH20": "VDDA_1V2_S0",
+          "AG20": "VDD_0V75_S0",
+          "AF20": "$9N737",
+          "AJ20": "VCC_1V8_S0",
+          "AP28": "MIPI_DPHY0_TX_D3N",
+          "AP27": "MIPI_DPHY0_TX_D2N",
+          "AP26": "MIPI_DPHY0_TX_CLKN",
+          "AP25": "MIPI_DPHY0_TX_D1N",
+          "AP24": "MIPI_DPHY0_TX_D0N",
+          "AN28": "MIPI_DPHY0_TX_D3P",
+          "AN27": "MIPI_DPHY0_TX_D2P",
+          "AN26": "MIPI_DPHY0_TX_CLKP",
+          "AN25": "MIPI_DPHY0_TX_D1P",
+          "AN24": "MIPI_DPHY0_TX_D0P",
+          "AP33": "MIPI_DPHY0_RX_D3N",
+          "AP32": "MIPI_DPHY0_RX_D2N",
+          "AP31": "MIPI_DPHY0_RX_CLKN",
+          "AP30": "MIPI_DPHY0_RX_D1N",
+          "AP29": "MIPI_DPHY0_RX_D0N",
+          "AN34": "MIPI_DPHY0_RX_D3P",
+          "AN33": "MIPI_DPHY0_RX_D2P",
+          "AN32": "MIPI_DPHY0_RX_CLKP",
+          "AN30": "MIPI_DPHY0_RX_D1P",
+          "AN29": "MIPI_DPHY0_RX_D0P",
+          "AP22": "MIPI_DPHY1_TX_D3N",
+          "AP21": "MIPI_DPHY1_TX_D2N",
+          "AP20": "MIPI_DPHY1_TX_CLKN",
+          "AP19": "MIPI_DPHY1_TX_D1N",
+          "AP18": "MIPI_DPHY1_TX_D0N",
+          "AN22": "MIPI_DPHY1_TX_D3P",
+          "AN21": "MIPI_DPHY1_TX_D2P",
+          "AN20": "MIPI_DPHY1_TX_CLKP",
+          "AN19": "MIPI_DPHY1_TX_D1P",
+          "AN18": "MIPI_DPHY1_TX_D0P",
+          "AL22": "MIPI_DPHY1_RX_D3N",
+          "AL21": "MIPI_DPHY1_RX_D2N",
+          "AL20": "MIPI_DPHY1_RX_CLKN",
+          "AL19": "MIPI_DPHY1_RX_D1N",
+          "AL18": "MIPI_DPHY1_RX_D0N",
+          "AK22": "MIPI_DPHY1_RX_D3P",
+          "AK21": "MIPI_DPHY1_RX_D2P",
+          "AK20": "MIPI_DPHY1_RX_CLKP",
+          "AK19": "MIPI_DPHY1_RX_D1P",
+          "AK18": "MIPI_DPHY1_RX_D0P",
+          "AH19": "VDDA_1V2_S0",
+          "AG19": "VDD_0V75_S0",
+          "AF19": "$9N798",
+          "AJ19": "VCC_1V8_S0",
+          "AH3": "HDMI0_TX0_D3P",
+          "AH2": "HDMI0_TX0_D3N",
+          "AG2": "HDMI0_TX0_SBDP",
+          "AG1": "HDMI0_TX0_SBDN",
+          "AD9": "HDMI_VDDA0V85_S0",
+          "AD7": "VCC_1V8_S0",
+          "AD6": "VCC_1V8_S0",
+          "AK3": "HDMI0_TX0_D1P",
+          "AK2": "HDMI0_TX0_D1N",
+          "AJ2": "HDMI0_TX0_D0P",
+          "AJ1": "HDMI0_TX0_D0N",
+          "AN1": "$11N2464",
+          "AM5": "HDMI1_TX1_D1P",
+          "AM3": "HDMI1_TX1_D3P",
+          "AM2": "$11N2431",
+          "AL2": "HDMI0_TX0_D2P",
+          "AL1": "HDMI0_TX0_D2N",
+          "AC9": "HDMI_VDDA0V85_S0",
+          "AC7": "VCC_1V8_S0",
+          "AC6": "VCC_1V8_S0",
+          "AB9": "HDMI_VDDA0V85_S0",
+          "AA9": "HDMI_VDDA0V85_S0",
+          "AP2": "HDMI1_TX1_SBDN",
+          "AP6": "HDMI1_TX1_D2N",
+          "AP4": "HDMI1_TX1_D0N",
+          "AN3": "HDMI1_TX1_D3N",
+          "AN6": "HDMI1_TX1_D2P",
+          "AN5": "HDMI1_TX1_D1N",
+          "AN4": "HDMI1_TX1_D0P",
+          "AN2": "HDMI1_TX1_SBDP",
+          "AH6": "HDMI_RX_D1P",
+          "AH5": "HDMI_RX_D1N",
+          "AG5": "HDMI_RX_D0P",
+          "AG4": "HDMI_RX_D0N",
+          "AF6": "HDMI_RX_CLKP",
+          "AF5": "HDMI_RX_CLKN",
+          "AF3": "$11N2494",
+          "AE8": "VDD_0V75_S0",
+          "AE5": "VCCA_3V3_S0",
+          "AE4": "VCCA_3V3_S0",
+          "AJ5": "HDMI_RX_D2P",
+          "AJ4": "HDMI_RX_D2N",
+          "AM17": "SARADC_VIN4_EAR_BUTTON",
+          "AM16": "BOOT_SARADC_IN0",
+          "AL17": "SARADC_VIN6",
+          "AL16": "SARADC_VIN1/REC",
+          "AK17": "",
+          "AK16": "SARADC_VIN2",
+          "AK15": "SARADC_VIN5",
+          "AH18": "VCCA_1V8_S0",
+          "AN17": "SARADC_VIN3",
+          "AD4": "",
+          "AD3": "VDD_0V75_S0",
+          "AF18": "",
+          "AE23": "VDD_NPU_S0",
+          "AE22": "VDD_NPU_S0",
+          "AD23": "VDD_NPU_S0",
+          "AD22": "VDD_NPU_S0",
+          "AD15": "VDD_GPU_S0",
+          "AD14": "VDD_GPU_S0",
+          "AD13": "VDD_GPU_S0",
+          "AB15": "VDD_GPU_S0",
+          "AB14": "VDD_GPU_S0",
+          "AB13": "VDD_GPU_S0",
+          "AA15": "VDD_GPU_S0",
+          "AA14": "VDD_GPU_S0",
+          "AA13": "VDD_GPU_S0",
+          "AA12": "VDD_GPU_S0",
+          "AB12": "VDD_GPU_S0",
+          "AC23": "VDD_NPU_S0",
+          "AC22": "VDD_NPU_S0",
+          "AC15": "VDD_GPU_S0",
+          "AC14": "VDD_GPU_S0",
+          "AC13": "VDD_GPU_S0",
+          "AB23": "VDD_NPU_S0",
+          "AB22": "VDD_NPU_S0",
+          "AB21": "VDD_NPU_S0",
+          "V22": "VDD_CPU_LIT_S0",
+          "V21": "VDD_CPU_LIT_S0",
+          "V17": "VDD_LOG_S0",
+          "V16": "VDD_LOG_S0",
+          "V12": "VDD_VDENC_S0",
+          "U14": "VDD_VDENC_S0",
+          "W22": "VDD_CPU_LIT_S0",
+          "W21": "VDD_CPU_LIT_S0",
+          "W14": "VDD_VDENC_S0",
+          "W13": "VDD_VDENC_S0",
+          "Y22": "VDD_CPU_LIT_S0",
+          "Y21": "VDD_CPU_LIT_S0",
+          "V14": "VDD_VDENC_S0",
+          "V13": "VDD_VDENC_S0",
+          "U22": "VDD_CPU_LIT_S0",
+          "U21": "VDD_CPU_LIT_S0",
+          "K20": "VDD_LOG_S0",
+          "K19": "VDD_LOG_S0",
+          "AD19": "VDD_LOG_S0",
+          "AD18": "VDD_LOG_S0",
+          "AD17": "VDD_LOG_S0",
+          "AC19": "VDD_LOG_S0",
+          "AC18": "VDD_LOG_S0",
+          "AC17": "VDD_LOG_S0",
+          "R17": "VDD_CPU_BIG0_S0",
+          "R16": "VDD_CPU_BIG0_S0",
+          "R14": "VDD_VDENC_S0",
+          "T22": "VDD_CPU_LIT_S0",
+          "T21": "VDD_CPU_LIT_S0",
+          "T17": "VDD_CPU_BIG0_S0",
+          "T16": "VDD_CPU_BIG0_S0",
+          "T14": "VDD_VDENC_S0",
+          "P24": "VDD_CPU_BIG1_S0",
+          "P23": "VDD_CPU_BIG1_S0",
+          "P17": "VDD_CPU_BIG0_S0",
+          "P16": "VDD_CPU_BIG0_S0",
+          "N24": "VDD_CPU_BIG1_S0",
+          "N23": "VDD_CPU_BIG1_S0",
+          "N21": "VDD_CPU_BIG1_MEM_S0",
+          "N19": "VDD_CPU_BIG0_S0",
+          "N17": "VDD_CPU_BIG0_S0",
+          "N16": "VDD_CPU_BIG0_S0",
+          "M24": "VDD_CPU_BIG1_S0",
+          "M23": "VDD_CPU_BIG1_S0",
+          "M21": "VDD_CPU_BIG1_MEM_S0",
+          "M19": "VDD_CPU_BIG0_S0",
+          "M17": "VDD_CPU_BIG0_S0",
+          "M16": "VDD_CPU_BIG0_S0",
+          "L24": "VDD_CPU_BIG1_S0",
+          "L23": "VDD_CPU_BIG1_S0",
+          "K24": "VDD_CPU_BIG1_S0",
+          "K23": "VDD_CPU_BIG1_S0",
+          "L1": "GND",
+          "K22": "GND",
+          "K21": "GND",
+          "K18": "GND",
+          "K9": "GND",
+          "K8": "GND",
+          "K6": "GND",
+          "K3": "GND",
+          "J25": "GND",
+          "J24": "GND",
+          "J23": "GND",
+          "J22": "GND",
+          "J21": "GND",
+          "J20": "GND",
+          "J19": "GND",
+          "J18": "GND",
+          "J16": "GND",
+          "J15": "GND",
+          "J14": "GND",
+          "J13": "GND",
+          "J12": "GND",
+          "J11": "GND",
+          "J10": "GND",
+          "J6": "GND",
+          "J5": "GND",
+          "J4": "GND",
+          "J3": "GND",
+          "H26": "GND",
+          "H25": "GND",
+          "H22": "GND",
+          "H19": "GND",
+          "H14": "GND",
+          "H12": "GND",
+          "H10": "GND",
+          "H6": "GND",
+          "H3": "GND",
+          "G32": "GND",
+          "G25": "GND",
+          "G22": "GND",
+          "G21": "GND",
+          "G19": "GND",
+          "G15": "GND",
+          "G10": "GND",
+          "G6": "GND",
+          "G3": "GND",
+          "F31": "GND",
+          "F23": "GND",
+          "F22": "GND",
+          "F21": "GND",
+          "F20": "GND",
+          "F19": "GND",
+          "F16": "GND",
+          "F15": "GND",
+          "F14": "GND",
+          "F13": "GND",
+          "F11": "GND",
+          "F10": "GND",
+          "F9": "GND",
+          "F7": "GND",
+          "F3": "GND",
+          "E32": "GND",
+          "E23": "GND",
+          "E22": "GND",
+          "E20": "GND",
+          "E18": "GND",
+          "E12": "GND",
+          "E8": "GND",
+          "E6": "GND",
+          "E3": "GND",
+          "D31": "GND",
+          "D24": "GND",
+          "D23": "GND",
+          "D3": "GND",
+          "C9": "GND",
+          "C8": "GND",
+          "C7": "GND",
+          "C6": "GND",
+          "C5": "GND",
+          "C32": "GND",
+          "C30": "GND",
+          "C28": "GND",
+          "C26": "GND",
+          "C23": "GND",
+          "C22": "GND",
+          "C21": "GND",
+          "C20": "GND",
+          "C18": "GND",
+          "C17": "GND",
+          "C16": "GND",
+          "C15": "GND",
+          "C14": "GND",
+          "C13": "GND",
+          "C12": "GND",
+          "C11": "GND",
+          "C10": "GND",
+          "C4": "GND",
+          "C3": "GND",
+          "B33": "GND",
+          "B27": "GND",
+          "B24": "GND",
+          "B19": "GND",
+          "B6": "GND",
+          "A14": "GND",
+          "A11": "GND",
+          "A1": "GND",
+          "A34": "GND",
+          "M25": "GND",
+          "M22": "GND",
+          "M20": "GND",
+          "M18": "GND",
+          "M15": "GND",
+          "M14": "GND",
+          "M9": "GND",
+          "M6": "GND",
+          "M3": "GND",
+          "L25": "GND",
+          "L22": "GND",
+          "L21": "GND",
+          "L20": "GND",
+          "L19": "GND",
+          "L9": "GND",
+          "L6": "GND",
+          "L3": "GND",
+          "P26": "GND",
+          "P25": "GND",
+          "P22": "GND",
+          "P21": "GND",
+          "P20": "GND",
+          "P19": "GND",
+          "P18": "GND",
+          "P15": "GND",
+          "P14": "GND",
+          "P11": "GND",
+          "P9": "GND",
+          "P8": "GND",
+          "P6": "GND",
+          "P3": "GND",
+          "P1": "GND",
+          "N26": "GND",
+          "N25": "GND",
+          "N22": "GND",
+          "N20": "GND",
+          "N18": "GND",
+          "N15": "GND",
+          "N14": "GND",
+          "N11": "GND",
+          "N9": "GND",
+          "N6": "GND",
+          "N3": "GND",
+          "T27": "GND",
+          "T26": "GND",
+          "T25": "GND",
+          "T24": "GND",
+          "T23": "GND",
+          "T20": "GND",
+          "T19": "GND",
+          "T18": "GND",
+          "T15": "GND",
+          "T13": "GND",
+          "T11": "GND",
+          "T9": "GND",
+          "T6": "GND",
+          "T3": "GND",
+          "R33": "GND",
+          "R28": "GND",
+          "R26": "GND",
+          "R25": "GND",
+          "R24": "GND",
+          "R23": "GND",
+          "R22": "GND",
+          "R21": "GND",
+          "R20": "GND",
+          "R19": "GND",
+          "R18": "GND",
+          "R15": "GND",
+          "R13": "GND",
+          "R11": "GND",
+          "R9": "GND",
+          "R8": "GND",
+          "R5": "GND",
+          "R3": "GND",
+          "P34": "GND",
+          "N29": "GND",
+          "W2": "GND",
+          "V30": "GND",
+          "V27": "GND",
+          "V25": "GND",
+          "V24": "GND",
+          "V23": "GND",
+          "V19": "GND",
+          "V18": "GND",
+          "V15": "GND",
+          "V11": "GND",
+          "V10": "GND",
+          "V9": "GND",
+          "V8": "GND",
+          "V5": "GND",
+          "V4": "GND",
+          "V3": "GND",
+          "U34": "GND",
+          "U31": "GND",
+          "U30": "GND",
+          "U24": "GND",
+          "U23": "GND",
+          "U20": "GND",
+          "U17": "GND",
+          "U16": "GND",
+          "U15": "GND",
+          "U13": "GND",
+          "U12": "GND",
+          "U3": "GND",
+          "T33": "GND",
+          "W3": "GND",
+          "Y28": "GND",
+          "Y24": "GND",
+          "Y23": "GND",
+          "Y20": "GND",
+          "Y19": "GND",
+          "Y18": "GND",
+          "Y17": "GND",
+          "Y16": "GND",
+          "Y15": "GND",
+          "Y14": "GND",
+          "Y13": "GND",
+          "Y12": "GND",
+          "Y11": "GND",
+          "Y10": "GND",
+          "Y9": "GND",
+          "Y8": "GND",
+          "Y6": "GND",
+          "Y5": "GND",
+          "Y3": "GND",
+          "W27": "GND",
+          "W24": "GND",
+          "W23": "GND",
+          "W20": "GND",
+          "W19": "GND",
+          "W18": "GND",
+          "W17": "GND",
+          "W16": "GND",
+          "W15": "GND",
+          "W12": "GND",
+          "W11": "GND",
+          "W10": "GND",
+          "W9": "GND",
+          "W7": "GND",
+          "W6": "GND",
+          "AB3": "GND",
+          "AA31": "GND",
+          "AA24": "GND",
+          "AA23": "GND",
+          "AA22": "GND",
+          "AA21": "GND",
+          "AA20": "GND",
+          "AA19": "GND",
+          "AA18": "GND",
+          "AA17": "GND",
+          "AA16": "GND",
+          "AA11": "GND",
+          "AA6": "GND",
+          "AA3": "GND",
+          "AC27": "GND",
+          "AC24": "GND",
+          "AC21": "GND",
+          "AC20": "GND",
+          "AC16": "GND",
+          "AC12": "GND",
+          "AC11": "GND",
+          "AC4": "GND",
+          "AC3": "GND",
+          "AB32": "GND",
+          "AB29": "GND",
+          "AB27": "GND",
+          "AB24": "GND",
+          "AB20": "GND",
+          "AB19": "GND",
+          "AB18": "GND",
+          "AB17": "GND",
+          "AB16": "GND",
+          "AB11": "GND",
+          "AB5": "GND",
+          "AE26": "GND",
+          "AE24": "GND",
+          "AE21": "GND",
+          "AE20": "GND",
+          "AE19": "GND",
+          "AE18": "GND",
+          "AE16": "GND",
+          "AE15": "GND",
+          "AE14": "GND",
+          "AE13": "GND",
+          "AE12": "GND",
+          "AE11": "GND",
+          "AE3": "GND",
+          "AD26": "GND",
+          "AD25": "GND",
+          "AD24": "GND",
+          "AD21": "GND",
+          "AD20": "GND",
+          "AD16": "GND",
+          "AD12": "GND",
+          "AD11": "GND",
+          "AF32": "GND",
+          "AF31": "GND",
+          "AF30": "GND",
+          "AF29": "GND",
+          "AF28": "GND",
+          "AF27": "GND",
+          "AF25": "GND",
+          "AF24": "GND",
+          "AF22": "GND",
+          "AM30": "GND",
+          "AL25": "GND",
+          "AK29": "GND",
+          "AK28": "GND",
+          "AJ30": "GND",
+          "AG30": "GND",
+          "AC10": "GND",
+          "AC8": "GND",
+          "AC5": "GND",
+          "AB10": "GND",
+          "AB8": "GND",
+          "AB7": "GND",
+          "AB6": "GND",
+          "AA10": "GND",
+          "AA8": "GND",
+          "AF12": "GND",
+          "AF11": "GND",
+          "AF8": "GND",
+          "AF7": "GND",
+          "AF4": "GND",
+          "AE9": "GND",
+          "AE7": "GND",
+          "AE6": "GND",
+          "AD10": "GND",
+          "AD8": "GND",
+          "AD5": "GND",
+          "AH23": "GND",
+          "AH22": "GND",
+          "AH21": "GND",
+          "AH15": "GND",
+          "AH12": "GND",
+          "AH11": "GND",
+          "AH8": "GND",
+          "AH4": "GND",
+          "AG22": "GND",
+          "AG21": "GND",
+          "AG18": "GND",
+          "AG15": "GND",
+          "AG12": "GND",
+          "AG10": "GND",
+          "AG7": "GND",
+          "AG6": "GND",
+          "AG3": "GND",
+          "AF21": "GND",
+          "AF16": "GND",
+          "AF15": "GND",
+          "AF14": "GND",
+          "AF13": "GND",
+          "J32": "GND",
+          "J29": "GND",
+          "J28": "GND",
+          "J27": "GND",
+          "H31": "GND",
+          "H28": "GND",
+          "L26": "GND",
+          "K32": "GND",
+          "K31": "GND",
+          "K26": "GND",
+          "M26": "GND",
+          "L31": "GND",
+          "M32": "GND",
+          "N32": "GND",
+          "AK23": "GND",
+          "AK14": "GND",
+          "AK13": "GND",
+          "AK12": "GND",
+          "AK11": "GND",
+          "AK10": "GND",
+          "AK5": "GND",
+          "AK4": "GND",
+          "AJ23": "GND",
+          "AJ22": "GND",
+          "AJ21": "GND",
+          "AJ18": "GND",
+          "AJ16": "GND",
+          "AJ15": "GND",
+          "AJ12": "GND",
+          "AJ11": "GND",
+          "AJ9": "GND",
+          "AJ8": "GND",
+          "AJ7": "GND",
+          "AJ3": "GND",
+          "AM28": "GND",
+          "AM26": "GND",
+          "AM24": "GND",
+          "AM23": "GND",
+          "AM22": "GND",
+          "AM20": "GND",
+          "AM18": "GND",
+          "AM9": "GND",
+          "AM8": "GND",
+          "AM4": "GND",
+          "AL23": "GND",
+          "AL13": "GND",
+          "AL11": "GND",
+          "AL5": "GND",
+          "AL4": "GND",
+          "AL3": "GND",
+          "AK7": "GND",
+          "AP23": "GND",
+          "AP17": "GND",
+          "AP1": "GND",
+          "AN31": "GND",
+          "AN23": "GND",
+          "AN12": "GND",
+          "AN7": "GND",
+          "AP34": "GND"
+        }
+      }
+    ]
+  },
+  {
+    "model": "SMAJ13CA",
+    "count": 1,
+    "packs": {
+      "DO-214AC_L4.3-W2.7-LS5.0-BI": 1
+    },
+    "val": "",
+    "desc": "极性:双向;反向截止电压(Vrwm):13V;钳位电压:21.5V;峰值脉冲电流(Ipp):18.6A@10/1000us;峰值脉冲功率(Ppp):400W@1",
+    "instances": [
+      {
+        "des": "U4",
+        "nets": {
+          "1": "GND",
+          "2": "VDD_12V"
+        }
+      }
+    ]
+  },
+  {
+    "model": "1206L300SL16ARG",
+    "count": 1,
+    "packs": {
+      "L1206": 1
+    },
+    "val": "",
+    "desc": "耐压(Vmax):16V;最大电流(Imax):50A;保持电流(Ihold):3A;跳闸电流(Itrip):6A;",
+    "instances": [
+      {
+        "des": "U2",
+        "nets": {
+          "1": "$16N15170",
+          "2": "VDD_12V"
+        }
+      }
+    ]
+  },
+  {
+    "model": "散热器 38*38mm",
+    "count": 1,
+    "packs": {
+      "38*38mm 散热器": 1
+    },
+    "val": "",
+    "desc": "",
+    "instances": [
+      {
+        "des": "U1",
+        "nets": {
+          "1": "",
+          "2": ""
+        }
+      }
+    ]
+  },
+  {
+    "model": "ZX-SH1.0-2PLT",
+    "count": 1,
+    "packs": {
+      "CONN-SMD_2P-P1.00_MEGASTAR_ZX-SH1.0-2PLT": 1
+    },
+    "val": "",
+    "desc": "插针结构:1x2P;间距:1mm;安装方式:立贴;参考系列:SH;总PIN数:2P;排数:1;每排PIN数:2;行距:-;额定电流:1A;触头材质:黄铜;触头镀",
+    "instances": [
+      {
+        "des": "U140",
+        "nets": {
+          "1": "$16N5469",
+          "2": "GND",
+          "3": "GND",
+          "4": "GND"
+        }
+      }
+    ]
+  },
+  {
+    "model": "RK860-3",
+    "count": 1,
+    "packs": {
+      "WLCSP-20_L2.0-W1.6-R5-C4-P0.40-TL": 1
+    },
+    "val": "",
+    "desc": "功能类型:降压型;输出类型:可调;工作电压:2.7V~5.5V;输出电压:500mV~1.5V;输出电流:7A;",
+    "instances": [
+      {
+        "des": "U9",
+        "nets": {
+          "E4": "$18N3258",
+          "E3": "$18N3258",
+          "E2": "VCC4V0_SYS",
+          "E1": "VCC4V0_SYS",
+          "D4": "$18N3258",
+          "D3": "$18N3258",
+          "D2": "VCC4V0_SYS",
+          "D1": "VCC4V0_SYS",
+          "C4": "GND",
+          "C3": "GND",
+          "C2": "GND",
+          "C1": "GND",
+          "B4": "GND",
+          "B3": "GND",
+          "B2": "GND",
+          "B1": "I2C0_SDA_M2",
+          "A4": "VDD_CPU_BIG1_S0",
+          "A3": "I2C0_SCL_M2",
+          "A2": "BIG/NPU_EN",
+          "A1": "CPU_BIG1_VSEL"
+        }
+      }
+    ]
+  },
+  {
+    "model": "RK806-1",
+    "count": 1,
+    "packs": {
+      "QFN-68_L7.0-W7.0-P0.35-BL-EP5.5": 1
+    },
+    "val": "",
+    "desc": "",
+    "instances": [
+      {
+        "des": "U141",
+        "nets": {
+          "1": "VCC4V0_SYS",
+          "2": "",
+          "3": "",
+          "4": "$19N5195",
+          "5": "VCC_3V3_S3",
+          "6": "$19N5128",
+          "7": "VCC4V0_SYS",
+          "8": "VDD_0V75_S0",
+          "9": "VCC_1V1_NLDO_S3",
+          "10": "VDDA_0V85_S0",
+          "11": "HDMI_VDDA0V85_S0",
+          "12": "VDDA_DDR_PLL_S0",
+          "13": "VCC_1V1_NLDO_S3",
+          "14": "VDD_0V75_S3",
+          "15": "PMIC_SPI_MOSI",
+          "16": "PMIC_PWR_CTRL3",
+          "17": "PMIC_SPI_CLK",
+          "18": "PMIC_SPI_CS",
+          "19": "PMIC_INT_L",
+          "20": "$19N5188",
+          "21": "VCC4V0_SYS",
+          "22": "VCC4V0_SYS",
+          "23": "$19N5174",
+          "24": "VDD_VDENC_S0",
+          "25": "VCC_1V8_S3",
+          "26": "$19N5135",
+          "27": "VCC4V0_SYS",
+          "28": "VCC4V0_SYS",
+          "29": "$19N5109",
+          "30": "VDD2H_DDR_S3",
+          "31": "$19N5107",
+          "32": "$19N5194",
+          "33": "VCC4V0_SYS",
+          "34": "VCC4V0_SYS",
+          "35": "$19N5155",
+          "36": "$19N5155",
+          "37": "VDD_CPU_LIT_S0",
+          "38": "",
+          "39": "PMIC_EXT_EN",
+          "40": "PMIC_RESET",
+          "41": "VCC_2V0_PLDO_S3",
+          "42": "$19N5186",
+          "43": "VCC4V0_SYS",
+          "44": "VCC4V0_SYS",
+          "45": "$19N5093",
+          "46": "VDD_DDR_S0",
+          "47": "",
+          "48": "",
+          "49": "VDD_GPU_S0",
+          "50": "$19N5144",
+          "51": "$19N5144",
+          "52": "VCC4V0_SYS",
+          "53": "VCC4V0_SYS",
+          "54": "VCC4V0_SYS",
+          "55": "$19N5163",
+          "56": "VDD_LOG_S0",
+          "57": "VDDA_1V2_S0",
+          "58": "VCC_1V8_S0",
+          "59": "VCC_2V0_PLDO_S3",
+          "60": "VCCA_1V8_S0",
+          "61": "PMIC_PWR_CTRL2",
+          "62": "PMIC_PWR_CTRL1",
+          "63": "VCCA_3V3_S0",
+          "64": "VCC4V0_SYS",
+          "65": "VCCIO_SD_S0",
+          "66": "PMIC_FB9",
+          "67": "VDDQ_DDR_CK_S0",
+          "68": "$19N5121",
+          "69": "GND"
+        }
+      }
+    ]
+  },
+  {
+    "model": "EMMC5.1_1",
+    "count": 1,
+    "packs": {
+      "FBGA-153_L13.0-W11.5-P0.50_KLMAG1JETD-B041": 1
+    },
+    "val": "",
+    "desc": "",
+    "instances": [
+      {
+        "des": "U142",
+        "nets": {
+          "A3": "EMMC_D0",
+          "A4": "EMMC_D1",
+          "A5": "EMMC_D2",
+          "B2": "EMMC_D3",
+          "B3": "EMMC_D4",
+          "B4": "EMMC_D5",
+          "B5": "EMMC_D6",
+          "B6": "EMMC_D7",
+          "M5": "EMMC_CMD",
+          "M6": "EMMC_CLK",
+          "H5": "$20N1422",
+          "K5": "EMMC_RST",
+          "C2": "$20N1430",
+          "E9": "",
+          "E10": "",
+          "F10": "",
+          "K10": "",
+          "K8": "GND",
+          "N2": "GND",
+          "N5": "GND",
+          "P4": "GND",
+          "P6": "GND",
+          "J5": "GND",
+          "A6": "GND",
+          "C4": "GND",
+          "E7": "GND",
+          "G5": "GND",
+          "H10": "GND",
+          "E6": "VCC_3V3_S3",
+          "F5": "VCC_3V3_S3",
+          "J10": "VCC_3V3_S3",
+          "K9": "VCC_3V3_S3",
+          "C6": "VCC_1V8_S3",
+          "M4": "VCC_1V8_S3",
+          "N4": "VCC_1V8_S3",
+          "P3": "VCC_1V8_S3",
+          "P5": "VCC_1V8_S3",
+          "A2": "",
+          "A8": "",
+          "A9": "",
+          "A10": "",
+          "A11": "",
+          "A12": "",
+          "A13": "",
+          "A14": "",
+          "B1": "",
+          "B7": "",
+          "B8": "",
+          "B9": "",
+          "B10": "",
+          "B11": "",
+          "B12": "",
+          "B13": "",
+          "B14": "",
+          "C1": "",
+          "C3": "",
+          "C7": "",
+          "C8": "",
+          "C9": "",
+          "C10": "",
+          "C11": "",
+          "C12": "",
+          "C13": "",
+          "C14": "",
+          "D1": "",
+          "D2": "",
+          "D3": "",
+          "D4": "",
+          "D12": "",
+          "D13": "",
+          "D14": "",
+          "E1": "",
+          "E2": "",
+          "E3": "",
+          "E12": "",
+          "E13": "",
+          "E14": "",
+          "F1": "",
+          "F2": "",
+          "F3": "",
+          "F12": "",
+          "F13": "",
+          "F14": "",
+          "G1": "",
+          "G2": "",
+          "G12": "",
+          "G13": "",
+          "G14": "",
+          "A7": "",
+          "E5": "",
+          "E8": "",
+          "G3": "",
+          "G10": "",
+          "K6": "",
+          "K7": "",
+          "P7": "",
+          "P10": "",
+          "H1": "",
+          "H2": "",
+          "H3": "",
+          "H12": "",
+          "H13": "",
+          "H14": "",
+          "J1": "",
+          "J2": "",
+          "J3": "",
+          "J12": "",
+          "J13": "",
+          "J14": "",
+          "K1": "",
+          "K2": "",
+          "K3": "",
+          "K12": "",
+          "K13": "",
+          "K14": "",
+          "L1": "",
+          "L2": "",
+          "L3": "",
+          "L12": "",
+          "L13": "",
+          "L14": "",
+          "M1": "",
+          "M2": "",
+          "M3": "",
+          "M7": "",
+          "M8": "",
+          "M9": "",
+          "M10": "",
+          "M11": "",
+          "M12": "",
+          "M13": "",
+          "M14": "",
+          "N1": "",
+          "N3": "",
+          "N6": "",
+          "N7": "",
+          "N8": "",
+          "N9": "",
+          "N10": "",
+          "N11": "",
+          "N12": "",
+          "N13": "",
+          "N14": "",
+          "P1": "",
+          "P2": "",
+          "P8": "",
+          "P9": "",
+          "P11": "",
+          "P12": "",
+          "P13": "",
+          "P14": "",
+          "A1": "",
+          "C5": ""
+        }
+      }
+    ]
+  },
+  {
+    "model": "TYPE-C 24P QT",
+    "count": 1,
+    "packs": {
+      "USB-C-SMD_TYPE-C-24P-QT": 1
+    },
+    "val": "",
+    "desc": "连接器类型:Type-C;标准:USB 3.1;公母:母;安装方式:卧贴;触点数量:24P;端口数量:1;额定电流 - 电源:3A;工作温度范围:-30℃~+8",
+    "instances": [
+      {
+        "des": "USB1",
+        "nets": {
+          "3": "$30N959",
+          "4": "$30N959",
+          "25": "$30N959",
+          "B1": "GND",
+          "B2": "SSTX_2P",
+          "B3": "SSTX_2N",
+          "B4": "OTG30_VBUS",
+          "B5": "TYPEC0_CC2",
+          "B6": "OTG0_DP",
+          "B7": "OTG0_DM",
+          "B8": "SBU_2",
+          "B9": "OTG30_VBUS",
+          "B10": "SSRX_1N",
+          "B11": "SSRX_1P",
+          "B12": "GND",
+          "A1": "GND",
+          "A2": "SSTX_1P",
+          "A3": "SSTX_1N",
+          "A4": "OTG30_VBUS",
+          "A5": "TYPEC0_CC1",
+          "A6": "OTG0_DP",
+          "A7": "OTG0_DM",
+          "A8": "SBU_1",
+          "A9": "OTG30_VBUS",
+          "A10": "SSRX_2N",
+          "A11": "SSRX_2P",
+          "A12": "GND"
+        }
+      }
+    ]
+  },
+  {
+    "model": "FUSB302BMPX",
+    "count": 1,
+    "packs": {
+      "MLP-14_L2.5-W2.5-P0.50-BL-EP": 1
+    },
+    "val": "",
+    "desc": "应用功能:控制器;接口协议:-;",
+    "instances": [
+      {
+        "des": "U57",
+        "nets": {
+          "1": "TYPEC0_CC2",
+          "2": "OTG30_VBUS",
+          "3": "VCC_3V3_S3",
+          "4": "VCC_3V3_S3",
+          "5": "CC_INT_L",
+          "6": "I2C1_SCL_M2",
+          "7": "I2C1_SDA_M2",
+          "8": "GND",
+          "9": "GND",
+          "10": "TYPEC0_CC1",
+          "11": "TYPEC0_CC1",
+          "12": "VCC5V0_SYS",
+          "13": "VCC5V0_SYS",
+          "14": "TYPEC0_CC2",
+          "15": "GND"
+        }
+      }
+    ]
+  },
+  {
+    "model": "UEA1112C-8HS6-4F",
+    "count": 1,
+    "packs": {
+      "USB-3.0-A-TH_UEA1112C-8HS6-4F": 1
+    },
+    "val": "",
+    "desc": "连接器类型:Type-A;标准:USB 3.0;公母:母;安装方式:弯插;触点数量:9Px2;端口数量:2;",
+    "instances": [
+      {
+        "des": "USB2",
+        "nets": {
+          "1": "USB_VBUS0",
+          "2": "OTG1_DM",
+          "3": "OTG1_DP",
+          "4": "GND",
+          "5": "TYPEC1_SSRX1N",
+          "6": "TYPEC1_SSRX1P",
+          "7": "GND",
+          "8": "TYPEC1_SSTX_1N",
+          "9": "TYPEC1_SSTX_1P",
+          "10": "USB_VBUS1",
+          "11": "HOST0_DM",
+          "12": "HOST0_DP",
+          "13": "GND",
+          "14": "USB30_SSRXN",
+          "15": "USB30_SSRXP",
+          "16": "GND",
+          "17": "USB30_2_SSTX_N",
+          "18": "USB30_2_SSTX_P",
+          "19": "$31N873",
+          "20": "$31N873",
+          "21": "$31N873",
+          "22": "$31N873"
+        }
+      }
+    ]
+  },
+  {
+    "model": "CH334F",
+    "count": 1,
+    "packs": {
+      "QFN-24_L4.0-W4.0-P0.50-BL-EP2.8": 1
+    },
+    "val": "",
+    "desc": "CH334和CH335是符合USB2.0协议规范的4端口USBHUB控制器芯片，上行端口支持USB2.0高速和全速，下行端口支持USB2.0高速480Mbps、",
+    "instances": [
+      {
+        "des": "U65",
+        "nets": {
+          "1": "HUB_3V3",
+          "2": "",
+          "3": "$32N748",
+          "4": "$32N739",
+          "5": "DM4",
+          "6": "DP4",
+          "7": "DM3",
+          "8": "DP3",
+          "9": "HUB_DM2",
+          "10": "HUB_DP2",
+          "11": "HUB_DM1",
+          "12": "HUB_DP1",
+          "13": "",
+          "14": "$32N925",
+          "15": "$32N923",
+          "16": "$32N439",
+          "17": "",
+          "18": "$32N435",
+          "19": "",
+          "20": "HUB_3V3",
+          "21": "",
+          "22": "",
+          "23": "",
+          "24": "",
+          "25": "GND"
+        }
+      }
+    ]
+  },
+  {
+    "model": "AF SS-JB17.6",
+    "count": 1,
+    "packs": {
+      "USB-A-TH_AF-SS-JB17.6": 1
+    },
+    "val": "",
+    "desc": "连接器类型:Type-A;标准:USB 2.0;公母:母;安装方式:弯插;触点数量:4Px2;端口数量:2;额定电流 - 电源:1.5A;工作温度范围:-25℃",
+    "instances": [
+      {
+        "des": "USB3",
+        "nets": {
+          "1": "USB_VBUS2",
+          "2": "DM3",
+          "3": "DP3",
+          "4": "GND",
+          "5": "USB_VBUS3",
+          "6": "DM4",
+          "7": "DP4",
+          "8": "GND",
+          "9": "$32N1935",
+          "10": "$32N1935",
+          "11": "$32N1935",
+          "12": "$32N1935"
+        }
+      }
+    ]
+  },
+  {
+    "model": "PI6C557-05BLE",
+    "count": 1,
+    "packs": {
+      "TSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL": 1
+    },
+    "val": "",
+    "desc": "最大输出频率:200MHz;输出通道数:4;",
+    "instances": [
+      {
+        "des": "U93",
+        "nets": {
+          "1": "VCC3V3_CLK",
+          "2": "$36N1650",
+          "3": "$36N1655",
+          "4": "$36N1660",
+          "5": "$36N1664",
+          "6": "$36N1669",
+          "7": "CLK_PDN",
+          "8": "CLK_OE",
+          "9": "GND",
+          "10": "$36N1677",
+          "11": "",
+          "12": "",
+          "13": "PI6C_05_CLK3N",
+          "14": "PI6C_05_CLK3P",
+          "15": "$36N1706",
+          "16": "GND",
+          "17": "PI6C_05_CLK1N",
+          "18": "PI6C_05_CLK1P",
+          "19": "PI6C_05_CLK0N",
+          "20": "PI6C_05_CLK0P"
+        }
+      }
+    ]
+  },
+  {
+    "model": "SGM2019-3.3YN5G/TR",
+    "count": 1,
+    "packs": {
+      "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR": 1
+    },
+    "val": "",
+    "desc": "输出类型:固定;工作电压:5.5V;输出电压:3.3V;输出电流:300mA;电源纹波抑制比(PSRR):80dB@(100Hz);输出极性:正极;",
+    "instances": [
+      {
+        "des": "U94",
+        "nets": {
+          "1": "VCC4V0_SYS",
+          "2": "GND",
+          "3": "$36N3214",
+          "4": "$36N9384",
+          "5": "VCC3V3_CLK"
+        }
+      }
+    ]
+  },
+  {
+    "model": "91302-67-067R2M",
+    "count": 1,
+    "packs": {
+      "CONN-SMD_APCI0107-P001A": 1
+    },
+    "val": "",
+    "desc": "M.2(NGFF)连接器67PIN KEY-M型 H4.2MM（可配螺柱）",
+    "instances": [
+      {
+        "des": "U95",
+        "nets": {
+          "1": "GND",
+          "2": "VCC3V3_PCIE30",
+          "3": "GND",
+          "4": "VCC3V3_PCIE30",
+          "5": "PCIE30_PORT1_RX3N",
+          "6": "",
+          "7": "PCIE30_PORT1_RX3P",
+          "8": "",
+          "9": "GND",
+          "10": "$39N2100",
+          "11": "$39N1057",
+          "12": "VCC3V3_PCIE30",
+          "13": "$39N1059",
+          "14": "VCC3V3_PCIE30",
+          "15": "GND",
+          "16": "VCC3V3_PCIE30",
+          "17": "PCIE30_PORT1_RX2N",
+          "18": "VCC3V3_PCIE30",
+          "19": "PCIE30_PORT1_RX2P",
+          "20": "",
+          "21": "GND",
+          "22": "",
+          "23": "$39N1061",
+          "24": "",
+          "25": "$39N1063",
+          "26": "",
+          "27": "GND",
+          "28": "",
+          "29": "PCIE30_PORT0_RX1N",
+          "30": "",
+          "31": "PCIE30_PORT0_RX1P",
+          "32": "",
+          "33": "GND",
+          "34": "",
+          "35": "$39N1065",
+          "36": "",
+          "37": "$39N1067",
+          "38": "$39N2345",
+          "39": "GND",
+          "40": "",
+          "41": "PCIE30_PORT0_RX0N",
+          "42": "",
+          "43": "PCIE30_PORT0_RX0P",
+          "44": "",
+          "45": "GND",
+          "46": "",
+          "47": "$39N1069",
+          "48": "",
+          "49": "$39N1071",
+          "50": "$39N2371",
+          "51": "GND",
+          "52": "$39N2375",
+          "53": "PCIE30X4_REFCLKN_M2",
+          "54": "$39N2379",
+          "55": "PCIE30X4_REFCLKP_M2",
+          "56": "",
+          "57": "GND",
+          "58": "",
+          "67": "",
+          "68": "",
+          "69": "",
+          "70": "VCC3V3_PCIE30",
+          "71": "GND",
+          "72": "VCC3V3_PCIE30",
+          "73": "GND",
+          "74": "VCC3V3_PCIE30",
+          "75": "GND",
+          "76": "GND",
+          "77": "GND"
+        }
+      }
+    ]
+  },
+  {
+    "model": "ES8388",
+    "count": 1,
+    "packs": {
+      "QFN-28_L4.0-W4.0-P0.45-BL-EP": 1
+    },
+    "val": "",
+    "desc": "工作电压:1.7V~3.6V;接口类型:SPI；I2C;",
+    "instances": [
+      {
+        "des": "U111",
+        "nets": {
+          "1": "I2S0_MCLK",
+          "2": "VCCA1V8_CODEC",
+          "3": "VCCA1V8_CODEC",
+          "4": "GND",
+          "5": "I2S0_SCLK",
+          "6": "I2S0_SDO0",
+          "7": "I2S0_LRCK",
+          "8": "I2S0_SDI0",
+          "9": "",
+          "10": "$40N2851",
+          "11": "ROUT1",
+          "12": "LOUT1",
+          "13": "GND",
+          "14": "ROUT2",
+          "15": "LOUT2",
+          "16": "VCCA3V3_CODEC",
+          "17": "$40N2874",
+          "18": "GND",
+          "19": "$40N2852",
+          "20": "$40N2853",
+          "21": "$40N2864",
+          "22": "$40N2865",
+          "23": "$40N2863",
+          "24": "$40N2862",
+          "25": "",
+          "26": "$40N2824",
+          "27": "I2C4_SDA_M3",
+          "28": "I2C4_SCL_M3",
+          "29": "GND"
+        }
+      }
+    ]
+  },
+  {
+    "model": "BAT54C",
+    "count": 1,
+    "packs": {
+      "SOT-23-3_L2.9-W1.3-P1.90-LS2.8-BR": 1
+    },
+    "val": "",
+    "desc": "二极管配置:独立式;正向压降(Vf):1V@100mA;直流反向耐压(Vr):30V;整流电流:200mA;",
+    "instances": [
+      {
+        "des": "U127",
+        "nets": {
+          "1": "$41N14006",
+          "2": "VCC_3V3_S3",
+          "3": "$41N484"
+        }
+      }
+    ]
+  },
+  {
+    "model": "IRM-V838",
+    "count": 1,
+    "packs": {
+      "OPTO-SMD_IRM-V838M3-C-TR1": 1
+    },
+    "val": "",
+    "desc": "工作电压:2.7V~5.5V;工作电流:320uA;接收距离:20m;中心频率:38kHz;",
+    "instances": [
+      {
+        "des": "U133",
+        "nets": {
+          "1": "GND",
+          "2": "$41N2513",
+          "3": "$41N2497",
+          "4": "GND"
+        }
+      }
+    ]
+  },
+  {
+    "model": "BM8563EMA",
+    "count": 1,
+    "packs": {
+      "MSOP-8_L3.0-W3.0-P0.65-LS5.0-BL": 1
+    },
+    "val": "",
+    "desc": "接口类型:I2C;晶振:外置;闹钟输出:有;",
+    "instances": [
+      {
+        "des": "U128",
+        "nets": {
+          "1": "$41N478",
+          "2": "$41N477",
+          "3": "RTC_INT_L",
+          "4": "GND",
+          "5": "I2C0_SDA_M2",
+          "6": "I2C0_SCL_M2",
+          "7": "",
+          "8": "$41N484"
+        }
+      }
+    ]
+  }
+]
