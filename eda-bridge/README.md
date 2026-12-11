@@ -12,39 +12,57 @@
    - `原理图绘制规范-RK3588整板.md`
    - `芯片模块库-RK3588.md`
 3. 555 工程已完成：GND 朝向修正、符号去重叠、C1/R2 收拢、模块框重算
+4. **2026-12-11 晚：只读校验闭环打通**（EDS 4.1.128）
+   - 数据通道从 WebSocket 桥接切换为 **EDA 内置 CLI**，不用再点「重新连接」
+   - 校验器 `scripts/check_sch.mjs` 重写：网表 + Source API + DRC 三源合一，可导出整页 PNG
+   - 当前实测结论：`error 5`，核心是 **R2 / C1 四个引脚悬空**（THR、DIS、GND 三网断裂）
 
 **未完成（下次从这里开始）**
+- 修 R2 / C1 断网 → 校验器转绿
 - 555 模块的**整体重画**（用户已确认要做）。方案见第 5 节，坐标已算好。
-- **注意**：当前工程处于中间状态。移动 C1 / R2 时，它们的引脚网络丢失了（两脚 net 变空），必须在重画中一并修复。
 
 ---
 
-## 2. 桥接服务启动
+## 2. 运行方式（4.1.128 起以 CLI 为主）
+
+### 2.1 推荐：EDA 内置 CLI（无需桥接、无需点重连）
+
+```powershell
+# 自检：能出报告就说明环境通
+node eda-bridge/scripts/check_sch.mjs
+
+# 完整校验 + 存报告 + 导出整页 PNG
+node eda-bridge/scripts/check_sch.mjs --save --png
+```
+
+- 可执行文件：`C:\Users\Administrator\AppData\Local\Programs\lceda-pro\lceda-pro.exe`（不在 PATH 时用绝对路径）
+- 会话：`lceda-pro session list` → 取 `origin:user` 的窗口
+- 执行代码：`lceda-pro invoke --session <id> --code-file <file>`（**async 函数体，必须 return**）
+- 脚本化调用见 `scripts/cli.mjs`（已封装找 CLI、挑会话、临时文件、结果解析）
+
+### 2.2 备选：WebSocket 桥接（仅在需要画布级 API 时）
 
 ```powershell
 # 启动（cwd 必须是 skill 目录，否则找不到 ws 依赖）
-C:\Users\Administrator\.workbuddy\binaries\node\versions\22.23.4-6\node.exe D:\嘉立创比赛\eda-bridge\skill\scripts\bridge-server.mjs
+node scripts/bridge-server.mjs
 ```
-
-- cwd：`D:\嘉立创比赛\eda-bridge\skill`
+- cwd：`C:\Users\Administrator\.dsh\skills\easyeda-api`
 - 端口：自动在 **49620–49629** 中选，实际为 49620
-- 健康检查：`curl.exe -s http://127.0.0.1:49620/health`
-  → 需看到 `"edaConnected":true`
-- 查看窗口：`curl.exe -s http://127.0.0.1:49620/eda-windows`
+- 健康检查：`curl.exe -s http://127.0.0.1:49620/health` → 需看到 `"edaConnected":true`
+- **顺序很重要**：必须先启动服务端，再在 EDA 点「API 网关 → 重新连接」
 
-### EDA 侧
+### 2.3 桥接的 EDA 侧与调用坑（仅在用 2.2 时需要）
 - 扩展：Run API Gateway v1.0.5（uuid `bded3619ce6a4e60a35c7f4a84739702`）
 - 安装包：`run-api-gateway_v1.0.5_zh-cn.eext`（本目录）
 - **顺序很重要**：必须先启动服务端，再在 EDA 点「API 网关 → 重新连接」。
   若先点 EDA 后起服务，扩展会放弃重试，需要再点一次。
 
-### 调用方式（踩过的坑）
 PowerShell 直接内联 JSON 会因中文/引号失败。**必须写文件再用 `--data-binary`**：
 
 ```powershell
 curl.exe -s --max-time 60 -X POST http://127.0.0.1:49620/execute `
   -H "Content-Type: application/json" `
-  --data-binary "@D:\嘉立创比赛\eda-bridge\xxx.json"
+  --data-binary "@F:\嘉立创比赛\eda-bridge\xxx.json"
 ```
 
 JSON 体：`{"code":"...你的JS...; return {...};"}`
@@ -57,12 +75,23 @@ JSON 体：`{"code":"...你的JS...; return {...};"}`
 
 ## 3. 已验证的 API 与坑（重要）
 
+> **4.1.128 破坏性变化**：以下画布级 `sch_Primitive*` 接口在本机实测**全部失效**
+> —— `sch_PrimitiveComponent.getAll()` 返回 0 个图元（桥接与 CLI 都一样，且
+> `waitForAllDocsConsistent()` 通过后仍为 0）。数据读写统一走下面两张表。
+
+### 3.1 读取（4.1.128 实测可用）
+
 | 事项 | 结论 |
 |---|---|
-| 工程/图页 | `eda.dmt_Project.getCurrentProjectInfo()`、`dmt_Schematic.getAllSchematicPagesInfo()` |
-| 取图元 | `sch_PrimitiveComponent.getAll()` 返回**对象**（不是数组），字段：`primitiveId / componentType / x / y / rotation / mirror / designator / name` |
-| 取引脚 | `comp.getAllPins()` → `{x, y, rotation, pinLength, pinNumber}` |
-| 取连线 | `sch_PrimitiveWire.getAll()` → `{primitiveId, net, line}`，`line` 是 `[x1,y1,x2,y2,...]` 折线点串 |
+| 工程/图页 | `dmt_Project.getCurrentProjectInfo()` → `data[].schematic.page[]`；`dmt_Schematic.getAllSchematicsInfo()` |
+| 全量元件+网络 | `sch_ManufactureData.getNetlistFile()` → JSON（`components{}.props.Designator` + `pinInfoMap{}.net`），本板 14 元件 |
+| 单个元件几何 | `sch_SourcePrimitiveComponent.get({projectId, schematicName, pageName, designator})` → `{primitiveId, x, y, rotation, mirror, subPartName, properties, pins[{pinNumber,pinName,x,y}]}`；`primitiveId` 与 `designator` 二选一 |
+| DRC | `sch_Drc.check()` → **布尔**（无明细）；`sch_SourceDrc.check()` 未实现 |
+| 整页图片 | `sch_ManufactureData.getPngFile('x.png', {width:1600})` → `File`（多页返回 zip）；`dmt_EditorControl.getCurrentRenderedAreaImage(tabId)` → `Blob`（视口截图） |
+| 画布一致屏障 | `sch_Document.waitForAllDocsConsistent({timeoutMs})`；**读网表 / DRC 前必须等** |
+| 落盘屏障 | `sch_SourceDocument.waitForPersistReady({projectId})`（写盘后） |
+
+### 3.2 写入（仍为旧接口，4.1.128 下需实测复核）
 | 取矩形 | `sch_PrimitiveRectangle.getAll()` → `{topLeftX, topLeftY, width, height}`；**topLeftY 是上边缘**，所以下边缘 = topLeftY − height |
 | 修改元件 | `sch_PrimitiveComponent.modify(id, {x,y,rotation})` **只对 `part` 有效** |
 | 修改 netflag/netport | **不允许 modify**，会报「仅当器件类型为元件时允许」→ 只能 delete + recreate |
@@ -92,8 +121,11 @@ RK3588 参考工程实测：897 个 GND 里 **765 个用 rot=0**（85%），rot=
 
 > ⚠️ **已知不确定**：`createNetFlag` 传入的 rotation 与之后读回的 `rotation` 存在镜像/规范化现象（同一符号写入 90 读回 270），且 EDA 保存后可能再规范化。**数值不可作为最终依据，必须肉眼确认。**
 
-### 截图限制
-EDA 画布是 GPU 渲染，Computer Use 的 `get_app_state` 抓图返回 `capture_unavailable`（窗口尺寸变动）。**只能靠用户截图反馈。**
+### 截图限制（已解决）
+EDA 画布是 GPU 渲染，Computer Use 的 `get_app_state` 抓图返回 `capture_unavailable`。
+
+**现在不必靠用户截图**：`sch_ManufactureData.getPngFile()` 可直接导出整页 PNG，
+`check_sch.mjs --png` 会落到 `eda-bridge/shots/`，AI 会话直接读这张图做视觉复核。
 
 ---
 
