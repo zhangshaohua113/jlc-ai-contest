@@ -132,7 +132,35 @@ function analyze(snap) {
     }
   }
 
-  // ---- 规则 7：DRC 明细（error/warn 分开报，warning 不再一票否决）----
+  // ---- 规则 8：网络符号朝向（GND 朝下、电源朝上 = rotation 0）----
+  const GND_RE = /^(A?GND|P?GND|D?GND)$/i;
+  const PWR_RE = /^(VCC|VDD|5V|3V3|3\.3V|12V|VBAT|VSYS|VIN|\+5V|\+3V3)$/i;
+  const flagList = snap.netFlags || [];
+  for (const f of flagList) {
+    const isGnd = GND_RE.test(f.net);
+    const isPwr = PWR_RE.test(f.net);
+    if (!isGnd && !isPwr) continue;
+    const rot = ((f.rotation % 360) + 360) % 360;
+    if (rot !== 0) {
+      add('error', 'NETFLAG_ROT', `${f.net} 符号 @(${f.x},${f.y}) rotation=${rot}，${isGnd ? '接地应朝下' : '电源应朝上'}即 rotation=0`);
+    }
+  }
+
+  // ---- 规则 9：网络符号必须落在导线顶点或元件引脚上（否则是悬空符号）----
+  const anchorSet = new Set();
+  for (const w of snap.wires || []) {
+    for (const p of w.line || []) anchorSet.add(`${Math.round(p[0])},${Math.round(p[1])}`);
+  }
+  for (const c of comps) {
+    for (const p of c.pinGeo || []) anchorSet.add(`${Math.round(p.x)},${Math.round(p.y)}`);
+  }
+  for (const f of flagList) {
+    if (!anchorSet.has(`${Math.round(f.x)},${Math.round(f.y)}`)) {
+      add('error', 'NETFLAG_FLOAT', `${f.net} 符号 @(${f.x},${f.y}) 没有接到任何导线端点或引脚上（悬空符号）`);
+    }
+  }
+
+  // ---- 规则 10：DRC 明细（error/warn 分开报，warning 不再一票否决）----
   const drc = snap.drc || {};
   if (drc.error) {
     add('warn', 'DRC', `DRC 接口异常：${drc.error}`);

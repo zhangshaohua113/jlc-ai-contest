@@ -89,5 +89,26 @@ try {
   builtinOverlaps = { error: String(e && e.message || e) };
 }
 
-return { identity, pageName: page.name, pageSize, drc, builtinOverlaps, components, nets, errors };
+// 整页区域图元：网表读不到符号朝向和导线几何，必须走区域查询
+let netFlags = [];
+let wires = [];
+try {
+  const rg = await eda.sch_Document.getElementsInRegion({
+    region: { minX: 0, minY: 0, maxX: pageSize.w || 1170, maxY: pageSize.h || 825 },
+    schematicName: identity.schematicName,
+    pageName: identity.pageName
+  });
+  if (rg.ok) {
+    for (const e of rg.value) {
+      if (e.type === 'NetFlag') netFlags.push({ primitiveId: e.primitiveId, net: e.net || '', x: e.x, y: e.y, rotation: e.rotation });
+      else if (e.type === 'Wire') wires.push({ primitiveId: e.primitiveId, net: e.net || '', line: e.line || [] });
+    }
+  } else {
+    errors.push('getElementsInRegion: ' + JSON.stringify(rg.error));
+  }
+} catch (e) {
+  errors.push('getElementsInRegion THROW: ' + String(e && e.message || e));
+}
+
+return { identity, pageName: page.name, pageSize, drc, builtinOverlaps, components, nets, netFlags, wires, errors };
 `;
