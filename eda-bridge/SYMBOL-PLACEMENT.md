@@ -57,12 +57,18 @@
 
 ## 四、技术实现要点（已实测）
 
-- **rotation 语义**（⚠️ 2026-12-12 用 RK3588 整板 165 个非 0 符号反推修正，
-  旧记录「90=朝左」是**错的**）
-  - GND：`0=朝下`、`90=朝右`、`180=朝上`、`270=朝左`
-  - 电源（VCC/5V/VBAT）：`0=朝上`、`90=朝右`、`180=朝下`、`270=朝左`
-  - 判据：按「90=朝右、270=朝左」算"图形背离元件"符合率 **73.3%**；
-    按旧记录「90=朝左、270=朝右」只有 **13.3%**
+- **rotation 语义**（2026-12-12 三重确认：RK3588 整板反推 + easyeda-agent 官方真机校准表）
+  - **GND**：`0=朝下`、`90=朝右`、`180=朝上`、`270=朝左`
+  - **电源（VCC/5V/VBAT）**：`0=朝上`、`90=朝左`、`180=朝下`、`270=朝右`
+  - **netport**：`0=朝右`、`90=朝上`、`180=朝左`、`270=朝下`
+  - ⚠️ **GND 与电源的横向值是镜像的**（同一个 90°，GND 朝右、电源朝左）。
+    原因：两者 rot=0 的基准方向相反（地朝下、电源朝上），共用同一个
+    `up→left→down→right` 旋转周期，起点不同，结果自然镜像。
+  - 旧记录「90=朝左」对 GND 是错的；把电源横向也写成「90=朝右」同样是错的
+  - 依据：`easyeda-agent` 的 `orientation.json` `frozenTable`（真机校准 2026-08-12，
+    用 `getPrimitivesBBox` 在已布线、已稳定、真实符号上验证），
+    与本仓库用 RK3588 165 个非 0 符号反推的 GND 结论**逐项一致**；
+    "图形背离元件"符合率：改前假设 13.3%，改后 **73.3%**
   - 注意：元件（part）的 rotation 与符号（netflag）语义不同，part 的 90 仍是逆时针（pin1 翻到下方）
 - **取导线几何**：`sch_Document.getElementsInRegion({region:{minX,minY,maxX,maxY}, schematicName, pageName})`
   返回 `Wire` 图元的 `line` 折线，可据此判断锚点处的出线方向
@@ -137,3 +143,59 @@
 
 - 符号与符号之间的最小间距分布 —— 这是"不重叠"的量化阈值，目前只能靠 `NETFLAG_ROT` + 目视
 - 符号与自动生成 NetLabel 文字的碰撞 —— 需要渲染图才能判定
+
+---
+
+## 八、easyeda-agent 评估结论（2026-12-12）
+
+仓库：`github.com/zhoushoujianwork/easyeda-agent`，已克隆到 `F:\eval-easyeda-agent`（只读参考，不参与本项目构建）。
+
+### 8.1 它把用户的口述规则写成了官方契约
+
+`orientation.json` 的 `_doc` 原文：
+
+> The flag BODY must point **OUTWARD along the stub direction**（顺着导线朝外）;
+> the wire enters from the circuit side.
+
+这就是用户说的"图形必须背离导线"，一字不差。该文件自称 **SINGLE SOURCE OF TRUTH**，
+并说明 12 个数字由 `rotationCycle` + `bodyAnchorAtRot0` 推导，且用 `getPrimitivesBBox`
+在**真实、已稳定、已布线**的符号上校准过。
+
+### 8.2 `sch layout-lint` 查什么（读了实现）
+
+| 规则 | 判定 | 级别 |
+|---|---|---|
+| overlap | 两个元件的**真实渲染 bbox** 相交 | ERROR（非零退出） |
+| pin-coincidence | 两个**不同**元件的引脚落在同一点 | ERROR（隐性短路） |
+| spacing | bbox 间距 < `--min-gap`（默认 2.54mm） | WARN |
+| off-grid | 元件锚点不在 5 单位连接栅格 | WARN |
+
+**关键限制**：默认只检查 `componentType="part"`，
+**netflag / netport / netlabel 被显式排除**（源码注释：图框会全页误报，非 part 图元同理排除）。
+
+→ **它不解决我们最痛的问题**：符号朝向、符号压线、符号重叠，它一概不查。
+→ 它能补的是"元件真实 bbox 重叠"，比我们现在用引脚包围盒近似更准。
+
+### 8.3 它另外有能力但我们暂时不用
+
+- `sch layout-score` 的 `reversed-labels` 维度：判 **netport 朝向背离核心**为"标签反向"
+- `sch autoconnect`：用打分器选方向/偏移，把碰撞、穿件、图签、通道都算进几何成本
+- `sch bridge-check`：共线合并短路、孤儿桩
+- `sch gate`：`layout-lint → clusters → check → bridge-check → drc` 一条龙
+
+### 8.4 一个重要区别：netport 与电源/地的朝向逻辑**相反**
+
+| 元素 | 应朝 | 理由 |
+|---|---|---|
+| GND / 电源（netflag） | **背离**元件与导线 | 图形不压线、不压器件 |
+| netport（信号端口） | **面向**核心/宿主引脚 | 读图时信号指向电路，否则判"标签反向" |
+
+因此自研的 `NETFLAG_FACING` 规则只应作用于 **netflag**，不能误伤 netport。
+
+### 8.5 结论
+
+| 待办 | 是否借它 |
+|---|---|
+| 元件真实 bbox 重叠、引脚重合、间距、栅格 | ✅ 可借 `layout-lint`（我们自研不如它准） |
+| 符号朝向 / 压线 / 符号重叠 | ❌ 它不查，必须自研 `NETFLAG_FACING` |
+| rotation 角度值 | ✅ 直接采用 `orientation.json` 的 `frozenTable`，不再自己反推 |
