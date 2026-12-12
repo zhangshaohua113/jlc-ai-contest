@@ -24,6 +24,25 @@
 - 4 个 GND 符号不在栅格（`NETOBJECTONGRID`）：`4dbd5d71327de804 / bfca6bdd903b295a / 9585ab939ed70346 / fbe5c6545578aa37`，属充电/输出/开关模块
 - R3 物料匹配码 `ATTRMATCHCODE`：器件名是「厚膜电阻 1Ω」，555 定时电阻通常应为 1kΩ，需确认选型
 
+## 1.5 T2 端到端链路（已打通并脚本化）
+
+一条命令完成 原理图→PCB→板框→自动布局→自动布线→DRC→导出制造文件：
+
+```powershell
+node eda-bridge/scripts/t2_pipeline.mjs --pcb <pcbUuid> --width 15 --height 22
+```
+
+- 参数：`--pcb`（必填）、`--width`/`--height`（mm，默认 15×22）、`--no-import`、`--session`、`--out`
+- 产出：`eda-bridge/pcb-out/`（gerber.zip / bom.xlsx / pos.xlsx）+ `eda-bridge/reports/t2_*.json`
+- 退出码：0=DRC 零违规，1=有违规，2=环境不通
+- 实测（555 呼吸灯板）：14 器件 → 布局 14/14 → 布线 8/9 → DRC 0 违规 → Gerber 48,106 字节
+
+三个必须知道的坑（详见 `PCB-API-摸底.md` 第五、六节）：
+1. **PCB 坐标单位是 0.01mm**，50×40mm 要写 `5000×4000`
+2. **`importChanges` 在 CLI 下必须传 `force=true`**，否则返回 true 但什么都没导入
+3. **`invoke` 默认 60 秒硬超时**，布局布线必须 `--timeout 600000` 以上
+4. 导出文件在 CLI 下落不了盘（`saveFile` 会弹对话框），脚本已改为 **base64 回传 + Node 写盘**
+
 ---
 
 ## 2. 运行方式（4.1.128 起以 CLI 为主）
