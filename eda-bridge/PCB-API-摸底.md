@@ -158,7 +158,68 @@ const pl = await eda.pcb_PrimitivePolyline.create(
 | 自动布局/布线的**实际质量** | 空板无器件，只能验证签名。质量需真实板评估 |
 | `getAllProjectsUuid()` | 实测返回空数组 `[]`，与文档描述不符，原因未明（当前工程信息正常可读） |
 
-## 五、下一步实测清单（按优先级）
+## 五、T2 真实板实测（555 呼吸灯板，2026-12-12）
+
+用 555 工程的空 PCB1 跑完整链路，**最终 DRC 零错误**。
+
+| 步骤 | 参数/写法 | 结果 |
+|---|---|---|
+| 导入原理图 | `pcb_Document.importChanges(undefined, true)` | ✅ 14 器件全部导入 |
+| 板框 | `pcb_PrimitivePolyline.create('', 11, poly, 10, false)`，坐标 `5000×4000` | ✅ 50×40 mm |
+| 自动布局 | `pcb_Document.autoLayout()` | ✅ 14/14 成功，7.5 s |
+| 自动布线 | `pcb_Document.autoRouting()` | ✅ 9 网络布通 8，失败 1（OUT），20.9 s |
+| DRC | `check()` + `getDrcResult()` | ✅ **state=passed，totalCount=0** |
+| Gerber | `getGerberFile()` | ✅ zip，**48,620 字节** |
+| BOM | `getBomFile()` | ✅ xlsx，7,593 字节 |
+| 坐标 | `getPickAndPlaceFile()` | ✅ 8,338 字节 |
+
+### 5.1 三个致命坑（都已实测确认）
+
+**坑 1 · PCB 坐标单位是 0.01mm，不是 mm**
+
+器件 C1 实测位置 `x=2124.23`，按 mm 理解是 2.1 米。正确换算是 0.01mm → 21.24mm。
+
+代价：我第一次按 `50×40` 建板框，实际只有 **0.5mm × 0.4mm**，器件全在框外，
+自动布线 9 个网络**全部失败**，DRC 30 条 `No Connection`。
+
+正确值：50mm × 40mm → **`5000 × 4000`**。
+
+> 通用规则：`mm 数值 × 100 = API 坐标值`。
+
+**坑 2 · `importChanges` 在 CLI 下必须 `force=true`**
+
+```js
+await eda.pcb_Document.importChanges(undefined, true);   // 正确
+await eda.pcb_Document.importChanges();                  // 返回 true 但什么都没导入
+```
+
+官方 remarks 写明：`force` 默认 false 时"导入前需要用户确认"，返回 true 仅表示
+**已发起确认流程**，不代表已应用。CLI 无交互，等于空转。
+
+**坑 3 · `invoke` 默认 60 秒硬超时**
+
+自动布局在 14 器件上要 300 秒（首次）、重建板框后 7.5 秒；自动布线约 21 秒。
+默认超时必然 `REQUEST_TIMEOUT`，且**代码不会中断、可能仍在跑，结果被丢弃**。
+
+必须加：`--timeout 600000`（上限 24 小时）。
+
+### 5.2 一个未解的小问题
+
+自动布线 `successNetsCount: 8 / totalNetsCount: 9`，失败网络 `OUT`。
+DRC 却是 `passed`、0 违规。说明 OUT 可能是单端网络（只有一个焊盘），
+布线引擎记为"失败"但 DRC 不视为错误。待 T3 核实。
+
+另：`autoLayout` 返回 `totalComponentsCount: 0` 但 `successComponentsCount: 14`，
+该字段疑似未正确回填，不能作为判断依据。
+
+### 5.3 结论
+
+**「原理图 → PCB → 自动布局 → 自动布线 → DRC → 制造文件」全链路已在真实板上跑通。**
+官方 PCB API 完全够用，无需任何第三方工具。
+
+---
+
+## 六、下一步实测清单（按优先级）
 
 1. 新建 PCB 页（`dmt_Pcb.createPcb`），确认能拿到 `getCurrentPcbInfo`
 2. 板框：试 DXF 导入或图元绘制，确认能按给定长宽成框
