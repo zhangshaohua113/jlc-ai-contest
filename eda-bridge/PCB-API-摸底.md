@@ -99,7 +99,66 @@ PCB 这条路不需要依赖任何第三方工具（含 easyeda-agent）。
 | 板框创建方式未确认 | 只找到 `zoomToBoardOutline`（缩放）和 `ESYS_ImportProjectBoardOutlineSource`（导入来源），没有直接的"建板框"方法 | 板框本质是特定层的闭合线，试用图元 API 画，或用 DXF 导入 |
 | 当前工程无 PCB 页 | 555 工程只有原理图 | 首次实测需新建 PCB |
 
-## 四、下一步实测清单（按优先级）
+## 四、实测记录（2026-12-12，blank 测试工程）
+
+在 `pcb-api-test-*` 空白工程里逐步执行，全部通过：
+
+| 步骤 | 调用 | 结果 |
+|---|---|---|
+| 建工程 | `dmt_Project.createProject(name, ...,'eprj3')` | ✅ 返回 projectUuid，`waitForReady:true` |
+| 切工程 | `dmt_Project.openProject(uuid)` | ✅ 返回 true |
+| 建板子 | `dmt_Board.createBoard()` | ✅ **无参即自动生成一对 原理图+PCB 并关联**（Board2 → Schematic2 + PCB2） |
+| 打开 PCB | `dmt_EditorControl.openDocument(pcbUuid)` | ✅ 返回 tabId `{pcbUuid}@{projectUuid}` |
+| 等文档就绪 | `waitForDocumentReady(pcbUuid)` | ✅ **必须传 uuid 或 tabId**，不传报"必须为非空字符串" |
+| **建板框** | `pcb_PrimitivePolyline.create('', 11, polygon, 0.25, false)` | ✅ 成功。**板框 = 板框层(layerId=11)的闭合折线**，无专用 API |
+| 缩放验证 | `pcb_Document.zoomToBoardOutline()` | ✅ |
+| DRC | `pcb_Drc.check()` + `getDrcResult()` | ✅ `{state:'passed', totalCount:0, failedItems:0, violations:[]}` —— **结构化，非布尔** |
+| 自动布局 | `pcb_Document.autoLayout()` | ✅ `{success:false, totalComponentsCount:0, failedComponents:[]}` —— 空板无器件，签名可用 |
+| 自动布线 | `pcb_Document.autoRouting()` | ✅ `{success:true, totalNetsCount:0, failedNets:[], duration:208}` |
+| Gerber 导出 | `pcb_ManufactureData.getGerberFile()` | ✅ File 对象，`application/zip`，**8156 字节**，可 `arrayBuffer()` 读出 |
+| BOM 导出 | `getBomFile()` | ✅ xlsx，6606 字节 |
+| 坐标导出 | `getPickAndPlaceFile()` | ✅ **xlsx（不是 CSV）**，6658 字节 |
+
+### 5.1 板框的正确建法（原以为未知，已解决）
+
+```js
+const pts = [0,0, 'L', 50,0, 50,30, 0,30, 0,0];        // mm，矩形 50×30
+const poly = eda.pcb_MathPolygon.createPolygon(pts);
+const pl = await eda.pcb_PrimitivePolyline.create(
+  '',                       // net 空
+  EPCB_LayerId.BOARD_OUTLINE, // 11
+  poly,
+  0.25,                     // 线宽
+  false                     // 不锁定
+);
+```
+
+要点：
+- `EPCB_LayerId.BOARD_OUTLINE = 11`，板框本质就是这一层的闭合折线
+- `'L'` 是直线段指令，点串格式 `[x1,y1,'L',x2,y2,...]`，结尾要回到起点才算闭合
+- 单位按文档默认（本次按 mm，50×30 生效）
+
+### 5.2 ⚠️ 唯一的环境限制：导出文件无法在 CLI 下落盘
+
+`sys_FileSystem.saveFile(fileData, fileName)` 官方标注 **notRecommendedFor: cli —— "会弹保存对话框，CLI 无法交互"**。
+实测在 `invoke` 里调用不会抛错，但也不会产生文件（静默失败）。
+
+**结论**：
+- 能拿到文件：`getGerberFile` / `getBomFile` / `getPickAndPlaceFile` 都返回可读 `File` 对象
+- 落盘只有两条路：
+  1. 在**有界面的**环境（浏览器/Electron 渲染进程）里调 `saveFile`，走下载
+  2. 把 File 转 base64 通过 invoke 返回，由 Node 侧写盘（大文件需分片）
+- **流水线设计要据此调整**：导出工位不能假设 CLI 能直接写盘
+
+### 5.3 未测项
+
+| 项 | 原因 |
+|---|---|
+| `pcb_Document.importChanges`（原理图→PCB） | 测试工程原理图为空，无器件可导。需等 T2 的真实目标板 |
+| 自动布局/布线的**实际质量** | 空板无器件，只能验证签名。质量需真实板评估 |
+| `getAllProjectsUuid()` | 实测返回空数组 `[]`，与文档描述不符，原因未明（当前工程信息正常可读） |
+
+## 五、下一步实测清单（按优先级）
 
 1. 新建 PCB 页（`dmt_Pcb.createPcb`），确认能拿到 `getCurrentPcbInfo`
 2. 板框：试 DXF 导入或图元绘制，确认能按给定长宽成框
