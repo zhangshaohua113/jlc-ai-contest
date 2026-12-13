@@ -132,19 +132,11 @@ function analyze(snap) {
     }
   }
 
-  // ---- 规则 8：网络符号朝向（GND 朝下、电源朝上 = rotation 0）----
-  const GND_RE = /^(A?GND|P?GND|D?GND)$/i;
-  const PWR_RE = /^(VCC|VDD|5V|3V3|3\.3V|12V|VBAT|VSYS|VIN|\+5V|\+3V3)$/i;
+  // ---- 规则 8：网络符号朝向 ----
+  // 已废弃"GND 必须 rotation=0"的旧判法：实测符号可以任意转，正确的判据是
+  // "符号图形背离导线"（导线往上走，图形就朝下）。该规则统一由
+  // layout_lint.mjs 的 SYMBOL_FACING / PORT_AXIS 检查，这里不再重复，避免误报。
   const flagList = snap.netFlags || [];
-  for (const f of flagList) {
-    const isGnd = GND_RE.test(f.net);
-    const isPwr = PWR_RE.test(f.net);
-    if (!isGnd && !isPwr) continue;
-    const rot = ((f.rotation % 360) + 360) % 360;
-    if (rot !== 0) {
-      add('error', 'NETFLAG_ROT', `${f.net} 符号 @(${f.x},${f.y}) rotation=${rot}，${isGnd ? '接地应朝下' : '电源应朝上'}即 rotation=0`);
-    }
-  }
 
   // ---- 规则 9：网络符号必须落在导线顶点或元件引脚上（否则是悬空符号）----
   const anchorSet = new Set();
