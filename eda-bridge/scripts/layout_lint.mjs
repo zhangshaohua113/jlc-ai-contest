@@ -2,11 +2,13 @@
 // 原理图布局规则检查 —— 只读
 // 规则（来自用户经验）：
 //   BENT_WIRE       导线折弯 > 1 处（七拐八拐）
-//   SYMBOL_FACING   符号朝向未背离导线
+//   NETFLAG_FACING  符号朝向未背离导线（算出应有角度，不符即 error 并给目标值）
 //   PORT_AXIS       端口图形未顺着导线方向朝外（横向导线横放、竖向导线竖放）
 //   SYMBOL_DANGLING 符号锚点未落在任何导线端点
 //   DANGLING_WIRE   导线端点没接到任何引脚/符号/其它导线（废线）
 //   PIN_NOT_WIRED   引脚没有导线经过（已标 No-Connect 的除外）
+//   LABEL_FOLD      网络名标签折叠：压自己导线 / 压别的标签或名字（折返自压）
+// skipped 语义：算不出的检查项记入 skipped（附原因），不参与 error/warn 判定，不许假绿
 // 用法：node eda-bridge/scripts/layout_lint.mjs [--save]
 // 退出码：0=无 error，1=有 error，2=环境不通
 
@@ -14,7 +16,7 @@ import { execSync } from 'node:child_process';
 import { writeFileSync, mkdirSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPORT_DIR = join(HERE, '..', 'reports');
@@ -151,6 +153,8 @@ function countBends(segs) {
 function analyze(snap) {
   const issues = [];
   const add = (lv, rule, d) => issues.push({ level: lv, rule, detail: d });
+  const skipped = [];
+  const skip = (rule, d) => skipped.push({ rule, detail: d });
 
   // 1. 导线折弯（按横竖段重建后统计真正的折角）
   for (const w of snap.wires) {
@@ -194,14 +198,18 @@ function analyze(snap) {
       }
       if (dir) break;
     }
-    if (!dir) continue;
+    if (!dir) {
+      // skipped 语义：算不出出线方向就明说，不参与判定，也不再默认通过
+      skip('FACING', `${s.t}:${s.net}@(${s.x},${s.y}) 锚点在导线上但找不到横/竖出线段，朝向无法判定`);
+      continue;
+    }
     // 端口（netport）：图形要顺着导线"往外长"，背离电路。实测存储角度↔图形方向：
     //   r0=向右  r180=向左  r90=向上  r270=向下
     // 所以导线朝哪边，图形就朝反方向，角度是唯一确定的。
     if (s.t === 'netport') {
       const want = { left: 0, right: 180, down: 90, up: 270 }[dir];
       if (s.r % 360 !== want) {
-        add('warn', 'PORT_AXIS', `${s.net}@(${s.x},${s.y}) 导线朝${dir}，端口图形应朝反向 → rot=${want}，实际 rot=${s.r}`);
+        add('error', 'PORT_AXIS', `${s.net}@(${s.x},${s.y}) 导线朝${dir}，端口图形应朝反向 → rot=${want}，实际 rot=${s.r}`);
       }
       continue;
     }
@@ -214,7 +222,7 @@ function analyze(snap) {
       ? { up: 0, down: 180, left: 90, right: 270 }[dir]
       : { up: 180, down: 0, left: 270, right: 90 }[dir];
     if (((s.r % 360) + 360) % 360 !== want) {
-      add('warn', 'SYMBOL_FACING', `${s.net}@(${s.x},${s.y}) 导线朝${dir}，符号应 rot=${want}（图形背离导线），实际 rot=${s.r}`);
+      add('error', 'NETFLAG_FACING', `${s.net}@(${s.x},${s.y}) 导线朝${dir}，符号应 rot=${want}（图形背离导线），实际 rot=${s.r}`);
     }
   }
 
@@ -386,14 +394,46 @@ function analyze(snap) {
     }
   }
 
+  // 11. 网络名标签折叠：标签不许压在本网络自己的导线上（自压），也不许和别的名字块互相压叠（折返）
+  const labelItems = [];
+  for (const wl of (snap.wireLabels || [])) {
+    if (!wl.bb) { skip('LABEL_FOLD', `网络名「${wl.txt}」拿不到包围盒，折叠无法判定`); continue; }
+    labelItems.push({ kind: 'label', txt: wl.txt, net: wireNet.get(wl.parent) || wl.txt, bb: wl.bb });
+  }
+  for (const t of snap.txts) {
+    if (t.key !== 'Name' || !t.bb) continue;
+    labelItems.push({ kind: 'name', txt: t.txt, net: symNet.get(t.parent) || '', bb: t.bb });
+  }
+  for (const li of labelItems) {
+    if (li.kind !== 'label' || !li.net) continue;
+    for (const s of segList) {
+      if (s.net !== li.net) continue;
+      const b = li.bb;
+      if (b.maxX <= Math.min(s.x1, s.x2) || b.minX >= Math.max(s.x1, s.x2) ||
+          b.maxY <= Math.min(s.y1, s.y2) || b.minY >= Math.max(s.y1, s.y2)) continue;
+      add('warn', 'LABEL_FOLD', `网络名「${li.txt}」压在本网络自己的导线上（自压，应挪到导线侧面留白处）`);
+      break;
+    }
+  }
+  for (let i = 0; i < labelItems.length; i++) {
+    for (let j = i + 1; j < labelItems.length; j++) {
+      const a = labelItems[i].bb, b = labelItems[j].bb;
+      if (a.maxX <= b.minX || a.minX >= b.maxX || a.maxY <= b.minY || a.minY >= b.maxY) continue;
+      add('warn', 'LABEL_FOLD', `名字「${labelItems[i].txt}」与「${labelItems[j].txt}」互相压叠（折返）`);
+    }
+  }
+
   return {
     summary: {
       comps: snap.comps.length, syms: snap.syms.length, wires: snap.wires.length,
-      rects: (snap.rects || []).length, txts: (snap.txts || []).length,      errors: issues.filter((i) => i.level === 'error').length,
+      rects: (snap.rects || []).length, txts: (snap.txts || []).length,
+      errors: issues.filter((i) => i.level === 'error').length,
       warnings: issues.filter((i) => i.level === 'warn').length,
       infos: issues.filter((i) => i.level === 'info').length,
+      skipped: skipped.length,
     },
     issues,
+    skipped,
   };
 }
 
@@ -409,7 +449,11 @@ function main() {
   const r = analyze(snap);
   console.log('\n=== 布局规则检查 ===');
   console.log(`元件 ${r.summary.comps} · 符号 ${r.summary.syms} · 导线 ${r.summary.wires} · 框 ${r.summary.rects} · 文字 ${r.summary.txts}`);
-  console.log(`error ${r.summary.errors} · warn ${r.summary.warnings} · info ${r.summary.infos}\n`);
+  console.log(`error ${r.summary.errors} · warn ${r.summary.warnings} · info ${r.summary.infos} · skipped ${r.summary.skipped}\n`);
+  if (r.skipped.length) {
+    for (const s of r.skipped) console.log(`[SKIPPED] ${s.rule}: ${s.detail}`);
+    console.log('');
+  }
   if (!r.issues.length) console.log('✅ 未发现问题');
   else for (const i of r.issues) console.log(`[${i.level.toUpperCase()}] ${i.rule}: ${i.detail}`);
   if (save) {
@@ -420,4 +464,7 @@ function main() {
   }
   process.exitCode = r.summary.errors > 0 ? 1 : 0;
 }
-main();
+
+// 支持被测试脚本 import 复用 analyze；只有直接运行本文件时才采集快照
+export { analyze };
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
