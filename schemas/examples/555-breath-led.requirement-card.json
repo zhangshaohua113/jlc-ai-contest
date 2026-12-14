@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "555 呼吸灯板",
+    "date": "2026-12-14",
+    "version": "V1（已打样出图）",
+    "one_line_desc": "Type-C 取电 + 锂电充电 + 555 定时呼吸灯",
+    "source": "报名简述 + 2026-12-12 T2 端到端实测"
+  },
+  "target_cost": {
+    "currency": "CNY",
+    "bom_ceiling": 15,
+    "unit_price_range": { "min": 5, "max": 12 },
+    "source": "用户口述：打样练手板，全基础库压成本"
+  },
+  "certification": {
+    "marks": ["none"],
+    "emc_floor": "无认证要求；USB 取电保留 ESD/滤波位即可",
+    "source": "用户口述：内部自用练手板"
+  },
+  "process_capability": {
+    "min_package": "0603",
+    "bga_capable": false,
+    "min_pitch_mm": 0.5,
+    "min_hole_mm": 0.3,
+    "hand_solder": true,
+    "source": "嘉立创基础库 + 用户手焊场景（12-03 选型记录）"
+  },
+  "board_outline": {
+    "source": "manual",
+    "width_mm": 15,
+    "height_mm": 22,
+    "mounting_holes": [],
+    "connectors": [
+      { "ref": "USB-C", "edge": "bottom", "offset_mm": 7.5, "align_shell_opening": false }
+    ],
+    "board_spec": {
+      "thickness_mm": 1.6,
+      "layers": 2,
+      "source": "T2 实测：15×22mm 三轮收敛（50×40 → 25×32 → 15×22）"
+    }
+  },
+  "power_tree": {
+    "rails": [
+      { "rail": "VBUS", "voltage": 5, "from": "USB-C", "topology": "USB-in", "max_current_ma": 500, "consumers": ["充电IC", "555"], "source": "原理图网表 CON/VCC 基准（eda-bridge/expect/nets.json）" },
+      { "rail": "VBAT", "voltage": 3.7, "from": "锂电池", "topology": "battery", "consumers": ["充电IC 输入切换"], "source": "555夜跑记录.md" }
+    ]
+  },
+  "interface_levels": {
+    "interfaces": [
+      { "name": "555 控制环（THR/TRIG/OUT）", "level_v": 5, "mcu_level_v": 5, "level_shift_required": false, "source": "NE555 datasheet：VCC=5V 单电源" }
+    ]
+  },
+  "forced_gates": {
+    "power_tree_ok": true,
+    "levels_ok": true,
+    "package_ok": true,
+    "outline_ok": true,
+    "passed_at": "2026-12-14"
+  }
+}
