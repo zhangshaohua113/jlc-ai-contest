@@ -112,8 +112,10 @@ const PWR_UP = 0, PWR_DOWN = 180, PWR_LEFT = 90, PWR_RIGHT = 270;
 // EDA 存储折线时会闭合（末点=首点）并可能把同网络多段合并成一棵"树"。
 // 结果就是数组里混进斜线段（纯伪影，真实导线都是横平竖直的）。
 // 所以先把斜线段丢掉，只留横/竖段，再按图统计真正的折弯。
+// 同一段出现两次（原路返回）是用户画"真三分叉"的既定手法，不算重复。
 function wireSegments(L) {
   const segs = [];
+  let foldbacks = 0;
   const seen = new Set();
   for (let i = 0; i + 3 < L.length; i += 2) {
     const x1 = Math.round(L[i]), y1 = Math.round(L[i + 1]);
@@ -122,11 +124,11 @@ function wireSegments(L) {
     if (x1 === x2 && y1 === y2) continue;
     const k = [x1, y1, x2, y2].join(',');
     const kr = [x2, y2, x1, y1].join(',');
-    if (seen.has(k) || seen.has(kr)) continue;
+    if (seen.has(k) || seen.has(kr)) { foldbacks++; continue; }
     seen.add(k);
     segs.push([x1, y1, x2, y2]);
   }
-  return segs;
+  return { segs, foldbacks };
 }
 
 function countBends(segs) {
@@ -158,11 +160,12 @@ function analyze(snap) {
 
   // 1. 导线折弯（按横竖段重建后统计真正的折角）
   for (const w of snap.wires) {
-    const { corners, junctions } = countBends(wireSegments(w.line || []));
+    const { segs, foldbacks } = wireSegments(w.line || []);
+    const { corners, junctions } = countBends(segs);
     if (corners < 2) continue;
-    if (junctions) {
-      // 有 T 型分叉点时，折弯是拓扑结构带来的，不算"七拐八拐"
-      add('info', 'BENT_WIRE', `net=${w.net || '(无名)'} 折弯 ${corners} 处，含 ${junctions} 个分叉点（结构性折弯）`);
+    if (junctions || foldbacks) {
+      // 有 T 型分叉点或"原路返回"分叉时，折弯是拓扑结构带来的，不算"七拐八拐"
+      add('info', 'BENT_WIRE', `net=${w.net || '(无名)'} 折弯 ${corners} 处，含 ${junctions ? junctions + ' 个分叉点' : ''}${junctions && foldbacks ? ' + ' : ''}${foldbacks ? '原路返回分叉' : ''}（结构性折弯）`);
     } else {
       add('warn', 'BENT_WIRE', `net=${w.net || '(无名)'} 折弯 ${corners} 处（无分叉，属可优化）`);
     }
@@ -395,8 +398,10 @@ function analyze(snap) {
   }
 
   // 11. 网络名标签折叠：标签不许压在本网络自己的导线上（自压），也不许和别的名字块互相压叠（折返）
+  // 空文本标签不渲染任何内容，无折叠可言，直接跳过（不算 skipped）
   const labelItems = [];
   for (const wl of (snap.wireLabels || [])) {
+    if (!wl.txt) continue;
     if (!wl.bb) { skip('LABEL_FOLD', `网络名「${wl.txt}」拿不到包围盒，折叠无法判定`); continue; }
     labelItems.push({ kind: 'label', txt: wl.txt, net: wireNet.get(wl.parent) || wl.txt, bb: wl.bb });
   }
