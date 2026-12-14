@@ -12,17 +12,20 @@
 - **人工卡点**：方案、选型、原理图三处强制人工审核，全流程台账留痕
 - **EDA 接入**：嘉立创EDA 官方 easyeda-api-skill + Run API Gateway 桥接，AI 通过 WebSocket 直接操作工程
 
-## 当前进度（2026-12-11）
+## 当前进度（2026-12-14）
 
 - [x] 技术验证：AI ↔ Bridge Server ↔ 嘉立创EDA 三方握手成功，读写双向打通
 - [x] 驾驶舱网页原型 v0.2（项目台账 + 六工位 + 检查清单 + 计算工具）
 - [x] **555 练习板原理图闭环**：14 元件 + 全部位号 + 41 根连线 + 11 处 NC，网络归属全量读回校验通过并保存（见 docs/555夜跑记录.md）
 - [x] **RK3588 整板 42 页桥接抽取**：产出三份画图规范（原理图绘制 / 芯片模块库 / 主控板布局），见 docs/ 与 eda-bridge/
-- [x] 555 工程的 GND 朝向修正、符号去重叠、C1/R2 收拢、模块框重算
-- [ ] 555 模块整体重画（方案与坐标已就绪，见 eda-bridge/README.md 第 5 节；C1/R2 引脚网络需一并修复）
-- [ ] `createNetFlag` 的 rotation 镜像行为验证（最大不确定性）
-- [ ] PCB 阶段（自动布局 / 自动布线）→ DFM 检查
-- [ ] ≥3 个可运行测试案例脚本化 + 目标验收表
+- [x] **555 模块排版定稿**（2026-12-13）：模块框留白、文字横排正向、网络名唯一化、DRC ONENETNAME 根因破解（折线树 → 单折线画法）
+- [x] **PCB 全链路跑通并固化一条命令**（2026-12-12）：`t2_pipeline.mjs` 一条命令完成 导入→布局→布线→DRC→Gerber/BOM/坐标 落盘，15×22mm 板 DRC 0 违规
+- [x] **三个可运行测试案例 + 目标验收表**（2026-12-12）：原理图校验 / 端到端 PCB / PCB 布局检查
+- [x] **校验能力 T3**（2026-12-14）：`NETFLAG_FACING` 朝向 error 级判定 + `skipped` 语义 + `LABEL_FOLD` 标签折叠检测
+- [ ] 12-13 遗留 3 条 warn 清零（C2 名字竖排 / 指示框留白 8 / DIS 3 折弯）+ C1 GND 缺名字 + J2 图形重叠（待 EDA 会话）
+- [ ] T4 前端与结构约束（需求卡 schema / 板框三选一 / 强制卡点）
+- [ ] T5 增量改版演示（官方明确考点：追加需求 → 精准改版 → 闭环复验）
+- [ ] T6 模块库闭环（block schema + 首批 5 个模块）
 - [ ] 多模型厂商实测记录（≥1 家，挑战多家兼容性加分）
 - [ ] 演示视频
 
@@ -61,11 +64,18 @@ node scripts/bridge-server.mjs   # 端口 49620-49629 自动选择
 `eda-bridge/` 是桥接"看见"嘉立创EDA 工程后再提炼规范的工作区。其中 `data/` **只保留聚合统计结果**（元件/网络/阻容分类统计、芯片清单、页清单），**不包含**参考工程（立创·泰山派 RK3588）的完整网表与逐页图元明细——那属于第三方设计的完整复制，与本赛事「不得侵犯第三方知识产权」的要求冲突，故不入库。需要的同学可用 `eda-bridge/scripts/` 下的脚本在自己环境重新抽取。
 
 
-## 测试案例（持续补充，目标 ≥3 个）
+## 测试案例（3 个，均只依赖官方 CLI，5 分钟内跑完）
 
-1. 桥接握手：启动 bridge-server 后 `GET /health` 应返回 `"edaConnected":true`
-2. 建工程：通过 /execute 调 `dmt_Project.createProject` 返回工程 UUID
-3. 器件放置：按立创 C 编号搜库并放置到原理图，`getAll()` 清点数量正确
+前置：嘉立创EDA 专业版已打开目标工程。
+
+1. **原理图校验**：`node eda-bridge/scripts/check_sch.mjs --save`
+   输出 error/warn 清单与退出码（0=无 error / 1=有 error / 2=环境不通）
+2. **端到端 PCB**：`node eda-bridge/scripts/t2_pipeline.mjs --pcb <pcbUuid> --width 15 --height 22`
+   原理图 → 导入 → 布局 → 布线 → DRC → Gerber/BOM/坐标 全部落盘（实测 555 板：布局 14/14、DRC 0 违规）
+3. **PCB 布局检查**：`node eda-bridge/scripts/pcb_check.mjs --pcb <pcbUuid>`
+   结构化输出板框/间距/布局问题清单
+
+补充：`node eda-bridge/scripts/layout_lint.mjs --save` 为原理图布局规则检查（15 条规则 + skipped 语义，详见 eda-bridge/LAYOUT-ALGORITHM.md 第十三节）。
 
 ## 许可
 
