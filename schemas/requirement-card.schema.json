@@ -1,0 +1,228 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "requirement-card.schema.json",
+  "title": "需求卡 schema",
+  "description": "许愿式硬件流水线的需求入口。量产约束前置（路线图 2A.1）：认证要求→布线底线、目标成本→选型上限、工艺能力→封装下限。板框来源三选一（路线图 2B.1）。任何结论性字段必须带 source，无出处不入库（路线图 4.1）。",
+  "type": "object",
+  "required": ["schema_version", "project", "board_outline", "power_tree", "interface_levels", "process_capability"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "project": {
+      "type": "object",
+      "required": ["name", "date"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "version": { "type": "string" },
+        "one_line_desc": { "type": "string" },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+
+    "target_cost": {
+      "type": "object",
+      "description": "目标成本 → 决定选型上限（2A.1 反向约束 2）",
+      "required": ["currency"],
+      "additionalProperties": false,
+      "properties": {
+        "currency": { "enum": ["CNY", "USD"] },
+        "bom_ceiling": { "type": "number", "exclusiveMinimum": 0, "description": "BOM 总成本上限（元/美元）" },
+        "unit_price_range": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "min": { "type": "number" }, "max": { "type": "number" } }
+        },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+
+    "certification": {
+      "type": "object",
+      "description": "认证要求 → 决定布线底线（EMC 滤波/包地/分区须前置，2A.1 反向约束 1）",
+      "additionalProperties": false,
+      "properties": {
+        "marks": {
+          "type": "array",
+          "items": { "enum": ["3C", "CE", "FCC", "SRRC", "UL", "RoHS", "PSE", "none"] },
+          "uniqueItems": true
+        },
+        "emc_floor": { "type": "string", "description": "认证推出的布线底线，如：DCDC 远离天线、USB 差分包地" },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+
+    "process_capability": {
+      "type": "object",
+      "description": "工厂工艺能力 → 决定封装下限（2A.1 反向约束 3）：代工厂最小贴 0402 就不许碰 0201",
+      "required": ["min_package"],
+      "additionalProperties": false,
+      "properties": {
+        "min_package": { "enum": ["0201", "0402", "0603", "0805"] },
+        "bga_capable": { "type": "boolean" },
+        "min_pitch_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "min_hole_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "hand_solder": { "type": "boolean", "description": "是否要求全部器件可手焊（打样自焊场景）" },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+
+    "board_outline": {
+      "type": "object",
+      "description": "板框三选一（2B.1）+ 板框之外必须定的四件事（2B.3）",
+      "required": ["source"],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": ["dxf", "manual", "none"],
+          "description": "结构图DXF | 手填长宽 | 无要求（面积最小化，布局算法配合）"
+        },
+        "dxf_file": { "type": "string", "description": "source=dxf 时必填；PNG/JPG 不能变板框，只能当底图+提示手填（2B.2）" },
+        "width_mm": { "type": "number", "exclusiveMinimum": 0, "description": "source=manual 时必填" },
+        "height_mm": { "type": "number", "exclusiveMinimum": 0, "description": "source=manual 时必填" },
+        "resolution": {
+          "type": "object",
+          "description": "三选一 CLI 的解析结论（board_outline.mjs 回写）",
+          "additionalProperties": false,
+          "properties": {
+            "status": { "enum": ["resolved", "pending_layout"] },
+            "outline_mm": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": { "width": { "type": "number" }, "height": { "type": "number" } }
+            },
+            "polygon_mm": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }, "minItems": 3 },
+            "mounting_holes": { "type": "array", "items": { "type": "object" } },
+            "warnings": { "type": "array", "items": { "type": "string" } },
+            "resolved_by": { "type": "string" }
+          }
+        },
+        "mounting_holes": {
+          "type": "array",
+          "description": "定位孔：数量、孔径、位置（对应外壳螺丝柱）",
+          "items": {
+            "type": "object",
+            "required": ["diameter_mm"],
+            "additionalProperties": false,
+            "properties": {
+              "count": { "type": "integer", "minimum": 1 },
+              "diameter_mm": { "type": "number", "exclusiveMinimum": 0 },
+              "positions_mm": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 } },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "height_limit": {
+          "type": "object",
+          "description": "限高区：外壳内腔高度，超过装不进",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "max_height_mm": { "type": "number", "exclusiveMinimum": 0 },
+            "regions": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "connectors": {
+          "type": "array",
+          "description": "连接器必须对齐外壳开孔的位置与朝向",
+          "items": {
+            "type": "object",
+            "required": ["ref", "edge"],
+            "additionalProperties": false,
+            "properties": {
+              "ref": { "type": "string", "description": "连接器位号或名称，如 USB-C" },
+              "edge": { "enum": ["top", "bottom", "left", "right"] },
+              "offset_mm": { "type": "number", "description": "沿板边的偏移" },
+              "align_shell_opening": { "type": "boolean" }
+            }
+          }
+        },
+        "board_spec": {
+          "type": "object",
+          "description": "板厚与层数：影响阻抗、机械强度、成本",
+          "additionalProperties": false,
+          "properties": {
+            "thickness_mm": { "enum": [0.6, 0.8, 1.0, 1.2, 1.6, 2.0] },
+            "layers": { "enum": [1, 2, 4, 6, 8] },
+            "source": { "$ref": "#/$defs/source" }
+          }
+        },
+        "reference_image": { "type": "string", "description": "PNG/JPG 底图（仅参考，不能转板框）" }
+      }
+    },
+
+    "power_tree": {
+      "type": "object",
+      "description": "电源树：多电压系统先画拓扑，决定 LDO/DCDC 选型与去耦（路线图第 2 节）",
+      "required": ["rails"],
+      "additionalProperties": false,
+      "properties": {
+        "rails": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["rail", "voltage", "from"],
+            "additionalProperties": false,
+            "properties": {
+              "rail": { "type": "string", "description": "网络名，如 3V3" },
+              "voltage": { "type": "number" },
+              "from": { "type": "string", "description": "上级轨或输入源" },
+              "topology": { "enum": ["LDO", "DCDC-buck", "DCDC-boost", "buck-boost", "charge-pump", "USB-in", "battery"] },
+              "max_current_ma": { "type": "number", "exclusiveMinimum": 0 },
+              "consumers": { "type": "array", "items": { "type": "string" } },
+              "source": { "$ref": "#/$defs/source" }
+            }
+          }
+        }
+      }
+    },
+
+    "interface_levels": {
+      "type": "object",
+      "description": "接口电平匹配：3.3V MCU 接 5V 外设必须电平转换，漏了直接烧片（路线图第 2 节）",
+      "required": ["interfaces"],
+      "additionalProperties": false,
+      "properties": {
+        "interfaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "level_v"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "level_v": { "type": "number", "description": "对端电平" },
+              "mcu_level_v": { "type": "number" },
+              "level_shift_required": { "type": "boolean" },
+              "shift_device": { "type": "string", "description": "电平转换方案，如 TXS0108E" },
+              "source": { "$ref": "#/$defs/source" }
+            }
+          }
+        }
+      }
+    },
+
+    "forced_gates": {
+      "type": "object",
+      "description": "强制卡点（行程表 T4）：四项不过不许进原理图",
+      "additionalProperties": false,
+      "properties": {
+        "power_tree_ok": { "type": "boolean" },
+        "levels_ok": { "type": "boolean" },
+        "package_ok": { "type": "boolean" },
+        "outline_ok": { "type": "boolean" },
+        "passed_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      }
+    }
+  },
+
+  "$defs": {
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "结论出处：datasheet 链接 / 立创料号 / 用户口述。无出处不入库。"
+    }
+  }
+}
