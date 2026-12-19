@@ -31,7 +31,7 @@
     "width_mm": 26,
     "height_mm": 30,
     "mounting_holes": [
-      { "count": 4, "diameter_mm": 3.2, "positions_mm": [[3.5, 3.5], [22.5, 3.5], [22.5, 26.5], [3.5, 26.5]], "note": "四角 M3 螺丝孔（φ3.2 通孔），距板边 3.5mm；坐标原点=板左下角，单位 mm" }
+      { "count": 4, "diameter_mm": 3.2, "positions_mm": [[3.5, 3.5], [22.5, 3.5], [22.5, 26.5], [3.5, 26.5]], "note": "四角 M3 螺丝孔（φ3.2 金属化通孔，GND 网络 + 发散热焊盘/梅花焊盘，外径 5.3mm），距板边 3.5mm；坐标原点=板左下角，单位 mm" }
     ],
     "height_limit": { "enabled": true, "max_height_mm": 8, "regions": ["全板"] },
     "connectors": [
@@ -40,7 +40,7 @@
     "board_spec": {
       "thickness_mm": 1.6,
       "layers": 2,
-      "source": "2026-12-19 重排 v2：26×30mm 圆角（R=1.5mm）板框 + 四角 M3 孔；手工紧凑布局 14 件 + 45° 自动布线 12/12"
+      "source": "2026-12-19 重排 v2 + 打磨 v3：26×30mm 圆角（R=0.76mm）板框 + 四角 M3 金属化 GND 梅花焊盘；自研 A* 双层布线 + GND 90° 直角与拐角圆弧泪滴 + 双面 GND 铺铜 + 50mil 缝合过孔"
     }
   },
   "power_tree": {
