@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "555 呼吸灯板",
+    "date": "2026-12-19",
+    "version": "V1（已打样出图）",
+    "requirement_card": "examples/555-breath-led.requirement-card.json",
+    "source": "eda-bridge/pcb-out/bom.xlsx（嘉立创EDA 导出 12 行）+ 2026-12-14 R3 换料记录"
+  },
+  "currency": "CNY",
+  "line_items": [
+    {
+      "designators": [
+        "C1"
+      ],
+      "qty": 1,
+      "value": "10uF",
+      "footprint": "C0805",
+      "package": "0805",
+      "hand_solderable": true,
+      "manufacturer_part": "CL21A106KAYNNNE",
+      "manufacturer": "SAMSUNG(三星)",
+      "supplier_part": "C15850",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.05,
+        "max": 0.2,
+        "moq": 50,
+        "source": "示例估算：立创基础库常规区间（2026-12-19），待对接商城接口核实"
+      },
+      "alternates": [],
+      "source": "bom.xlsx 第1行"
+    },
+    {
+      "designators": [
+        "C2"
+      ],
+      "qty": 1,
+      "value": "100nF",
+      "footprint": "C0603",
+      "package": "0603",
+      "hand_solderable": true,
+      "manufacturer_part": "CC0603KRX7R9BB104",
+      "manufacturer": "YAGEO(国巨)",
+      "supplier_part": "C14663",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.02,
+        "max": 0.05,
+        "moq": 50,
+        "source": "示例估算：立创基础库常规区间（2026-12-19），待对接商城接口核实"
+      },
+      "alternates": [],
+      "source": "bom.xlsx 第2行"
+    },
+    {
+      "designators": [
+        "J1"
+      ],
+      "qty": 1,
+      "value": "TYPE-C",
+      "footprint": "USB-C-SMD_TYPE-C-16P-1",
+      "package": "SMD",
+      "hand_solderable": true,
+      "supplier_part": "C9900008394",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 1,
+        "max": 2.5,
+        "moq": 1,
+        "source": "示例估算：立创基础库常规区间（2026-12-19），待对接商城接口核实"
+      },
+      "alternates": [],
+      "source": "bom.xlsx 第3行"
+    },
+    {
+      "designators": [
+        "J2"
+      ],
+      "qty": 1,
+      "value": "PH2.0-2P",
+      "footprint": "CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ",
+      "package": "THT",
+      "hand_solderable": true,
+      "supplier_part": "C9900095162",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.3,
+        "max": 0.8,
+        "moq": 1,
+        "source": "示例估算：立创基础库常规区间（2026-12-19），待对接商城接口核实"
+      },
+      "alternates": [],
+      "source": "bom.xlsx 第4行"
+    },
+    {
+      "designators": [
+        "LED1"
+      ],
+      "qty": 1,
+      "value": "LED0603-R",
+      "footprint": "LED0603-R-RD",
+      "package": "0603",
+      "hand_solderable": true,
+      "supplier_part": "C9900005326",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.05,
+        "max": 0.15,
+        "moq": 50,
+        "source": "示例估算：立创基础库常规区间（2026-12-19），待对接商城接口核实"
+      },
+      "alternates": [],
+      "source": "bom.xlsx 第5行"
+    },
+    {
+      "designators": [
+        "R1"
+      ],
+      "qty": 1,
+      "value": "1kΩ",
+      "footprint": "R0603",
+      "package": "0603",
+      "hand_solderable": true,
+      "manufacturer_part": "0603WAF1001T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "supplier_part": "C21190",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.01,
+        "max": 0.02,
+        "moq": 50,
+        "source": "示例估算：立创基础库常规区间（2026-12-19），待对接商城接口核实"
+      },
+      "alternates": [],
+      "source": "bom.xlsx 第6行"
+    },
+    {
+      "designators": [
+        "R2"
+      ],
+      "qty": 1,
+      "value": "10kΩ",
+      "footprint": "R0603",
+      "package": "0603",
+      "hand_solderable": true,
+      "manufacturer_part": "0603WAF1002T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "supplier_part": "C25804",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.01,
+        "max": 0.02,
+        "moq": 50,
+        "source": "示例估算：立创基础库常规区间（2026-12-19），待对接商城接口核实"
+      },
+      "alternates": [],
+      "source": "bom.xlsx 第7行"
+    },
+    {
+      "designators": [
+        "R3"
+      ],
+      "qty": 1,
+      "value": "100kΩ",
+      "footprint": "R0603",
+      "package": "0603",
+      "hand_solderable": true,
+      "manufacturer_part": "0603WAF1003T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "supplier_part": "C25803",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.01,
+        "max": 0.02,
+        "moq": 50,
+        "source": "示例估算：立创基础库常规区间（2026-12-19），待对接商城接口核实"
+      },
+      "alternates": [],
+      "source": "2026-12-14 换料：原 C22936 实为 1Ω，改 C25803（0603WAF1003T5E 100kΩ）"
+    },
+    {
+      "designators": [
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "qty": 3,
+      "value": "5.1kΩ",
+      "footprint": "R0603",
+      "package": "0603",
+      "hand_solderable": true,
+      "manufacturer_part": "0603WAF5101T5E",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "supplier_part": "C23186",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.01,
+        "max": 0.02,
+        "moq": 50,
+        "source": "示例估算：立创基础库常规区间（2026-12-19），待对接商城接口核实"
+      },
+      "alternates": [],
+      "source": "bom.xlsx 第9行"
+    },
+    {
+      "designators": [
+        "SW1"
+      ],
+      "qty": 1,
+      "value": "SS-12F44 G5拨动开关",
+      "footprint": "SW-TH_SS-12F44-G5",
+      "package": "THT",
+      "hand_solderable": true,
+      "supplier_part": "C22465",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.3,
+        "max": 0.8,
+        "moq": 1,
+        "source": "示例估算：立创基础库常规区间（2026-12-19），待对接商城接口核实"
+      },
+      "alternates": [],
+      "source": "bom.xlsx 第10行"
+    },
+    {
+      "designators": [
+        "U1"
+      ],
+      "qty": 1,
+      "value": "NE555",
+      "footprint": "SOP-8_L5.0-W4.0-P1.27-LS6.0-BL",
+      "package": "SOP-8",
+      "hand_solderable": true,
+      "supplier_part": "C504549",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.3,
+        "max": 0.8,
+        "moq": 1,
+        "source": "示例估算：立创基础库常规区间（2026-12-19），待对接商城接口核实"
+      },
+      "alternates": [],
+      "source": "bom.xlsx 第11行"
+    },
+    {
+      "designators": [
+        "U2"
+      ],
+      "qty": 1,
+      "value": "TP4056",
+      "footprint": "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP",
+      "package": "ESOP-8",
+      "hand_solderable": true,
+      "supplier_part": "C9900002169",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.5,
+        "max": 1.5,
+        "moq": 1,
+        "source": "示例估算：立创基础库常规区间（2026-12-19），待对接商城接口核实"
+      },
+      "alternates": [],
+      "source": "bom.xlsx 第12行"
+    }
+  ],
+  "generated_by": "嘉立创EDA BOM 导出（eda-bridge/pcb-out/bom.xlsx）+ 人工补价与出处",
+  "notes": "替代料字段已留位（alternates），本板 12 行均为基础库物料、暂未录入已核实替代料；待对接立创商城接口后回填（路线图 M2）。单价为示例估算区间，非实时询价。",
+  "totals": {
+    "line_count": 12,
+    "component_count": 14,
+    "estimated_cost": {
+      "min": 2.58,
+      "max": 6.92,
+      "currency": "CNY"
+    }
+  },
+  "gates": {
+    "schema_ok": true,
+    "cost_ok": true,
+    "package_ok": true,
+    "hand_solder_ok": true,
+    "checked_at": "2026-12-19"
+  }
+}
