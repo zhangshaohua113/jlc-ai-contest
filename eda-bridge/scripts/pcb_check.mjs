@@ -15,7 +15,8 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPORT_DIR = join(HERE, '..', 'reports');
 
-// 单位：0.01mm；以下阈值用 mm 写，比较时 ×100
+// 单位：1 unit = 1 mil = 0.0254mm（实测核对：PH2.0 2.0mm 焊盘间距 = 78.8 单位）；以下阈值用 mm 写，比较时 ÷0.0254
+const MM_PER_UNIT = 0.0254;
 const EDGE_MIN = 0.3;      // 器件中心距板边最小 0.3mm
 const CONNECTOR_EDGE = 2;  // 连接器距板边应 < 2mm
 const DECOUP_MAX = 5;      // 去耦电容距最近 IC 应 ≤ 5mm
@@ -104,8 +105,8 @@ function analyze(snap) {
   if (comps.length === 0) add('warn', 'NO_COMPONENT', 'PCB 上没有器件');
 
   if (b.has) {
-    const edgeMin = EDGE_MIN * 100;
-    const connEdge = CONNECTOR_EDGE * 100;
+    const edgeMin = EDGE_MIN / MM_PER_UNIT;
+    const connEdge = CONNECTOR_EDGE / MM_PER_UNIT;
     for (const c of comps) {
       const outside = c.x < b.x1 || c.x > b.x2 || c.y < b.y1 || c.y > b.y2;
       if (outside) {
@@ -114,10 +115,10 @@ function analyze(snap) {
       }
       const dEdge = Math.min(c.x - b.x1, b.x2 - c.x, c.y - b.y1, b.y2 - c.y);
       if (dEdge < edgeMin) {
-        add('warn', 'EDGE_CLEARANCE', `${c.d} 距板边 ${(dEdge / 100).toFixed(2)}mm，小于 ${EDGE_MIN}mm`);
+        add('warn', 'EDGE_CLEARANCE', `${c.d} 距板边 ${(dEdge * MM_PER_UNIT).toFixed(2)}mm，小于 ${EDGE_MIN}mm`);
       }
       if (/^J\d/i.test(c.d || '') && dEdge > connEdge) {
-        add('warn', 'CONNECTOR_NOT_EDGE', `${c.d} 连接器距板边 ${(dEdge / 100).toFixed(2)}mm，应 < ${CONNECTOR_EDGE}mm 便于对壳`);
+        add('warn', 'CONNECTOR_NOT_EDGE', `${c.d} 连接器距板边 ${(dEdge * MM_PER_UNIT).toFixed(2)}mm，应 < ${CONNECTOR_EDGE}mm 便于对壳`);
       }
     }
   }
@@ -131,8 +132,8 @@ function analyze(snap) {
       const d = Math.hypot(cap.x - u.x, cap.y - u.y);
       if (!best || d < best.d) best = { d, u: u.d };
     }
-    if (best && best.d > DECOUP_MAX * 100) {
-      add('warn', 'DECOUPLING_FAR', `${cap.d} 距最近 IC ${best.u} ${(best.d / 100).toFixed(2)}mm，超过 ${DECOUP_MAX}mm`);
+    if (best && best.d > DECOUP_MAX / MM_PER_UNIT) {
+      add('warn', 'DECOUPLING_FAR', `${cap.d} 距最近 IC ${best.u} ${(best.d * MM_PER_UNIT).toFixed(2)}mm，超过 ${DECOUP_MAX}mm`);
     }
   }
 
@@ -144,8 +145,8 @@ function analyze(snap) {
   const summary = {
     components: comps.length,
     board: b.has ? {
-      w: ((b.x2 - b.x1) / 100).toFixed(2) + 'mm',
-      h: ((b.y2 - b.y1) / 100).toFixed(2) + 'mm',
+      w: ((b.x2 - b.x1) * MM_PER_UNIT).toFixed(2) + 'mm',
+      h: ((b.y2 - b.y1) * MM_PER_UNIT).toFixed(2) + 'mm',
     } : null,
     drc: snap.drc ? snap.drc.state : 'unknown',
     errors: issues.filter((i) => i.level === 'error').length,

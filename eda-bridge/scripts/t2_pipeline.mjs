@@ -73,8 +73,9 @@ function invoke(session, code, timeoutMs = 900000) {
 
 // ---------- EDA 侧代码 ----------
 function buildCode(a) {
-  const W = Math.round(a.width * 100);
-  const H = Math.round(a.height * 100);
+  // PCB 坐标单位 = 1 mil = 0.0254mm（实测核对：PH2.0 2.0mm 焊盘间距 = 78.8 单位）
+  const W = Math.round(a.width / 0.0254);
+  const H = Math.round(a.height / 0.0254);
   const lines = [
     'const out = {};',
     `const PCB = '${a.pcb}';`,
@@ -195,7 +196,7 @@ function main() {
     log(`  未布通网络：${r.route.failedNets.join(', ')}`);
   }
   log(`  DRC ${r.drc && r.drc.state}，违规 ${r.drc && r.drc.totalCount}`);
-  if (r.extent) log(`  实际占用 X[${r.extent.x}] Y[${r.extent.y}]（单位 0.01mm）`);
+  if (r.extent) log(`  实际占用 X[${r.extent.x}] Y[${r.extent.y}]（单位 mil，÷39.37=mm）`);
 
   log('[2/3] 导出制造文件 ...');
   let exp = null;
