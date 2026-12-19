@@ -25,8 +25,9 @@
 - [x] **555 原理图收官 · 全绿**（2026-12-14）：C2 引脚接反修复、GND 栅格清零、R3 换料 C25803(100kΩ) → `layout_lint` / `check_sch` / DRC 全零告警
 - [x] **T4 需求卡 schema + 板框三选一**（2026-12-14）：`schemas/requirement-card.schema.json` + `schemas/board_outline.mjs`（DXF / 手填 / 无要求三路），离线测试 37/37
 - [x] **T4 BOM 表 schema**（2026-12-19）：`schemas/bom.schema.json`（替代料 / 封装 / 可手焊标记 / 单价区间含起订量）+ `schemas/bom_check.mjs` 校验 CLI（需求卡交叉：成本上限 / 封装下限 / 可手焊），555 样例 BOM 离线测试 36/36
-- [ ] T4 剩余（方案候选格式 / 强制卡点清单 / 定位孔与限高区落 PCB）
-- [ ] T5 增量改版演示（官方明确考点：追加需求 → 精准改版 → 闭环复验）
+- [x] **T4 方案候选 + 强制卡点 + 定位孔限高区**（2026-12-19）：`solution-candidates.schema.json`（33/33）、`schemas/gates.mjs` 四卡点（38/38）、`pcb_apply_constraints.mjs` 把 4×φ2.5 定位孔 + 限高 8mm 区域落到 PCB
+- [x] **T5 增量改版演示**（2026-12-19）：追加需求「改成可调频率」→ R3(100kΩ) 换 RV1(3296W-1-104 可调电阻) → 只动 VCC/DIS → layout_lint 0/0 + check_sch DRC 0/0 → 台账 `docs/增量改版-555-可调频率.md`
+- [x] **easyeda-agent v1.27.0 集成**（2026-12-19）：CLI/daemon + Skill 已装；连接器 `.eext` 待 GUI 导入；方案见 `docs/easyeda-agent-集成方案.md`
 - [ ] T6 模块库闭环（block schema + 首批 5 个模块）
 - [ ] 多模型厂商实测记录（≥1 家，挑战多家兼容性加分）
 - [ ] 演示视频
@@ -56,6 +57,8 @@ node scripts/bridge-server.mjs   # 端口 49620-49629 自动选择
 - docs/555夜跑记录.md —— AI 自动放置器件全过程与踩坑记录
 - docs/规则汇总.md —— 赛事规则要点与自查清单
 - docs/进度日志.md —— 按日开发记录
+- docs/增量改版-555-可调频率.md —— T5 增量改版台账（改了什么 / 为什么 / 验证结果）
+- docs/easyeda-agent-集成方案.md —— 开源 easyeda-agent 能力层集成方案与安装状态
 - docs/原理图绘制规范-RK3588整板.md —— 从 42 页整板图提炼的画图规范
 - docs/芯片模块库-RK3588.md —— 42 型号分类模块库
 - docs/布局规范-主控板.md —— 主控板布局与外围电路规范

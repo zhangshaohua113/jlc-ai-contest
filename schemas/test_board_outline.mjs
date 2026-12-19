@@ -73,12 +73,12 @@ check('status=pending_layout', r.status === 'pending_layout');
 check('不出具体尺寸', r.outline_mm === null);
 check('指明布局反推', r.next.includes('布局') && r.next.includes('反推'));
 
-// ---- 卡片驱动：555 样例（manual 15×22） ----
+// ---- 卡片驱动：555 样例（manual 33.02×36.83，2026-12-19 按实测 PCB 更正） ----
 console.log('卡片驱动 · 555 样例');
 const cardPath = join(HERE, 'examples', '555-breath-led.requirement-card.json');
 r = JSON.parse(run(['--card', cardPath]));
 check('按 manual 走路2', r.mode === 'manual');
-check('15×22', r.outline_mm.width === 15 && r.outline_mm.height === 22);
+check('33.02×36.83', r.outline_mm.width === 33.02 && r.outline_mm.height === 36.83);
 
 // ---- 卡片驱动 + 回写 ----
 console.log('卡片驱动 · --update-card 回写');

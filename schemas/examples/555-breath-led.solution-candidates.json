@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "555 呼吸灯板",
+    "date": "2026-12-19",
+    "version": "V1（已打样出图）",
+    "requirement_card": "examples/555-breath-led.requirement-card.json",
+    "source": "555 呼吸灯板需求阶段方案对比（2026-12-03 选型讨论 + bom.xlsx 实际选型）"
+  },
+  "candidates": [
+    {
+      "id": "power-usb-tp4056",
+      "area": "power",
+      "title": "Type-C 5V 取电 + TP4056 单节锂电充电",
+      "summary": "USB-C 取 5V 经 TP4056 给单节锂电池充电，Type-C 的 CC1/CC2 各接 5.1kΩ 下拉电阻；电池经 PH2.0 座与拨动开关给 555 供电。",
+      "pros": [
+        "Type-C 取电通用，手机充电线即可供电",
+        "TP4056 为立创基础库常备料，SOP-8 带散热焊盘可手焊",
+        "可演示边充电边点亮，符合 555 呼吸灯板定位"
+      ],
+      "cons": [
+        "需要锂电池与充电管理，物料比干电池方案多",
+        "TP4056 线性充电发热，充电电流不宜过大"
+      ],
+      "estimated_cost": {
+        "min": 1.8,
+        "max": 5.3,
+        "currency": "CNY",
+        "source": "示例估算，待对接立创商城接口核实（Type-C + TP4056 + 阻容 + 电池座 + 开关）"
+      },
+      "key_parts": [
+        { "supplier_part": "C9900008394", "value": "TYPE-C 16P", "note": "J1 Type-C 取电口", "source": "bom.xlsx 第3行（555 呼吸灯板实际选型）" },
+        { "supplier_part": "C9900002169", "value": "TP4056", "note": "U2 单节锂电线性充电", "source": "bom.xlsx 第12行（555 呼吸灯板实际选型）" },
+        { "supplier_part": "C23186", "value": "5.1kΩ", "note": "R4/R5/R6 Type-C CC 下拉", "source": "bom.xlsx 第9行（555 呼吸灯板实际选型）" },
+        { "supplier_part": "C9900095162", "value": "PH2.0-2P", "note": "J2 锂电池接口", "source": "bom.xlsx 第4行（555 呼吸灯板实际选型）" },
+        { "supplier_part": "C22465", "value": "SS-12F44 G5 拨动开关", "note": "SW1 电源开关", "source": "bom.xlsx 第10行（555 呼吸灯板实际选型）" }
+      ],
+      "status": "selected",
+      "source": "555 呼吸灯板实际选型（bom.xlsx 第3/4/9/10/12 行；TP4056 datasheet）"
+    },
+    {
+      "id": "power-aa-boost",
+      "area": "power",
+      "title": "两节 AA 干电池 + 升压芯片",
+      "summary": "两节 AA 干电池串联经升压芯片稳定到 5V 给 555 供电，省去充电电路与锂电池。",
+      "pros": [
+        "无需充电管理与锂电池，电路简单",
+        "干电池随处可买，打样即换即用"
+      ],
+      "cons": [
+        "无法演示充电功能，与 Type-C 取电目标不符",
+        "升压电路引入开关噪声，长期换电池成本高"
+      ],
+      "estimated_cost": {
+        "min": 2.0,
+        "max": 6.0,
+        "currency": "CNY",
+        "source": "示例估算，待对接立创商城接口核实（备选方案未实际选型）"
+      },
+      "key_parts": [
+        { "supplier_part": "C900000001", "value": "AA×2 电池盒", "note": "备选占位料号，未实际选型", "source": "备选评估记录：占位示例，待对接立创商城接口核实" },
+        { "supplier_part": "C900000002", "value": "MT3608 升压模块", "note": "备选占位料号，未实际选型", "source": "备选评估记录：占位示例，待对接立创商城接口核实" }
+      ],
+      "status": "rejected",
+      "source": "2026-12-03 选型讨论：无法演示充电且换电池成本高，未采用；示例估算，待对接立创商城接口核实"
+    },
+    {
+      "id": "timing-ne555-astable",
+      "area": "timing",
+      "title": "NE555 无稳态多谐振荡",
+      "summary": "NE555 接成无稳态振荡，R2/R3 与 C1 决定充放电时间常数，R1 限流、C2 对控制脚滤波，输出驱动 LED 呈呼吸变化。",
+      "pros": [
+        "单颗 NE555 即可起振，无需编程与固件",
+        "SOP-8 基础库常备、可手焊，符合练手目标",
+        "呼吸周期由 RC 直接决定，便于实测讲解"
+      ],
+      "cons": [
+        "占空比与频率相互牵制，呼吸曲线需靠 RC 试凑",
+        "相比运放方案少了可调波形自由度"
+      ],
+      "estimated_cost": {
+        "min": 0.5,
+        "max": 1.3,
+        "currency": "CNY",
+        "source": "示例估算，待对接立创商城接口核实（NE555 + 阻容）"
+      },
+      "key_parts": [
+        { "supplier_part": "C504549", "value": "NE555", "note": "U1 定时器", "source": "bom.xlsx 第11行（555 呼吸灯板实际选型）" },
+        { "supplier_part": "C15850", "value": "10uF", "note": "C1 定时电容", "source": "bom.xlsx 第1行（555 呼吸灯板实际选型）" },
+        { "supplier_part": "C14663", "value": "100nF", "note": "C2 控制脚滤波", "source": "bom.xlsx 第2行（555 呼吸灯板实际选型）" },
+        { "supplier_part": "C21190", "value": "1kΩ", "note": "R1 限流", "source": "bom.xlsx 第6行（555 呼吸灯板实际选型）" },
+        { "supplier_part": "C25804", "value": "10kΩ", "note": "R2 定时电阻", "source": "bom.xlsx 第7行（555 呼吸灯板实际选型）" },
+        { "supplier_part": "C25803", "value": "100kΩ", "note": "R3 定时电阻（12-14 换料后）", "source": "bom.xlsx 第8行（555 呼吸灯板实际选型，原 C22936 已更正）" }
+      ],
+      "status": "selected",
+      "source": "555 呼吸灯板实际选型（bom.xlsx 第1/2/6/7/8/11 行；NE555 datasheet）"
+    },
+    {
+      "id": "timing-opamp-rc",
+      "area": "timing",
+      "title": "运放 + RC 弛张振荡",
+      "summary": "用双运放搭弛张振荡器，RC 充放电产生近似三角波，经跟随器驱动 LED，可调频率与波形。",
+      "pros": [
+        "波形更接近三角波，呼吸线性度更好",
+        "频率与幅值可分别调节"
+      ],
+      "cons": [
+        "需要双运放与更多外围电阻，器件数量与调试量增加",
+        "成本高于 NE555，且偏离基础库练手目标"
+      ],
+      "estimated_cost": {
+        "min": 0.6,
+        "max": 1.8,
+        "currency": "CNY",
+        "source": "示例估算，待对接立创商城接口核实（备选方案未实际选型）"
+      },
+      "key_parts": [
+        { "supplier_part": "C900000003", "value": "LM358 双运放", "note": "备选占位料号，未实际选型", "source": "备选评估记录：占位示例，待对接立创商城接口核实" },
+        { "supplier_part": "C15850", "value": "10uF", "note": "RC 定时电容（沿用基础库 10uF）", "source": "bom.xlsx 第1行（555 呼吸灯板实际选型）" }
+      ],
+      "status": "rejected",
+      "source": "2026-12-03 选型讨论：器件多、调试复杂，NE555 更符合基础库练手目标，未采用；示例估算，待对接立创商城接口核实"
+    },
+    {
+      "id": "indicator-led-resistor",
+      "area": "indicator",
+      "title": "LED + 限流电阻直接指示",
+      "summary": "NE555 输出经限流电阻驱动 0603 红色 LED，亮度随输出占空比/频率变化形成呼吸观感。",
+      "pros": [
+        "仅需 1 颗 LED + 1 颗限流电阻，物料最少、成本最低",
+        "0603 封装可手焊，符合工艺下限"
+      ],
+      "cons": [
+        "亮度不可手动调节",
+        "呼吸观感依赖 RC 参数，需实测微调"
+      ],
+      "estimated_cost": {
+        "min": 0.05,
+        "max": 0.2,
+        "currency": "CNY",
+        "source": "示例估算，待对接立创商城接口核实（LED + 限流电阻）"
+      },
+      "key_parts": [
+        { "supplier_part": "C9900005326", "value": "LED0603-R", "note": "LED1 红色指示灯", "source": "bom.xlsx 第5行（555 呼吸灯板实际选型）" },
+        { "supplier_part": "C21190", "value": "1kΩ", "note": "R1 限流电阻", "source": "bom.xlsx 第6行（555 呼吸灯板实际选型）" }
+      ],
+      "status": "selected",
+      "source": "555 呼吸灯板实际选型（bom.xlsx 第5/6 行）"
+    },
+    {
+      "id": "indicator-pwm-dim",
+      "area": "indicator",
+      "title": "PWM 可调亮度指示",
+      "summary": "在 LED 回路中加入电位器与三极管调光，可手动调节 LED 亮度与呼吸幅度。",
+      "pros": [
+        "可手动调节亮度，演示交互更丰富"
+      ],
+      "cons": [
+        "增加电位器与三极管，物料与调试项增多",
+        "与呼吸灯自动效果重复，超出当前目标成本"
+      ],
+      "estimated_cost": {
+        "min": 0.3,
+        "max": 1.5,
+        "currency": "CNY",
+        "source": "示例估算，待对接立创商城接口核实（备选方案未实际选型）"
+      },
+      "key_parts": [
+        { "supplier_part": "C900000004", "value": "10kΩ 电位器", "note": "备选占位料号，未实际选型", "source": "备选评估记录：占位示例，待对接立创商城接口核实" },
+        { "supplier_part": "C900000005", "value": "S8050 三极管", "note": "备选占位料号，未实际选型", "source": "备选评估记录：占位示例，待对接立创商城接口核实" }
+      ],
+      "status": "rejected",
+      "source": "2026-12-03 选型讨论：物料与调试项增多且与自动呼吸效果重复，未采用；示例估算，待对接立创商城接口核实"
+    }
+  ],
+  "selection": [
+    {
+      "area": "power",
+      "selected_id": "power-usb-tp4056",
+      "reason": "Type-C 取电通用、TP4056 基础库易采购，可演示充电与锂电供电；干电池升压方案无法演示充电且长期成本高。",
+      "source": "2026-12-03 选型记录 + 需求卡 target_cost / process_capability"
+    },
+    {
+      "area": "timing",
+      "selected_id": "timing-ne555-astable",
+      "reason": "NE555 单芯片即可起振，基础库常备、SOP-8 可手焊，符合练手与成本上限；运放+RC 器件多、调试复杂。",
+      "source": "2026-12-03 选型记录 + NE555 datasheet"
+    },
+    {
+      "area": "indicator",
+      "selected_id": "indicator-led-resistor",
+      "reason": "单颗 0603 LED + 限流电阻即可呈现呼吸效果，物料最少、成本最低；可调亮度方案超出当前目标。",
+      "source": "2026-12-03 选型记录 + bom.xlsx 第5/6 行"
+    }
+  ],
+  "notes": "本文件记录需求阶段的方案对比与取舍；被拒候选的 key_parts 为占位示例料号（未实际选型），价格均为示例估算，待对接立创商城接口核实。实际选型以 examples/555-breath-led.bom.json 为准。"
+}

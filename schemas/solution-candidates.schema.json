@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "solution-candidates.schema.json",
+  "title": "方案候选 schema",
+  "description": "需求阶段的方案对比记录（路线图 2A L1 方案选型 / 行程表 T4）：按领域（供电/充电、定时、指示等）列出候选方案，每个领域用 selection 给出选中结论与理由。候选的成本、关键料号、选中理由等任何结论性字段必须带 source，无出处不入库（路线图 4.1）。",
+  "type": "object",
+  "required": ["schema_version", "project", "candidates", "selection"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "project": {
+      "type": "object",
+      "required": ["name", "date"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "version": { "type": "string" },
+        "requirement_card": { "type": "string", "description": "对应需求卡文件（如 examples/555-breath-led.requirement-card.json）" },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "description": "候选方案列表：同一 area 至少 2 条（含被拒备选），便于对比留痕",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "area", "title", "summary", "pros", "cons", "estimated_cost", "key_parts", "status", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "pattern": "^[a-z0-9][a-z0-9_-]*$", "description": "候选唯一标识，如 power-usb-tp4056" },
+          "area": { "type": "string", "minLength": 1, "description": "方案领域，如 power（供电/充电）/ timing（定时）/ indicator（指示）" },
+          "title": { "type": "string", "minLength": 1, "description": "方案标题，如 Type-C 5V 取电 + TP4056 单节锂电充电" },
+          "summary": { "type": "string", "minLength": 1, "description": "方案原理与实现要点" },
+          "pros": {
+            "type": "array",
+            "description": "优点（至少 1 条）",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "cons": {
+            "type": "array",
+            "description": "缺点/风险（至少 1 条）",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "estimated_cost": {
+            "type": "object",
+            "description": "估算成本区间（示例估算也须在 source 注明来源与待核实状态）",
+            "required": ["min", "max", "currency", "source"],
+            "additionalProperties": false,
+            "properties": {
+              "min": { "type": "number", "minimum": 0 },
+              "max": { "type": "number", "minimum": 0 },
+              "currency": { "enum": ["CNY", "USD"] },
+              "source": { "$ref": "#/$defs/source" }
+            }
+          },
+          "key_parts": {
+            "type": "array",
+            "description": "该方案的关键物料（选型阶段只认立创 C 编号）",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["supplier_part", "value", "source"],
+              "additionalProperties": false,
+              "properties": {
+                "supplier_part": { "type": "string", "pattern": "^C\\d+$", "description": "立创料号（C 开头），如 C504549" },
+                "value": { "type": "string", "minLength": 1, "description": "标称值/型号，如 10uF / NE555" },
+                "note": { "type": "string", "description": "作用或位号，如 U1 定时 / R4~R6 Type-C CC 下拉" },
+                "source": { "$ref": "#/$defs/source" }
+              }
+            }
+          },
+          "status": {
+            "enum": ["candidate", "selected", "rejected"],
+            "description": "候选状态：candidate=待定 | selected=已选中 | rejected=已否决"
+          },
+          "source": { "$ref": "#/$defs/source" }
+        }
+      }
+    },
+    "selection": {
+      "type": "array",
+      "description": "各领域的选中结论：每个 area 一条，selected_id 必须指向该 area 内 status=selected 的候选",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["area", "selected_id", "reason", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "area": { "type": "string", "minLength": 1, "description": "方案领域，与候选 area 对应" },
+          "selected_id": { "type": "string", "minLength": 1, "description": "选中的候选 id" },
+          "reason": { "type": "string", "minLength": 1, "description": "选中理由（为何不用其他候选）" },
+          "source": { "$ref": "#/$defs/source" }
+        }
+      }
+    },
+    "notes": { "type": "string" }
+  },
+
+  "$defs": {
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "结论出处：datasheet 链接 / 立创料号 / 选型记录 / 用户口述。无出处不入库。"
+    }
+  }
+}
