@@ -28,6 +28,7 @@
 - [x] **T4 方案候选 + 强制卡点 + 定位孔限高区**（2026-12-19）：`solution-candidates.schema.json`（33/33）、`schemas/gates.mjs` 四卡点（38/38）、`pcb_apply_constraints.mjs` 把定位孔 + 限高 8mm 区域落到 PCB
 - [x] **T5 增量改版演示**（2026-12-19）：追加需求「改成可调频率」→ R3(100kΩ) 换 RV1(3296W-1-104 可调电阻) → 只动 VCC/DIS → layout_lint 0/0 + check_sch DRC 0/0 → 台账 `docs/增量改版-555-可调频率.md`
 - [x] **PCB 缩板重排**（2026-12-19）：24×28mm（原 33×36.8），导入 RV1 → 布局 14/14 → 布线 12/12 → **DRC 0 违规**；2×φ2.5 定位孔 + 限高 8mm 区域；修正 PCB 单位换算（1 mil=0.0254mm）
+- [x] **PCB 重排 v2**（2026-12-19）：26×30mm 圆角(R1.5) 板框 + 四角 4×M3 孔；手工紧凑布局；两遍布线（电源/地 0.54mm、信号 0.254mm、45°）→ **DRC 0 违规**
 - [x] **easyeda-agent v1.27.0 集成**（2026-12-19）：CLI/daemon + Skill 已装；连接器 `.eext` 待 GUI 导入；方案见 `docs/easyeda-agent-集成方案.md`
 - [ ] T6 模块库闭环（block schema + 首批 5 个模块）
 - [ ] 多模型厂商实测记录（≥1 家，挑战多家兼容性加分）

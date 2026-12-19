@@ -28,10 +28,10 @@
   },
   "board_outline": {
     "source": "manual",
-    "width_mm": 24,
-    "height_mm": 28,
+    "width_mm": 26,
+    "height_mm": 30,
     "mounting_holes": [
-      { "count": 2, "diameter_mm": 2.5, "positions_mm": [[3, 3], [3, 25]], "note": "左侧上下两角 M2.5 螺丝孔，距板边 3mm；24×28 小板，右侧被 USB-C/器件占用故只做两孔；坐标原点=板左下角，单位 mm" }
+      { "count": 4, "diameter_mm": 3.2, "positions_mm": [[3.5, 3.5], [22.5, 3.5], [22.5, 26.5], [3.5, 26.5]], "note": "四角 M3 螺丝孔（φ3.2 通孔），距板边 3.5mm；坐标原点=板左下角，单位 mm" }
     ],
     "height_limit": { "enabled": true, "max_height_mm": 8, "regions": ["全板"] },
     "connectors": [
@@ -40,7 +40,7 @@
     "board_spec": {
       "thickness_mm": 1.6,
       "layers": 2,
-      "source": "2026-12-19 重排：板框缩到 24×28mm（945×1102 mil）；t2_pipeline 导入→布局 14/14→布线 12/12→DRC 0 违规"
+      "source": "2026-12-19 重排 v2：26×30mm 圆角（R=1.5mm）板框 + 四角 M3 孔；手工紧凑布局 14 件 + 45° 自动布线 12/12"
     }
   },
   "power_tree": {
