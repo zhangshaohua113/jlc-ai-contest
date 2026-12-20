@@ -43,9 +43,9 @@ export function listSessions() {
 export function pickSession(sessionId) {
   if (sessionId) return sessionId;
   const all = listSessions();
-  const alive = all.filter((s) => s.status !== 'dead');
+  const alive = all.filter((s) => s.status === 'alive');
   const user = alive.find((s) => s.origin === 'user');
-  const chosen = user || alive[0];
+  const chosen = user || alive[alive.length - 1];
   if (!chosen) throw new Error('没有可用的 EDA 会话：请先打开目标工程');
   return chosen.sessionId;
 }

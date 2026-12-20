@@ -35,6 +35,7 @@ const TEMPLATES = [
     keywords: ['步进', '步进电机', '电机', '电机驱动', '42步进', 'tmc2209', 'foc', 'can', 'uart', 'oled', '驱动板', '控制板', 'stm32'],
     edaProject: null,
     projectName: '42步进电机驱动控制板',
+    design: 'eda-bridge/designs/42-stepper.json',
     boostModules: ['mcu-stm32f103c8t6', 'driver-tmc2209', 'power-24v-buck-5v-ldo-3v3', 'comm-can-2port', 'comm-uart-ttl', 'display-oled-096-i2c', 'io-protect-limit-optocoupler', 'protect-esd-tvs-fuse', 'structure-42-board'],
     boostRefs: ['ref-stepper-ctrl-stm32f103-tmc2209', 'ref-tmc2209-2layer', 'ref-zhangdatou-emm42-v5'],
     example: {
@@ -307,14 +308,67 @@ function stageEdaCheck(state, stage) {
     if (res && res.ok) {
       writeFileSync(join(dir, 'eda-project.json'), JSON.stringify(res, null, 2) + '\n', 'utf8');
       const boards = (res.boards || []).map((b) => `${b.name}(${b.schematic || '?'}/${b.page || '?'} + ${b.pcb || '?'})`).join('、');
-      stage.ok = null;
-      stage.status = 'skipped';
-      stage.summary = `已自动${res.action === 'created' ? '新建' : '打开'}本地工程「${projName}」：${res.eprj3File || res.projectPath}`
-        + (boards ? `；文档 ${boards}` : '；文档待初始化')
-        + `；原理图/PCB 尚未绘制，校验待绘图后执行（未实测）`;
-      stage.output = { skipped: true, reason: 'project_ready_pending_drawing', project: res };
-      stage.logs = [`ensure_project.mjs 退出码 ${r.status}`, res.note || ''];
-      stage.artifacts = ['eda-project.json'];
+      if (!tpl.design) {
+        stage.ok = null;
+        stage.status = 'skipped';
+        stage.summary = `已自动${res.action === 'created' ? '新建' : '打开'}本地工程「${projName}」：${res.eprj3File || res.projectPath}`
+          + (boards ? `；文档 ${boards}` : '；文档待初始化')
+          + `；原理图/PCB 尚未绘制，校验待绘图后执行（未实测）`;
+        stage.output = { skipped: true, reason: 'project_ready_pending_drawing', project: res };
+        stage.logs = [`ensure_project.mjs 退出码 ${r.status}`, res.note || ''];
+        stage.artifacts = ['eda-project.json'];
+        return;
+      }
+      // 有自动设计脚本（design）：自动完成 原理图放置/连线 → PCB 导入/布局/布线/DRC
+      const designSteps = [
+        ['place', '原理图放置器件', 360000],
+        ['net', '原理图连线（网表导入）', 240000],
+        ['pcb-import', 'PCB 导入原理图变更', 240000],
+        ['pcb-place', '42×42mm 板框 + 四层铜层', 180000],
+        ['pcb-spread', '器件按包围盒铺满板面', 240000],
+        ['pcb-route', '极速引擎自动布线 + DRC', 1320000],
+      ];
+      const stepLogs = [];
+      let failedStep = null;
+      for (const [s, label, timeout] of designSteps) {
+        const sr = runNode(['eda-bridge/scripts/auto_design.mjs', '--design', tpl.design, '--step', s, '--session', res.sessionId], timeout);
+        const sj = parseJsonOut(sr.stdout);
+        const okStep = sr.status === 0 && sj && sj.ok === true;
+        stepLogs.push(`${label}：${okStep ? '完成' : '失败'}（退出码 ${sr.status}）`);
+        if (!okStep) {
+          failedStep = { step: s, label, result: sj || { error: (sr.stdout + sr.stderr || '').slice(0, 500) }, exitCode: sr.status };
+          break;
+        }
+      }
+      if (failedStep) {
+        stage.ok = false;
+        stage.status = 'failed';
+        stage.summary = `自动设计在「${failedStep.label}」失败：${JSON.stringify(failedStep.result).slice(0, 300)}（不假绿）`;
+        stage.output = { project: res, failedStep, stepLogs };
+        stage.logs = [`ensure_project.mjs 退出码 ${r.status}`, ...stepLogs];
+        stage.artifacts = ['eda-project.json'];
+        return;
+      }
+      // 真实 PCB 只读校验
+      const cr = runNode(['eda-bridge/scripts/pcb_check.mjs', '--save'], 120000);
+      const ctext = `${cr.stdout || ''}${cr.stderr || ''}`.trim();
+      const mErr = ctext.match(/error\s+(\d+)\s*·\s*warn\s+(\d+)/i);
+      const mDrc = ctext.match(/DRC\s+([a-z]+)/i);
+      const mBoard = ctext.match(/板框\s+([0-9.]+\s*mm\s*×\s*[0-9.]+\s*mm)/);
+      writeFileSync(join(dir, 'pcb-check.txt'), ctext + '\n', 'utf8');
+      if (cr.status === 0) {
+        stage.ok = true;
+        stage.status = 'awaiting_review';
+        stage.summary = `自动设计完成（73 器件原理图+连线 → PCB 布局+四层布线）· PCB 校验通过：error ${mErr ? mErr[1] : '0'} / warn ${mErr ? mErr[2] : '?'}${mDrc ? ' · DRC ' + mDrc[1] : ''}${mBoard ? ' · 板框 ' + mBoard[1].replace(/\s+/g, '') : ''}`;
+        stage.output = { project: res, stepLogs, check: ctext.slice(0, 3000) };
+      } else {
+        stage.ok = false;
+        stage.status = 'failed';
+        stage.summary = `自动设计已执行，但 PCB 校验未通过（error ${mErr ? mErr[1] : '?'} / warn ${mErr ? mErr[2] : '?'}${mDrc ? ' · DRC ' + mDrc[1] : ''}）；不假绿`;
+        stage.output = { project: res, stepLogs, check: ctext.slice(0, 3000) };
+      }
+      stage.logs = [`ensure_project.mjs 退出码 ${r.status}`, ...stepLogs, `pcb_check.mjs 退出码 ${cr.status}`];
+      stage.artifacts = ['eda-project.json', 'pcb-check.txt'];
       return;
     }
     const errText = (res && res.error) || (r.stdout + r.stderr || '').slice(0, 300);
@@ -354,7 +408,7 @@ function stageEdaCheck(state, stage) {
 
 function stageExport(state, stage) {
   const tpl = TEMPLATES.find((x) => x.id === state.templateId) || TEMPLATES[0];
-  if (!tpl.edaProject) {
+  if (!tpl.edaProject && !tpl.design) {
     // 尚未建 EDA 工程：导出「方案包」（需求卡/方案/BOM/说明），明确标注不含 Gerber
     const dir = runDir(state.id);
     const outDir = join(dir, 'out');

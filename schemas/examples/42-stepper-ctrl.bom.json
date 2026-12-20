@@ -3,22 +3,253 @@
   "project": {
     "name": "42 步进电机驱动控制板（UART + CAN×2 + OLED）",
     "date": "2026-12-20",
-    "version": "V1（方案设计）",
+    "version": "V1（已与 EDA 设计同步）",
     "requirement_card": "examples/42-stepper-ctrl.requirement-card.json",
-    "source": "知识库模块卡 + 参考硬创社步进电机控制器（45×35mm，STM32F103+TMC2209）估算；价格为示例区间，待对接立创商城核价"
+    "source": "eda-bridge/designs/42-stepper.json（立创商城器件库实测选型；价格为示例区间，待下单核价）"
   },
   "currency": "CNY",
   "line_items": [
+    {
+      "designators": [
+        "U1"
+      ],
+      "qty": 1,
+      "value": "STM32F103C8T6",
+      "footprint": "LQFP-48_L7.0-W7.0-P0.50-LS9.0-BL",
+      "package": "SMD",
+      "hand_solderable": true,
+      "manufacturer_part": "STM32F103C8T6",
+      "supplier_part": "C8734",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 6,
+        "max": 10,
+        "moq": 1,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "U2"
+      ],
+      "qty": 1,
+      "value": "TMC2209-LA",
+      "footprint": "QFN-28_L5.0-W5.0-P0.50-BL-EP",
+      "package": "SMD",
+      "hand_solderable": false,
+      "manufacturer_part": "TMC2209-LA",
+      "supplier_part": "C465949",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 7,
+        "max": 12,
+        "moq": 1,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "U3"
+      ],
+      "qty": 1,
+      "value": "AMS1117-3.3",
+      "footprint": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+      "package": "SMD",
+      "hand_solderable": true,
+      "manufacturer_part": "AMS1117-3.3",
+      "supplier_part": "C2891839",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.2,
+        "max": 0.5,
+        "moq": 5,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "U4"
+      ],
+      "qty": 1,
+      "value": "SN65HVD230QD",
+      "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+      "package": "SMD",
+      "hand_solderable": true,
+      "manufacturer_part": "SN65HVD230QD",
+      "supplier_part": "C2864310",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 1.2,
+        "max": 2.5,
+        "moq": 1,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "U5"
+      ],
+      "qty": 1,
+      "value": "MP1584EN",
+      "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL-EP3.3",
+      "package": "SMD",
+      "hand_solderable": true,
+      "manufacturer_part": "MP1584EN",
+      "supplier_part": "C454188",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.8,
+        "max": 1.8,
+        "moq": 1,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "U6",
+        "U7"
+      ],
+      "qty": 2,
+      "value": "PC817",
+      "footprint": "OPTO-SMD-4_L4.6-W6.5-P2.54-LS10.3-TL",
+      "package": "SMD",
+      "hand_solderable": true,
+      "manufacturer_part": "PC817",
+      "supplier_part": "C130469",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.2,
+        "max": 0.4,
+        "moq": 10,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "Q1"
+      ],
+      "qty": 1,
+      "value": "AO4407A",
+      "footprint": "SOP-8_L4.9-W3.9-P1.27-LS6.0-BL",
+      "package": "SMD",
+      "hand_solderable": true,
+      "manufacturer_part": "AO4407A",
+      "supplier_part": "C3019374",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.5,
+        "max": 1,
+        "moq": 5,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "D1"
+      ],
+      "qty": 1,
+      "value": "SMBJ28A",
+      "footprint": "SMB_L4.6-W3.6-LS5.3-L-FD",
+      "package": "SMD",
+      "hand_solderable": true,
+      "manufacturer_part": "SMBJ28A",
+      "supplier_part": "C356769",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.3,
+        "max": 0.6,
+        "moq": 10,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "D2"
+      ],
+      "qty": 1,
+      "value": "SS34",
+      "footprint": "SMA_L4.3-W2.6-LS5.0-RD",
+      "package": "SMD",
+      "hand_solderable": true,
+      "manufacturer_part": "SS34",
+      "supplier_part": "C9900023345",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.1,
+        "max": 0.3,
+        "moq": 20,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "D3"
+      ],
+      "qty": 1,
+      "value": "PESD1CAN",
+      "footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BL-2",
+      "package": "SMD",
+      "hand_solderable": true,
+      "manufacturer_part": "PESD1CAN",
+      "supplier_part": "C2977575",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.3,
+        "max": 0.6,
+        "moq": 10,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "L1"
+      ],
+      "qty": 1,
+      "value": "10uH/3A",
+      "footprint": "IND-SMD_L5.7-W5.1",
+      "package": "SMD",
+      "hand_solderable": true,
+      "supplier_part": "C9900015114",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.4,
+        "max": 0.9,
+        "moq": 5,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
     {
       "designators": [
         "C1"
       ],
       "qty": 1,
       "value": "100uF/35V",
-      "footprint": "CAP-SMD_BD8.0-L8.3",
-      "package": "SMD",
+      "footprint": "CAP-SMD_L7.3-W4.3-FD",
+      "package": "0603",
       "hand_solderable": true,
-      "supplier_part": "C2887074",
+      "supplier_part": "C9900110116",
       "supplier": "LCSC",
       "unit_price_range": {
         "min": 0.5,
@@ -27,7 +258,7 @@
         "source": "示例估算，待商城核价"
       },
       "alternates": [],
-      "source": "24V 输入大电容（参考硬创社电源区）"
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
     },
     {
       "designators": [
@@ -50,7 +281,7 @@
         "source": "示例估算，待商城核价"
       },
       "alternates": [],
-      "source": "5V/3.3V/24V 退耦（知识库模块卡）"
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
     },
     {
       "designators": [
@@ -63,9 +294,10 @@
         "C12",
         "C13",
         "C14",
-        "C15"
+        "C15",
+        "C22"
       ],
-      "qty": 10,
+      "qty": 11,
       "value": "100nF",
       "footprint": "C0603",
       "package": "0603",
@@ -79,7 +311,7 @@
         "source": "示例估算，待商城核价"
       },
       "alternates": [],
-      "source": "MCU/TMC/收发器退耦（知识库模块卡）"
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
     },
     {
       "designators": [
@@ -100,7 +332,7 @@
         "source": "示例估算，待商城核价"
       },
       "alternates": [],
-      "source": "8MHz 晶振负载电容"
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
     },
     {
       "designators": [
@@ -123,7 +355,7 @@
         "source": "示例估算，待商城核价"
       },
       "alternates": [],
-      "source": "Buck 输出/TMC 电荷泵/LDO 输出"
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
     },
     {
       "designators": [
@@ -133,7 +365,7 @@
         "R4"
       ],
       "qty": 4,
-      "value": "4.7kΩ",
+      "value": "4.7k",
       "footprint": "R0603",
       "package": "0603",
       "hand_solderable": true,
@@ -146,7 +378,7 @@
         "source": "示例估算，待商城核价"
       },
       "alternates": [],
-      "source": "OLED I2C 上拉×2 + 其他上拉"
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
     },
     {
       "designators": [
@@ -155,10 +387,14 @@
         "R7",
         "R8",
         "R9",
-        "R10"
+        "R10",
+        "R17",
+        "R21",
+        "R22",
+        "R23"
       ],
-      "qty": 6,
-      "value": "10kΩ",
+      "qty": 10,
+      "value": "10k",
       "footprint": "R0603",
       "package": "0603",
       "hand_solderable": true,
@@ -171,7 +407,7 @@
         "source": "示例估算，待商城核价"
       },
       "alternates": [],
-      "source": "复位/BOOT/按键/光耦上拉"
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
     },
     {
       "designators": [
@@ -179,11 +415,11 @@
         "R12"
       ],
       "qty": 2,
-      "value": "0.11Ω 1%",
+      "value": "0.1R",
       "footprint": "R1206",
       "package": "1206",
       "hand_solderable": true,
-      "supplier_part": "C29155",
+      "supplier_part": "C25334",
       "supplier": "LCSC",
       "unit_price_range": {
         "min": 0.15,
@@ -192,18 +428,18 @@
         "source": "示例估算，待商城核价"
       },
       "alternates": [],
-      "source": "TMC2209 电流采样电阻（datasheet 典型值）"
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
     },
     {
       "designators": [
         "R13"
       ],
       "qty": 1,
-      "value": "120Ω",
+      "value": "120R",
       "footprint": "R0603",
       "package": "0603",
       "hand_solderable": true,
-      "supplier_part": "C22775",
+      "supplier_part": "C365379",
       "supplier": "LCSC",
       "unit_price_range": {
         "min": 0.01,
@@ -212,15 +448,16 @@
         "source": "示例估算，待商城核价"
       },
       "alternates": [],
-      "source": "CAN 终端电阻（跳线可选）"
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
     },
     {
       "designators": [
         "R14",
-        "R15"
+        "R15",
+        "R20"
       ],
-      "qty": 2,
-      "value": "1kΩ",
+      "qty": 3,
+      "value": "1k",
       "footprint": "R0603",
       "package": "0603",
       "hand_solderable": true,
@@ -233,7 +470,48 @@
         "source": "示例估算，待商城核价"
       },
       "alternates": [],
-      "source": "TMC UART 串联/限流"
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "R16"
+      ],
+      "qty": 1,
+      "value": "51k",
+      "footprint": "R0603",
+      "package": "0603",
+      "hand_solderable": true,
+      "supplier_part": "C176148",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.01,
+        "max": 0.02,
+        "moq": 100,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "R18",
+        "R19"
+      ],
+      "qty": 2,
+      "value": "100k",
+      "footprint": "R0603",
+      "package": "0603",
+      "hand_solderable": true,
+      "supplier_part": "C25803",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.01,
+        "max": 0.02,
+        "moq": 100,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
     },
     {
       "designators": [
@@ -241,9 +519,9 @@
         "LED2"
       ],
       "qty": 2,
-      "value": "LED 0603",
-      "footprint": "LED0603",
-      "package": "0603",
+      "value": "RED",
+      "footprint": "LED-SMD_L1.6-W0.8-R-RD",
+      "package": "SMD",
       "hand_solderable": true,
       "supplier_part": "C2286",
       "supplier": "LCSC",
@@ -254,223 +532,39 @@
         "source": "示例估算，待商城核价"
       },
       "alternates": [],
-      "source": "电源/状态指示"
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
     },
     {
       "designators": [
-        "U1"
+        "Y1"
       ],
       "qty": 1,
-      "value": "STM32F103C8T6",
-      "footprint": "LQFP-48_L7.0-W7.0-P0.50",
-      "package": "LQFP-48",
-      "hand_solderable": true,
-      "manufacturer_part": "STM32F103C8T6",
-      "manufacturer": "ST",
-      "supplier_part": "C8734",
-      "supplier": "LCSC",
-      "unit_price_range": {
-        "min": 6,
-        "max": 10,
-        "moq": 1,
-        "source": "示例估算，待商城核价"
-      },
-      "alternates": [],
-      "source": "知识库模块卡 mcu-stm32f103c8t6 + 参考硬创社方案"
-    },
-    {
-      "designators": [
-        "U2"
-      ],
-      "qty": 1,
-      "value": "TMC2209-LA",
-      "footprint": "QFN-28_L5.0-W5.0-P0.50",
-      "package": "QFN-28",
-      "hand_solderable": false,
-      "manufacturer_part": "TMC2209-LA",
-      "manufacturer": "TRINAMIC",
-      "supplier_part": "C465949",
-      "supplier": "LCSC",
-      "unit_price_range": {
-        "min": 7,
-        "max": 12,
-        "moq": 1,
-        "source": "示例估算，待商城核价"
-      },
-      "alternates": [],
-      "source": "知识库模块卡 driver-tmc2209 + 立创商城 TMC2209 文章"
-    },
-    {
-      "designators": [
-        "U3"
-      ],
-      "qty": 1,
-      "value": "AMS1117-3.3",
-      "footprint": "SOT-223-4P_L6.5-W3.5-P2.30",
-      "package": "SOT-223",
-      "hand_solderable": true,
-      "supplier_part": "C14259",
-      "supplier": "LCSC",
-      "unit_price_range": {
-        "min": 0.2,
-        "max": 0.5,
-        "moq": 5,
-        "source": "示例估算，待商城核价"
-      },
-      "alternates": [],
-      "source": "3.3V LDO（知识库模块卡）"
-    },
-    {
-      "designators": [
-        "U4"
-      ],
-      "qty": 1,
-      "value": "SN65HVD230",
-      "footprint": "SOIC-8_L5.0-W4.0-P1.27",
-      "package": "SOIC-8",
-      "hand_solderable": true,
-      "supplier_part": "C12091",
-      "supplier": "LCSC",
-      "unit_price_range": {
-        "min": 1.2,
-        "max": 2.5,
-        "moq": 1,
-        "source": "示例估算，待商城核价"
-      },
-      "alternates": [],
-      "source": "CAN 收发器（知识库模块卡 comm-can-2port）"
-    },
-    {
-      "designators": [
-        "U5"
-      ],
-      "qty": 1,
-      "value": "MP1584EN",
-      "footprint": "SOIC-8_L5.0-W4.0-P1.27",
-      "package": "SOIC-8",
-      "hand_solderable": true,
-      "supplier_part": "C14258",
-      "supplier": "LCSC",
-      "unit_price_range": {
-        "min": 0.8,
-        "max": 1.8,
-        "moq": 1,
-        "source": "示例估算，待商城核价"
-      },
-      "alternates": [],
-      "source": "24V→5V Buck（知识库模块卡 power-24v-buck-5v-ldo-3v3）"
-    },
-    {
-      "designators": [
-        "L1"
-      ],
-      "qty": 1,
-      "value": "10uH/3A",
-      "footprint": "IND-SMD_L6.0-W6.0",
+      "value": "8MHz",
+      "footprint": "CRYSTAL-SMD_4P-L3.2-W2.5-BL",
       "package": "SMD",
       "hand_solderable": true,
-      "supplier_part": "C408410",
+      "manufacturer_part": "8MHz",
+      "supplier_part": "C9900008189",
       "supplier": "LCSC",
       "unit_price_range": {
-        "min": 0.4,
-        "max": 0.9,
+        "min": 0.3,
+        "max": 0.6,
         "moq": 5,
         "source": "示例估算，待商城核价"
       },
       "alternates": [],
-      "source": "Buck 电感"
-    },
-    {
-      "designators": [
-        "D2"
-      ],
-      "qty": 1,
-      "value": "SS34",
-      "footprint": "SMA_L4.3-W2.6",
-      "package": "SMA",
-      "hand_solderable": true,
-      "supplier_part": "C8678",
-      "supplier": "LCSC",
-      "unit_price_range": {
-        "min": 0.1,
-        "max": 0.3,
-        "moq": 20,
-        "source": "示例估算，待商城核价"
-      },
-      "alternates": [],
-      "source": "Buck 续流二极管"
-    },
-    {
-      "designators": [
-        "U6",
-        "U7"
-      ],
-      "qty": 2,
-      "value": "PC817C",
-      "footprint": "SOP-4_L4.4-W2.6-P2.54",
-      "package": "SOP-4",
-      "hand_solderable": true,
-      "supplier_part": "C24254",
-      "supplier": "LCSC",
-      "unit_price_range": {
-        "min": 0.2,
-        "max": 0.4,
-        "moq": 10,
-        "source": "示例估算，待商城核价"
-      },
-      "alternates": [],
-      "source": "限位/原点光耦隔离（知识库模块卡）"
-    },
-    {
-      "designators": [
-        "D1"
-      ],
-      "qty": 1,
-      "value": "SMBJ28A",
-      "footprint": "SMB_L4.6-W3.6",
-      "package": "SMB",
-      "hand_solderable": true,
-      "supplier_part": "C113974",
-      "supplier": "LCSC",
-      "unit_price_range": {
-        "min": 0.3,
-        "max": 0.6,
-        "moq": 10,
-        "source": "示例估算，待商城核价"
-      },
-      "alternates": [],
-      "source": "24V 输入 TVS"
-    },
-    {
-      "designators": [
-        "D3"
-      ],
-      "qty": 1,
-      "value": "PESD1CAN",
-      "footprint": "SOT-23-3_L2.9-W1.3-P1.90",
-      "package": "SOT-23",
-      "hand_solderable": true,
-      "supplier_part": "C12345",
-      "supplier": "LCSC",
-      "unit_price_range": {
-        "min": 0.3,
-        "max": 0.6,
-        "moq": 10,
-        "source": "示例估算，待商城核价"
-      },
-      "alternates": [],
-      "source": "CAN ESD 保护"
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
     },
     {
       "designators": [
         "F1"
       ],
       "qty": 1,
-      "value": "PTC 2A/30V",
-      "footprint": "F1812",
-      "package": "1812",
+      "value": "PTC 3A/30V",
+      "footprint": "FUSE-TH_L12.0-W3.0-P5.10-D0.8-S2.2",
+      "package": "SMD",
       "hand_solderable": true,
-      "supplier_part": "C12444",
+      "supplier_part": "C9900016272",
       "supplier": "LCSC",
       "unit_price_range": {
         "min": 0.2,
@@ -479,18 +573,60 @@
         "source": "示例估算，待商城核价"
       },
       "alternates": [],
-      "source": "输入自恢复保险"
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
     },
     {
       "designators": [
-        "Q1"
+        "SW1",
+        "SW2",
+        "SW3"
+      ],
+      "qty": 3,
+      "value": "KEY",
+      "footprint": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+      "package": "SMD",
+      "hand_solderable": true,
+      "supplier_part": "C318884",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.05,
+        "max": 0.15,
+        "moq": 20,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "J_PWR"
       ],
       "qty": 1,
-      "value": "AO4407A",
-      "footprint": "SOIC-8_L5.0-W4.0-P1.27",
-      "package": "SOIC-8",
+      "value": "24V IN",
+      "footprint": "CONN-TH_2P-P3.50_15EDGK-3.5-02P",
+      "package": "SMD",
       "hand_solderable": true,
-      "supplier_part": "C15127",
+      "supplier_part": "C9900094659",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.4,
+        "max": 0.8,
+        "moq": 5,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "J_MOTOR"
+      ],
+      "qty": 1,
+      "value": "MOTOR",
+      "footprint": "CONN-TH_15EGTRC-3.81-04P-11-00AH",
+      "package": "SMD",
+      "hand_solderable": true,
+      "supplier_part": "C9900132811",
       "supplier": "LCSC",
       "unit_price_range": {
         "min": 0.5,
@@ -499,7 +635,147 @@
         "source": "示例估算，待商城核价"
       },
       "alternates": [],
-      "source": "输入防反接 PMOS"
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "J_CAN1"
+      ],
+      "qty": 1,
+      "value": "CAN1",
+      "footprint": "HDR-TH_2P-P2.54-V-M-1",
+      "package": "SMD",
+      "hand_solderable": true,
+      "supplier_part": "C124375",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.2,
+        "max": 0.5,
+        "moq": 10,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "J_CAN2"
+      ],
+      "qty": 1,
+      "value": "CAN2",
+      "footprint": "HDR-TH_2P-P2.54-V-M-1",
+      "package": "SMD",
+      "hand_solderable": true,
+      "supplier_part": "C124375",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.2,
+        "max": 0.5,
+        "moq": 10,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "J_LIM1"
+      ],
+      "qty": 1,
+      "value": "LIMIT1",
+      "footprint": "HDR-TH_2P-P2.54-V-M-1",
+      "package": "SMD",
+      "hand_solderable": true,
+      "supplier_part": "C124375",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.2,
+        "max": 0.5,
+        "moq": 10,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "J_LIM2"
+      ],
+      "qty": 1,
+      "value": "LIMIT2",
+      "footprint": "HDR-TH_2P-P2.54-V-M-1",
+      "package": "SMD",
+      "hand_solderable": true,
+      "supplier_part": "C124375",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.2,
+        "max": 0.5,
+        "moq": 10,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "J_UART"
+      ],
+      "qty": 1,
+      "value": "UART",
+      "footprint": "HDR-TH_4P-P2.54-V-M",
+      "package": "SMD",
+      "hand_solderable": true,
+      "supplier_part": "C124378",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.2,
+        "max": 0.5,
+        "moq": 10,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "J_SWD"
+      ],
+      "qty": 1,
+      "value": "SWD",
+      "footprint": "HDR-TH_4P-P2.54-V-M",
+      "package": "SMD",
+      "hand_solderable": true,
+      "supplier_part": "C124378",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.2,
+        "max": 0.5,
+        "moq": 10,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "J_OLED"
+      ],
+      "qty": 1,
+      "value": "OLED",
+      "footprint": "HDR-TH_4P-P2.54-V-M",
+      "package": "SMD",
+      "hand_solderable": true,
+      "supplier_part": "C124380",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 0.2,
+        "max": 0.5,
+        "moq": 10,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
     },
     {
       "designators": [
@@ -519,201 +795,17 @@
         "source": "示例估算，待商城核价"
       },
       "alternates": [],
-      "source": "知识库模块卡 display-oled-096-i2c"
-    },
-    {
-      "designators": [
-        "SW1",
-        "SW2",
-        "SW3"
-      ],
-      "qty": 3,
-      "value": "6×6 轻触按键",
-      "footprint": "SW-SMD_6.0x6.0",
-      "package": "SMD",
-      "hand_solderable": true,
-      "supplier_part": "C318884",
-      "supplier": "LCSC",
-      "unit_price_range": {
-        "min": 0.05,
-        "max": 0.15,
-        "moq": 20,
-        "source": "示例估算，待商城核价"
-      },
-      "alternates": [],
-      "source": "本地菜单按键（知识库模块卡 ui-keys）"
-    },
-    {
-      "designators": [
-        "Y1"
-      ],
-      "qty": 1,
-      "value": "8MHz",
-      "footprint": "HC-49S-SMD",
-      "package": "SMD",
-      "hand_solderable": true,
-      "supplier_part": "C13738",
-      "supplier": "LCSC",
-      "unit_price_range": {
-        "min": 0.3,
-        "max": 0.6,
-        "moq": 5,
-        "source": "示例估算，待商城核价"
-      },
-      "alternates": [],
-      "source": "MCU 主晶振"
-    },
-    {
-      "designators": [
-        "J_PWR"
-      ],
-      "qty": 1,
-      "value": "2P 3.5mm 接线端子",
-      "footprint": "CONN-TH_2P-P3.50",
-      "package": "THT",
-      "hand_solderable": true,
-      "supplier_part": "C8465",
-      "supplier": "LCSC",
-      "unit_price_range": {
-        "min": 0.4,
-        "max": 0.8,
-        "moq": 5,
-        "source": "示例估算，待商城核价"
-      },
-      "alternates": [],
-      "source": "24V 电源输入"
-    },
-    {
-      "designators": [
-        "J_MOTOR"
-      ],
-      "qty": 1,
-      "value": "4P 3.81mm 接线端子",
-      "footprint": "CONN-TH_4P-P3.81",
-      "package": "THT",
-      "hand_solderable": true,
-      "supplier_part": "C2886983",
-      "supplier": "LCSC",
-      "unit_price_range": {
-        "min": 0.5,
-        "max": 1,
-        "moq": 5,
-        "source": "示例估算，待商城核价"
-      },
-      "alternates": [],
-      "source": "42 电机两相输出"
-    },
-    {
-      "designators": [
-        "J_CAN1",
-        "J_CAN2"
-      ],
-      "qty": 2,
-      "value": "2P 2.54 排针（CAN）",
-      "footprint": "HDR-TH_2P-P2.54",
-      "package": "THT",
-      "hand_solderable": true,
-      "supplier_part": "C124375",
-      "supplier": "LCSC",
-      "unit_price_range": {
-        "min": 0.2,
-        "max": 0.5,
-        "moq": 10,
-        "source": "示例估算，待商城核价"
-      },
-      "alternates": [],
-      "source": "双 CAN 手拉手接口"
-    },
-    {
-      "designators": [
-        "J_UART"
-      ],
-      "qty": 1,
-      "value": "4P 2.54 排针（UART）",
-      "footprint": "HDR-TH_4P-P2.54",
-      "package": "THT",
-      "hand_solderable": true,
-      "supplier_part": "C124378",
-      "supplier": "LCSC",
-      "unit_price_range": {
-        "min": 0.2,
-        "max": 0.5,
-        "moq": 10,
-        "source": "示例估算，待商城核价"
-      },
-      "alternates": [],
-      "source": "UART TTL 调试/控制"
-    },
-    {
-      "designators": [
-        "J_SWD"
-      ],
-      "qty": 1,
-      "value": "4P 2.54 排针（SWD）",
-      "footprint": "HDR-TH_4P-P2.54",
-      "package": "THT",
-      "hand_solderable": true,
-      "supplier_part": "C124378",
-      "supplier": "LCSC",
-      "unit_price_range": {
-        "min": 0.2,
-        "max": 0.5,
-        "moq": 10,
-        "source": "示例估算，待商城核价"
-      },
-      "alternates": [],
-      "source": "SWD 调试/烧录"
-    },
-    {
-      "designators": [
-        "J_OLED"
-      ],
-      "qty": 1,
-      "value": "4P 2.54 排母（OLED）",
-      "footprint": "HDR-F-4P-P2.54",
-      "package": "THT",
-      "hand_solderable": true,
-      "supplier_part": "C124380",
-      "supplier": "LCSC",
-      "unit_price_range": {
-        "min": 0.2,
-        "max": 0.5,
-        "moq": 10,
-        "source": "示例估算，待商城核价"
-      },
-      "alternates": [],
-      "source": "OLED 模块插座"
-    },
-    {
-      "designators": [
-        "J_LIM1",
-        "J_LIM2"
-      ],
-      "qty": 2,
-      "value": "2P 2.54 排针（限位）",
-      "footprint": "HDR-TH_2P-P2.54",
-      "package": "THT",
-      "hand_solderable": true,
-      "supplier_part": "C124375",
-      "supplier": "LCSC",
-      "unit_price_range": {
-        "min": 0.2,
-        "max": 0.5,
-        "moq": 10,
-        "source": "示例估算，待商城核价"
-      },
-      "alternates": [],
-      "source": "限位/原点输入接口"
+      "source": "外部模块：插在 J_OLED 4P 排针上（PCB 仅留 J_OLED 排针，不贴模块）"
     }
   ],
-  "generated_by": "一键许愿 42-stepper-ctrl 模板 + 知识库模块卡（价格为示例估算，待立创商城核价）",
-  "notes": "首版开环 TMC2209 方案；OLED 模块与接插件价格波动大，下单前用立创商城实时价复核。",
+  "generated_by": "一键许愿 42-stepper-ctrl 模板 + 立创器件库选型（与自动绘图 design 同步）",
+  "notes": "PCB 实际器件 73 个（不含 OLED 模块本体）；OLED 模块插 J_OLED 排针。价格为示例估算，下单前用立创商城实时价复核。",
   "totals": {
-    "line_count": 33,
-    "component_count": 65,
+    "line_count": 37,
+    "component_count": 74,
     "estimated_cost": {
-      "min": 29.66,
-      "max": 54.17,
+      "min": 29.75,
+      "max": 54.36,
       "currency": "CNY"
     }
   },
