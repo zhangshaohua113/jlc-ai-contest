@@ -145,6 +145,20 @@
           "properties": {
             "thickness_mm": { "enum": [0.6, 0.8, 1.0, 1.2, 1.6, 2.0] },
             "layers": { "enum": [1, 2, 4, 6, 8] },
+            "stackup": {
+              "type": "array",
+              "description": "叠层规划：每层角色（信号/地/电源/电源+信号）与说明",
+              "items": {
+                "type": "object",
+                "required": ["layer", "role"],
+                "additionalProperties": false,
+                "properties": {
+                  "layer": { "type": "string", "minLength": 1, "description": "层名，如 L1/L2/L3/L4" },
+                  "role": { "enum": ["signal", "gnd", "power", "power-signal", "mixed"], "description": "signal=信号层 | gnd=完整地平面 | power=电源层 | power-signal=电源走线+可走信号 | mixed=混合" },
+                  "note": { "type": "string", "description": "该层说明，如 顶层信号+GND 铺铜" }
+                }
+              }
+            },
             "source": { "$ref": "#/$defs/source" }
           }
         },

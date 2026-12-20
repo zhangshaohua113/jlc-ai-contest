@@ -114,10 +114,10 @@
     "name": "42 步进驱动板结构与外壳",
     "category": "structure",
     "keywords": ["42", "尺寸", "安装孔", "外壳", "结构", "31mm"],
-    "summary": "PCB 约 42×42mm，四角 M3 安装孔孔距 31×31mm（兼容 42 电机背面安装孔）；接口朝板边：电源/电机/CAN×2/UART/SWD/限位；OLED 居中正面。",
-    "key_parts": ["M3 安装孔×4", "PCB 42×42mm", "OLED 开窗"],
-    "reference_circuit": "参考张大头 Emm42 系列一体化思路与硬创社 42 闭环驱动板 42×42mm 尺寸；42 电机标准法兰 42×42mm、孔距 31mm。",
-    "layout_rules": ["安装孔 31×31mm，孔边距板边 5.5mm", "OLED 居中，外壳正面开窗", "接口全朝板边，外壳侧面开孔", "器件限高 ≤15mm，便于 3D 打印外壳"],
+    "summary": "四层板，PCB 约 42×42mm，四角 M3 安装孔孔距 31×31mm（兼容 42 电机背面安装孔）；叠层 L1 顶层信号 / L2 完整 GND 地平面 / L3 电源走线层（可走信号、不做分割电源平面）/ L4 底层信号，顶底层铺 GND 并加缝合过孔；接口朝板边：电源/电机/CAN×2/UART/SWD/限位；OLED 居中正面。",
+    "key_parts": ["M3 安装孔×4", "PCB 42×42mm", "四层叠层 1.6mm", "OLED 开窗"],
+    "reference_circuit": "参考张大头 Emm42 系列一体化思路与硬创社 42 闭环驱动板 42×42mm 尺寸；42 电机标准法兰 42×42mm、孔距 31mm；叠层按用户指定四层方案。",
+    "layout_rules": ["安装孔 31×31mm，孔边距板边 5.5mm", "L2 完整 GND 地平面不分割；L1/L4 空白处铺 GND 并打缝合过孔", "L3 电源走线层可走电源与信号，不做分割电源平面", "电机相线与 24V 走线优先 L3 或顶层短粗走线，电流回路紧贴 L2 GND", "OLED 居中，外壳正面开窗", "接口全朝板边，外壳侧面开孔", "器件限高 ≤15mm，便于 3D 打印外壳"],
     "sources": ["https://jlc-ycs.com/platform/detail/3b2420d361864861aedb07fd380cf6d1?type=1", "https://devpress.csdn.net/xian/68945b69080e555a88d61cd3.html"],
     "verified": false
   }

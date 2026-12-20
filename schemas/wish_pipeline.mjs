@@ -215,7 +215,7 @@ function stageCandidates(state, stage) {
     const selection = (data.selection || []).find((s) => s.area === area) || null;
     return {
       area,
-      selected: sel ? { id: sel.id, title: sel.title, reason: (selection && selection.reason) || sel.source || '' } : null,
+      selected: sel ? { id: sel.id, title: sel.title, summary: sel.summary || '', reason: (selection && selection.reason) || sel.source || '', estimated_cost: sel.estimated_cost || null, key_parts: sel.key_parts || [] } : null,
       alternatives: list.filter((c) => c !== sel).map((c) => ({ id: c.id, title: c.title, status: c.status, cons: c.cons || [] })),
     };
   });

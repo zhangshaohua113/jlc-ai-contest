@@ -176,6 +176,34 @@
       ],
       "status": "rejected",
       "source": "机器人关节场景需要限位/回零保护"
+    },
+    {
+      "id": "pcb-4layer-stackup",
+      "area": "pcb",
+      "title": "四层板：L1 信号 / L2 完整 GND / L3 电源走线（可走信号）/ L4 信号",
+      "summary": "1.6mm 四层板，L2 做完整 GND 地平面不分割；L1/L4 走信号并铺 GND；L3 做电源走线与电源分配（不做分割电源平面，必要时也可走信号）；顶底层加 GND 缝合过孔，全程 GND 连通。",
+      "pros": ["有完整 L2 地平面，信号回流路径短、EMI/串扰比两层好", "L3 可专走 24V/5V 电源线，功率与信号分离，布线压力小", "42×42mm 小板上更容易布通，减少飞线与跳线"],
+      "cons": ["四层板打样成本比两层高（嘉立创四层约百元级/5 片起）", "叠层与阻抗需按板厂模板确认"],
+      "estimated_cost": { "min": 0, "max": 0, "currency": "CNY", "source": "PCB 打样费不计入 BOM（四层板打样另计）" },
+      "key_parts": [
+        { "supplier_part": "C113974", "value": "四层叠层 1.6mm", "note": "PCB 工艺：L1 信号/L2 GND/L3 电源走线/L4 信号", "source": "用户 2026-12-20 指定叠层要求" }
+      ],
+      "status": "selected",
+      "source": "用户指定四层方案 + knowledge/modules.json#structure-42-board"
+    },
+    {
+      "id": "pcb-2layer-basic",
+      "area": "pcb",
+      "title": "两层板：顶层/底层信号 + GND 铺铜",
+      "summary": "常规 1.6mm 两层板，顶底层走线并铺 GND，靠缝合过孔连通地。",
+      "pros": ["打样成本最低", "工艺最简单"],
+      "cons": ["42×42mm 上主控+驱动+双 CAN+OLED 走线拥挤，回流路径差", "功率地与信号地易互相干扰", "布通难度高，可能需要大量跳线/换层"],
+      "estimated_cost": { "min": 0, "max": 0, "currency": "CNY", "source": "PCB 打样费不计入 BOM" },
+      "key_parts": [
+        { "supplier_part": "C113974", "value": "两层板 1.6mm", "note": "备选叠层", "source": "备选方案" }
+      ],
+      "status": "rejected",
+      "source": "用户明确要求四层板（L2 完整 GND）"
     }
   ],
   "selection": [
@@ -184,7 +212,8 @@
     { "area": "driver", "selected_id": "driver-tmc2209-uart", "reason": "满足 UART 配置电流/细分与静音要求，参考设计多；DRV8825 不支持 UART。", "source": "knowledge/modules.json#driver-tmc2209" },
     { "area": "comm", "selected_id": "comm-can2-uart", "reason": "用户明确要两个 CAN 接口手拉手串接电机，同时保留 UART TTL；RS485 暂不需要。", "source": "用户口述 + knowledge/modules.json#comm-can-2port" },
     { "area": "display", "selected_id": "display-oled096-i2c-keys", "reason": "用户明确要 0.96 寸 OLED 居中显示；I2C 模块+按键成本低、调试方便。", "source": "用户口述 + knowledge/modules.json#display-oled-096-i2c" },
-    { "area": "io", "selected_id": "io-limit-optocoupler", "reason": "机器人/多电机场景需要限位与回零，光耦隔离抗干扰；成本仅增加几元。", "source": "knowledge/modules.json#io-protect-limit-optocoupler" }
+    { "area": "io", "selected_id": "io-limit-optocoupler", "reason": "机器人/多电机场景需要限位与回零，光耦隔离抗干扰；成本仅增加几元。", "source": "knowledge/modules.json#io-protect-limit-optocoupler" },
+    { "area": "pcb", "selected_id": "pcb-4layer-stackup", "reason": "用户明确要求四层：L2 完整 GND 地平面 + L1/L4 信号 + L3 电源走线可走信号；小尺寸板上更容易布通且回流/干扰更好。", "source": "用户 2026-12-20 指定叠层要求" }
   ],
   "notes": "首版开环 TMC2209 方案；磁编码器 FOC 闭环列为 P2 升级（需 STM32G431 + 电流采样 + 编码器 + FOC 固件）。"
 }

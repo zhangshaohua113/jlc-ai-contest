@@ -42,8 +42,14 @@
     ],
     "board_spec": {
       "thickness_mm": 1.6,
-      "layers": 2,
-      "source": "首版两层板优先（参考硬创社 45×35mm 同类方案）；若功率/信号干扰大再升四层"
+      "layers": 4,
+      "stackup": [
+        { "layer": "L1", "role": "signal", "note": "顶层信号层：元件与信号走线 + 空白处 GND 铺铜" },
+        { "layer": "L2", "role": "gnd", "note": "完整 GND 地平面，不分割，全程连通" },
+        { "layer": "L3", "role": "power-signal", "note": "电源层：电源走线/分配，可走信号（不做分割电源平面）" },
+        { "layer": "L4", "role": "signal", "note": "底层信号层：交叉信号走线 + 空白处 GND 铺铜" }
+      ],
+      "source": "用户 2026-12-20 指定四层板：L1/L4 信号、L2 完整 GND（明确要求）、L3 电源走线层可走信号；全程 GND 铺铜 + 缝合过孔"
     }
   },
   "power_tree": {

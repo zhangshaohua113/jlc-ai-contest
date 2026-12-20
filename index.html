@@ -172,6 +172,7 @@
               <option value="auto" selected>全自动（默认 · 异常才停）</option>
               <option value="wizard">向导模式（每步人工确认）</option>
             </select>
+            <button class="btn btn-plain btn-sm" onclick="fillWishSample()">填入示例</button>
             <button class="btn btn-primary" id="wishStartBtn" onclick="startWish()">开始许愿 →</button>
             <span id="wishMsg" style="font-size:12px;color:var(--muted)"></span>
           </div>
@@ -576,6 +577,16 @@ function newWish(){
   wishRun=null;save(LS_WISH_RUN,"");wishMsg("");
   renderWishWizard();
 }
+var WISH_SAMPLES={
+  "555-breath-led":"Type-C 取电 + 锂电充电 + 555 呼吸灯，26×30mm 圆角小板，四角 M3 安装孔，成本 ≤15 元，无认证要求，全基础库可手焊",
+  "42-stepper-ctrl":"做一款 42 步进电机驱动控制板：24V 供电，TMC2209 驱动 42 两相步进电机（常规 1.5A 持续），STM32F103 主控；两个 CAN 接口手拉手串接多台电机，另带 UART TTL 接口；板子中间放 0.96 寸 I2C OLED 屏 + 3 个按键；2 路限位/回零输入；PCB 约 42×42mm，四角 M3 安装孔孔距 31×31mm；四层板：L1 顶层信号、L2 完整 GND 地平面不分割、L3 电源走线层（可走信号、不做分割电源平面）、L4 底层信号，全程 GND 铺铜+缝合过孔；成本尽量低，无认证要求，无强制手焊要求"
+};
+function fillWishSample(){
+  var tpl=document.getElementById("wishTpl").value;
+  var text=WISH_SAMPLES[tpl]||WISH_SAMPLES["42-stepper-ctrl"];
+  document.getElementById("wishText").value=text;
+  wishMsg("已填入示例需求，可直接点「开始许愿 →」");
+}
 function startWish(){
   var txt=(document.getElementById("wishText").value||"").trim();
   if(!txt){alert("先写下你的许愿需求");return;}
@@ -700,7 +711,32 @@ function renderWishStageBody(s){
   if(s.logs&&s.logs.length)h+='<div class="meta">日志：'+esc(s.logs.join(" | "))+'</div>';
   if(s.artifacts&&s.artifacts.length)h+='<div class="meta">产物：'+esc(s.artifacts.join("、"))+'</div>';
   var o=s.output||{};
-  if(s.key==="research"){
+  if(s.key==="requirement"&&o.card){
+    var c=o.card,bo=c.board_outline||{},pc=c.process_capability||{},bs=bo.board_spec||{};
+    h+='<div class="wish-card-grid">'
+      +'<div class="wish-kv"><div class="k">项目名</div><div class="v">'+esc((c.project&&c.project.name)||"—")+'</div></div>'
+      +'<div class="wish-kv"><div class="k">成本上限</div><div class="v">¥'+esc((c.target_cost&&c.target_cost.bom_ceiling)||"—")+'</div></div>'
+      +'<div class="wish-kv"><div class="k">板框尺寸</div><div class="v">'+esc(bo.width_mm||"—")+' × '+esc(bo.height_mm||"—")+' mm</div></div>'
+      +'<div class="wish-kv"><div class="k">PCB 层数 / 板厚</div><div class="v">'+esc(bs.layers||"—")+' 层 · '+esc(bs.thickness_mm||"—")+' mm</div></div>'
+      +'<div class="wish-kv"><div class="k">封装下限 / 手焊</div><div class="v">'+esc(pc.min_package||"—")+' · '+(pc.hand_solder?"可手焊":"可 SMT")+'</div></div>'
+      +'<div class="wish-kv"><div class="k">认证要求</div><div class="v">'+esc(((c.certification&&c.certification.marks)||[]).join(" / ")||"—")+'</div></div>'
+      +'</div>';
+    if(bs.stackup&&bs.stackup.length){
+      h+='<div style="font-size:12px;color:var(--muted);margin-top:10px">叠层结构（'+bs.stackup.length+' 层）</div><div class="wish-card-grid">';
+      bs.stackup.forEach(function(l){
+        h+='<div class="wish-kv"><div class="k">'+esc(l.layer)+' · '+esc(l.role)+'</div><div class="v" style="font-size:12px;font-weight:500">'+esc(l.note||"")+'</div></div>';
+      });
+      h+='</div>';
+    }
+    var rails=(c.power_tree&&c.power_tree.rails)||[];
+    if(rails.length){
+      h+='<details style="margin-top:8px"><summary>电源树（'+rails.length+' 路）</summary><pre>'+esc(rails.map(function(r){return r.rail+"  "+r.voltage+"V  ← "+r.from+"  ["+(r.topology||"")+"]";}).join("\n"))+'</pre></details>';
+    }
+    var ifs=(c.interface_levels&&c.interface_levels.interfaces)||[];
+    if(ifs.length){
+      h+='<details style="margin-top:6px"><summary>接口电平（'+ifs.length+' 项）</summary><pre>'+esc(ifs.map(function(x){return x.name+"  "+x.level_v+"V"+(x.shift_device?"  → "+x.shift_device:"");}).join("\n"))+'</pre></details>';
+    }
+  }else if(s.key==="research"){
     if(o.matched_references&&o.matched_references.length){
       h+='<div style="font-size:12px;color:var(--muted);margin-top:10px">参考项目（成熟开源 / 产品标杆）</div>';
       o.matched_references.forEach(function(r){
@@ -717,21 +753,14 @@ function renderWishStageBody(s){
           +'<div class="why">布局要点：'+esc((m.layout_rules||[]).slice(0,2).join("；"))+'</div></div>';
       });
     }
-  }else if(s.key==="requirement"&&o.card){
-    var c=o.card,bo=c.board_outline||{},pc=c.process_capability||{};
-    h+='<div class="wish-card-grid">'
-      +'<div class="wish-kv"><div class="k">项目名</div><div class="v">'+esc((c.project&&c.project.name)||"—")+'</div></div>'
-      +'<div class="wish-kv"><div class="k">成本上限</div><div class="v">¥'+esc((c.target_cost&&c.target_cost.bom_ceiling)||"—")+'</div></div>'
-      +'<div class="wish-kv"><div class="k">板框尺寸</div><div class="v">'+esc(bo.width_mm||"—")+' × '+esc(bo.height_mm||"—")+' mm</div></div>'
-      +'<div class="wish-kv"><div class="k">封装下限 / 手焊</div><div class="v">'+esc(pc.min_package||"—")+' · '+(pc.hand_solder?"可手焊":"—")+'</div></div>'
-      +'<div class="wish-kv"><div class="k">认证要求</div><div class="v">'+esc(((c.certification&&c.certification.marks)||[]).join(" / ")||"—")+'</div></div>'
-      +'<div class="wish-kv"><div class="k">安装孔</div><div class="v">'+esc(((bo.mounting_holes&&bo.mounting_holes[0]&&bo.mounting_holes[0].count)||0)+" × M3")+'</div></div>'
-      +'</div>';
   }else if(s.key==="candidates"&&o.areas){
     o.areas.forEach(function(a){
       h+='<div class="cand-card'+(a.selected?" sel":"")+'"><b>'+esc(a.area)+' 方向</b>';
       if(a.selected){
-        h+='<div style="margin-top:4px">✅ 选中：<b>'+esc(a.selected.title)+'</b></div><div class="why">理由：'+esc(a.selected.reason||"")+'</div>';
+        h+='<div style="margin-top:4px">✅ 选中：<b>'+esc(a.selected.title)+'</b>'+(a.selected.estimated_cost?'<span style="font-size:12px;color:var(--muted);margin-left:8px">约 ¥'+esc(a.selected.estimated_cost.min)+'~'+esc(a.selected.estimated_cost.max)+'</span>':'')+'</div>';
+        if(a.selected.summary)h+='<div class="why">'+esc(a.selected.summary)+'</div>';
+        h+='<div class="why">理由：'+esc(a.selected.reason||"")+'</div>';
+        if(a.selected.key_parts&&a.selected.key_parts.length)h+='<div class="why">关键料：'+esc(a.selected.key_parts.map(function(k){return k.value+(k.note?'（'+k.note+'）':'');}).join('；'))+'</div>';
       }
       if(a.alternatives&&a.alternatives.length){
         h+='<div class="why">备选：'+a.alternatives.map(function(x){return esc(x.title)+'（未选）';}).join("；")+'</div>';
