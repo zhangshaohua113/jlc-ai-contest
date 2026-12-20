@@ -75,6 +75,25 @@
   footer{max-width:980px;margin:34px auto 0;padding:12px 16px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
   .curbar{background:var(--teal-bg);border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .curbar b{color:var(--teal)}
+  .wish-input{width:100%;min-height:74px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;line-height:1.6;resize:vertical}
+  .wish-stage{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  .wish-stage.cur{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-bg)}
+  .wish-stage h3{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .wish-stage .desc{font-size:12px;color:var(--muted);margin:2px 0 6px}
+  .wish-stage .sum{font-size:13px;margin:4px 0}
+  .wish-stage .meta{font-size:12px;color:var(--muted)}
+  .wish-stage .acts{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .wish-stage pre{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:11px;line-height:1.5;overflow:auto;max-height:260px;white-space:pre-wrap;word-break:break-all;margin-top:8px}
+  .wish-stage details{margin-top:8px}
+  .wish-stage details summary{cursor:pointer;font-size:12px;color:var(--blue)}
+  .ws-tag{font-size:11px;padding:1px 8px;border-radius:10px;background:#eee;color:#666;white-space:nowrap}
+  .ws-tag.awaiting_review{background:var(--amber-bg);color:var(--amber)}
+  .ws-tag.passed{background:var(--teal-bg);color:var(--teal)}
+  .ws-tag.running{background:var(--blue-bg);color:var(--blue)}
+  .ws-tag.failed,.ws-tag.rejected{background:#fdecea;color:var(--red)}
+  .ws-tag.blocked{background:#fdecea;color:var(--red)}
+  .wish-item{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;margin:0 6px 6px 0;font-size:12px;cursor:pointer}
+  .wish-item:hover{border-color:var(--blue)}
 </style>
 </head>
 <body>
@@ -83,7 +102,7 @@
     <h1>硬件流水线驾驶舱</h1><span class="tag tag-wait">v0.2 局域网版</span>
     <div class="sub">需求 → 方案 → 选型 → 原理图 → 仿真 → 阻抗计算 → DFM 检查：AI 是调度员，专业工具是工位，完成一个登记一个</div>
     <nav>
-      <a href="#sec-ledger">项目台账</a><a href="#sec-stations">工位面板</a><a href="#sec-log">项目日志</a><a href="#sec-tools">工具箱</a><a href="#sec-kb">知识库</a>
+      <a href="#sec-wish">一键许愿</a><a href="#sec-ledger">项目台账</a><a href="#sec-stations">工位面板</a><a href="#sec-log">项目日志</a><a href="#sec-tools">工具箱</a><a href="#sec-kb">知识库</a>
     </nav>
   </div>
 </div>
@@ -94,6 +113,23 @@
 
 <section id="sec-stats">
   <div class="stats" id="stats"></div>
+</section>
+
+<section id="sec-wish">
+  <h2>一键许愿 <span class="tag tag-ai">规则模板 MVP · 后端编排</span></h2>
+  <div class="calc">
+    <h3>许个愿：一句话说清你要什么板子</h3>
+    <textarea id="wishText" class="wish-input" placeholder="例：Type-C 取电 + 锂电充电 + 555 呼吸灯，26×30mm 圆角小板，四角 M3 安装孔，成本 ≤15 元，无认证要求，全基础库可手焊">Type-C 取电 + 锂电充电 + 555 呼吸灯，26×30mm 圆角小板，四角 M3 安装孔，成本 ≤15 元，无认证要求，全基础库可手焊</textarea>
+    <div class="f" style="margin-top:8px">
+      模板 <select id="wishTpl"><option value="">自动识别</option></select>
+      <button class="btn btn-primary" id="wishStartBtn" onclick="startWish()">开始许愿</button>
+      <button class="btn btn-plain btn-sm" onclick="loadWishRuns()">刷新记录</button>
+      <span id="wishMsg" style="font-size:12px;color:var(--muted)"></span>
+    </div>
+    <div class="tip">工位：需求卡 → 方案候选 → 选型/BOM → 强制卡点 → 原理图/PCB 校验 → 制造文件导出。需人工审核的工位确认通过后才进入下一站（强制卡点；EDA 未连接时诚实标「阻塞」，不假绿）。首版用规则模板生成，不调用外部大模型。</div>
+  </div>
+  <div id="wishRunsList"></div>
+  <div id="wishRun"></div>
 </section>
 
 <section id="sec-ledger">
@@ -422,7 +458,123 @@ function importData(inp){
 function renderAllChecks(){for(var i=0;i<STATIONS.length;i++)renderChecks(STATIONS[i].id)}
 function scrollToStation(id){var el=document.getElementById("station"+id);if(el)el.scrollIntoView({behavior:"smooth"})}
 
-renderStats();renderLedger();renderMinis();renderStations();fillCurPicker();fillLogPick();renderLog();
+// ================= 一键许愿流程 =================
+var LS_WISH_RUN="hw_pipeline_wish_run";
+var wishRun=null;
+var WISH_STATUS={pending:"待执行",running:"执行中",awaiting_review:"待人工确认",passed:"通过",failed:"未通过",blocked:"阻塞",rejected:"已驳回"};
+function wishMsg(t){document.getElementById("wishMsg").textContent=t||""}
+function api(method,url,body){
+  return fetch(url,{method:method,headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined})
+    .then(function(r){return r.json().then(function(j){if(!r.ok||j.ok===false)throw new Error(j.error||("HTTP "+r.status));return j;});});
+}
+function loadWishTemplates(){
+  return api("GET","/api/wish/templates").then(function(j){
+    var sel=document.getElementById("wishTpl"),h='<option value="">自动识别</option>';
+    (j.templates||[]).forEach(function(t){h+='<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>';});
+    sel.innerHTML=h;
+  }).catch(function(e){wishMsg("模板加载失败："+e.message);});
+}
+function loadWishRuns(){
+  return api("GET","/api/wish/runs").then(function(j){
+    var arr=j.runs||[],el=document.getElementById("wishRunsList");
+    if(!arr.length){el.innerHTML="";return;}
+    var h='<span style="font-size:12px;color:var(--muted)">历史许愿：</span> ';
+    arr.slice(0,10).forEach(function(r){
+      h+='<span class="wish-item" onclick="openWishRun(\''+esc(r.id)+'\')">'+esc((r.createdAt||"").slice(5,16).replace("T"," "))+' · '+esc(r.templateName||"")+' · '+esc(WISH_STATUS[r.status]||r.status)+'</span>';
+    });
+    el.innerHTML=h;
+  }).catch(function(e){wishMsg("记录加载失败："+e.message);});
+}
+function openWishRun(id){
+  return api("GET","/api/wish/runs/"+encodeURIComponent(id)).then(function(j){
+    wishRun=j.run;save(LS_WISH_RUN,id);renderWishRun();loadWishRuns();
+  }).catch(function(e){wishMsg("打开失败："+e.message);});
+}
+function startWish(){
+  var txt=(document.getElementById("wishText").value||"").trim();
+  if(!txt){alert("先写下你的许愿需求");return;}
+  var btn=document.getElementById("wishStartBtn");btn.disabled=true;wishMsg("正在启动流水线…");
+  api("POST","/api/wish/start",{wishText:txt,templateId:document.getElementById("wishTpl").value||undefined})
+    .then(function(j){wishRun=j.run;save(LS_WISH_RUN,wishRun.id);wishMsg("已启动："+wishRun.id);renderWishRun();loadWishRuns();ensureWishProject(wishRun);})
+    .catch(function(e){wishMsg("启动失败："+e.message);})
+    .finally(function(){btn.disabled=false;});
+}
+function approveWish(stageId){
+  if(!wishRun)return;wishMsg("确认工位"+stageId+"，执行下一站…");
+  api("POST","/api/wish/runs/"+encodeURIComponent(wishRun.id)+"/approve",{stage:stageId})
+    .then(function(j){wishRun=j.run;wishMsg("工位"+stageId+"已确认");renderWishRun();loadWishRuns();syncWishProject(wishRun);})
+    .catch(function(e){wishMsg("确认失败："+e.message);});
+}
+function rejectWish(stageId){
+  if(!wishRun)return;
+  var reason=prompt("驳回原因（会记入台账）","需修改后重新生成");
+  if(reason===null)return;
+  api("POST","/api/wish/runs/"+encodeURIComponent(wishRun.id)+"/reject",{stage:stageId,reason:reason})
+    .then(function(j){wishRun=j.run;wishMsg("工位"+stageId+"已驳回");renderWishRun();loadWishRuns();syncWishProject(wishRun);})
+    .catch(function(e){wishMsg("驳回失败："+e.message);});
+}
+function retryWish(){
+  if(!wishRun)return;wishMsg("重试当前工位…");
+  api("POST","/api/wish/runs/"+encodeURIComponent(wishRun.id)+"/retry",{})
+    .then(function(j){wishRun=j.run;wishMsg("重试完成");renderWishRun();loadWishRuns();})
+    .catch(function(e){wishMsg("重试失败："+e.message);});
+}
+function renderWishRun(){
+  var el=document.getElementById("wishRun");
+  if(!wishRun){el.innerHTML='<div class="empty">还没有许愿记录：在上面写一句需求，点「开始许愿」</div>';return;}
+  var r=wishRun;
+  var h='<div class="curbar" style="margin-bottom:10px">许愿单：<b>'+esc(r.id)+'</b> · 模板 '+esc(r.templateName||"")+'（'+esc(r.matchedBy||"")+'） · 总状态 <b>'+esc(WISH_STATUS[r.status]||r.status)+'</b></div>';
+  (r.stages||[]).forEach(function(s){
+    var cur=(r.currentStage===s.id)?" cur":"";
+    h+='<div class="wish-stage'+cur+'"><h3>工位'+s.id+' · '+esc(s.name)+'<span class="ws-tag '+esc(s.status)+'">'+esc(WISH_STATUS[s.status]||s.status)+'</span>'+(s.mode==="auto"?'<span class="ws-tag">自动</span>':'<span class="ws-tag">人工卡点</span>')+'</h3>'
+      +'<div class="desc">'+esc(s.desc||"")+'</div>'
+      +(s.summary?'<div class="sum">'+esc(s.summary)+'</div>':'')
+      +(s.reviewNote?'<div class="meta">人工记录：'+esc(s.reviewNote)+(s.reviewedAt?' · '+esc(s.reviewedAt.slice(5,16).replace("T"," ")):'')+'</div>':'')
+      +(s.logs&&s.logs.length?'<div class="meta">日志：'+esc(s.logs.join(" | "))+'</div>':'')
+      +(s.artifacts&&s.artifacts.length?'<div class="meta">产物：'+esc(s.artifacts.join("、"))+'</div>':'');
+    if(s.status==="awaiting_review"){
+      h+='<div class="acts"><button class="btn btn-ok btn-sm" onclick="approveWish('+s.id+')">✓ 确认通过，进入下一站</button><button class="btn btn-danger btn-sm" onclick="rejectWish('+s.id+')">驳回</button></div>';
+    }else if(s.status==="blocked"||s.status==="failed"){
+      h+='<div class="acts"><button class="btn btn-primary btn-sm" onclick="retryWish()">重试本工位</button>'
+        +(s.status==="blocked"?'<button class="btn btn-plain btn-sm" onclick="approveWish('+s.id+')">人工确认（未实测豁免）</button>':'')
+        +'<button class="btn btn-danger btn-sm" onclick="rejectWish('+s.id+')">驳回</button></div>';
+    }
+    if(s.output){
+      var outTxt=(s.output.text&&typeof s.output.text==="string")?s.output.text:JSON.stringify(s.output,null,2);
+      h+='<details><summary>查看本工位输出</summary><pre>'+esc(outTxt)+'</pre></details>';
+    }
+    h+='</div>';
+  });
+  el.innerHTML=h;
+}
+function ensureWishProject(run){
+  var exist=null;for(var i=0;i<projects.length;i++)if(projects[i].wishId===run.id)exist=projects[i];
+  if(exist)return;
+  var d=new Date(),ds=d.getFullYear()+"-"+(d.getMonth()+1<10?"0":"")+(d.getMonth()+1)+"-"+(d.getDate()<10?"0":"")+d.getDate();
+  var pid=Date.now();
+  projects.push({id:pid,name:"许愿·"+(run.templateName||"未命名"),date:ds,stage:1,note:"一键许愿 "+run.id,files:"wish-runs/"+run.id,wishId:run.id});
+  save(LS_P,projects);
+  addLogEntry(pid,"一键许愿启动："+run.wishText);
+  renderLedger();fillCurPicker();fillLogPick();renderStats();
+}
+function syncWishProject(run){
+  var p=null;for(var i=0;i<projects.length;i++)if(projects[i].wishId===run.id)p=projects[i];
+  if(!p)return;
+  var st=run.status==="completed"?7:(run.status==="rejected"?p.stage:Math.min(6,(run.currentStage||1)));
+  var changed=st!==p.stage;p.stage=st;
+  var last=null;(run.stages||[]).forEach(function(s){if(s.reviewedAt)last=s;});
+  if(last)addLogEntry(p.id,"许愿工位"+last.id+"「"+last.name+"」："+last.status+(last.reviewNote?"（"+last.reviewNote+"）":""));
+  if(run.status==="completed")addLogEntry(p.id,"一键许愿完成，制造文件已导出到 wish-runs/"+run.id+"/out");
+  save(LS_P,projects);if(changed){renderLedger();renderStats();}renderAllChecks();
+}
+function initWish(){
+  loadWishTemplates();
+  loadWishRuns();
+  var saved=load(LS_WISH_RUN,"");
+  if(saved)openWishRun(saved);else renderWishRun();
+}
+
+renderStats();renderLedger();renderMinis();renderStations();fillCurPicker();fillLogPick();renderLog();initWish();
 </script>
 </body>
 </html>

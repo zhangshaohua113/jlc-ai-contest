@@ -37,6 +37,7 @@
 - [x] **PCB 打磨 v7**（2026-12-19）：泪滴按当前实际走线重新生成（29 个 / 25 焊盘），修正与焊盘错位/留缝并加深压入焊盘 → **DRC 0 违规**
 - [x] **PCB 打磨 v8**（2026-12-19）：固化 [PCB走线规范](docs/PCB走线规范.md)（焊盘从长轴端部出线、45° 转折，禁止中心斜出）；U1 区域按用户修正的端部出线走线重新规划，重生成泪滴/拐角填充并重建铺铜 → **DRC 0 违规，ERROR=0**
 - [x] **easyeda-agent v1.27.0 集成**（2026-12-19）：CLI/daemon + Skill 已装；连接器 `.eext` 待 GUI 导入；方案见 `docs/easyeda-agent-集成方案.md`
+- [x] **一键许愿流程 MVP**（2026-12-20）：`schemas/wish_pipeline.mjs` 后端编排（需求卡→方案候选→选型/BOM→强制卡点→原理图/PCB 校验→制造文件导出，人工卡点逐步确认）；`server.js` 新增 `/api/wish/*`；驾驶舱新增「一键许愿」面板；`export_manufacture.mjs` 走官方 API 导出 Gerber/BOM/坐标；CLI `--auto` 实测 6 工位全通过（含真实 EDA 只读校验与导出）
 - [ ] T6 模块库闭环（block schema + 首批 5 个模块）
 - [ ] 多模型厂商实测记录（≥1 家，挑战多家兼容性加分）
 - [ ] 演示视频
@@ -48,6 +49,23 @@
 ```bash
 # 需 Node.js 18+
 node server.js        # http://127.0.0.1:8780
+```
+
+打开页面顶部「**一键许愿**」：输入一句需求（首版内置 555 呼吸灯板规则模板）→ 开始许愿 → 依次经过
+需求卡 → 方案候选 → 选型/BOM → 强制卡点 → 原理图/PCB 校验 → 制造文件导出；
+需人工审核的工位点击「确认通过」后才进入下一站，EDA 未连接时诚实标「阻塞」不假绿。
+产物落在 `wish-runs/<runId>/`（需求卡 / 方案候选 / BOM / out/gerber.zip+bom.xlsx+pos.xlsx）。
+
+命令行等价用法（`--auto` 自动确认人工卡点）：
+
+```bash
+node schemas/wish_pipeline.mjs --wish "Type-C 取电 + 锂电充电 + 555 呼吸灯，26×30mm，成本≤15元" --auto
+```
+
+制造文件单独导出（走官方 ManufactureData API）：
+
+```bash
+node eda-bridge/scripts/export_manufacture.mjs --out eda-bridge/pcb-out
 ```
 
 ## 运行（EDA 桥接）

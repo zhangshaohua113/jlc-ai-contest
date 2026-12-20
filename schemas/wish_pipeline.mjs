@@ -1,0 +1,423 @@
+// 一键许愿流程编排（MVP：规则/模板生成 + 现有校验脚本 + 真实 EDA 只读校验/导出）
+// 用法：
+//   node schemas/wish_pipeline.mjs --wish "Type-C 取电 555 呼吸灯，26×30mm，成本≤15元" [--template 555-breath-led] [--auto]
+// 也可被 server.js import 作为后端 API 使用。
+// 状态与产物落在 wish-runs/<runId>/（运行时目录，已加入 .gitignore）。
+
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = resolve(HERE, '..');
+const RUNS_DIR = join(ROOT, 'wish-runs');
+
+// ---------- 模板（规则库） ----------
+const TEMPLATES = [
+  {
+    id: '555-breath-led',
+    name: '555 呼吸灯板',
+    desc: 'Type-C 取电 + TP4056 锂电充电 + NE555 呼吸灯（26×30mm 圆角板 + 4×M3 安装孔，全基础库可手焊）',
+    keywords: ['555', '呼吸灯', 'ne555', '呼吸'],
+    example: {
+      card: 'schemas/examples/555-breath-led.requirement-card.json',
+      candidates: 'schemas/examples/555-breath-led.solution-candidates.json',
+      bom: 'schemas/examples/555-breath-led.bom.json',
+    },
+  },
+];
+
+export function listTemplates() {
+  return TEMPLATES.map((t) => ({ id: t.id, name: t.name, desc: t.desc, keywords: t.keywords }));
+}
+
+function pickTemplate(wishText, templateId) {
+  if (templateId) {
+    const t = TEMPLATES.find((x) => x.id === templateId);
+    if (!t) throw new Error(`未知模板：${templateId}`);
+    return { template: t, matched: '指定模板' };
+  }
+  const lower = String(wishText || '').toLowerCase();
+  for (const t of TEMPLATES) {
+    const hit = t.keywords.find((k) => lower.includes(k.toLowerCase()));
+    if (hit) return { template: t, matched: `关键词「${hit}」` };
+  }
+  return { template: TEMPLATES[0], matched: '未命中关键词，回退到默认模板' };
+}
+
+function runNode(args, timeout = 120000) {
+  const r = spawnSync(process.execPath, args, { cwd: ROOT, encoding: 'utf8', timeout, maxBuffer: 32 * 1024 * 1024 });
+  return { status: r.status === null ? -1 : r.status, stdout: r.stdout || '', stderr: r.stderr || '', error: r.error ? String(r.error.message || r.error) : null };
+}
+
+function parseJsonOut(s) {
+  const txt = String(s || '').trim();
+  try { return JSON.parse(txt); } catch {}
+  const i = txt.indexOf('{');
+  const j = txt.lastIndexOf('}');
+  if (i >= 0 && j > i) { try { return JSON.parse(txt.slice(i, j + 1)); } catch {} }
+  return null;
+}
+
+function nowIso() { return new Date().toISOString(); }
+function pad(n) { return String(n).padStart(2, '0'); }
+function stamp() {
+  const d = new Date();
+  return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+}
+function runDir(id) { return join(RUNS_DIR, id); }
+function stateFile(id) { return join(runDir(id), 'state.json'); }
+function saveState(state) {
+  state.updatedAt = nowIso();
+  mkdirSync(runDir(state.id), { recursive: true });
+  writeFileSync(stateFile(state.id), JSON.stringify(state, null, 2) + '\n', 'utf8');
+}
+
+// ---------- 规则解析：从一句需求里提取可落卡片的字段 ----------
+function parseWish(wishText, template) {
+  const w = String(wishText || '');
+  const overrides = {};
+  const notes = [];
+  const mBudget = w.match(/(?:成本|预算|价格|BOM)[^0-9]{0,8}(?:≤|<=|不超过|低于|控制在|在)?\s*(\d+(?:\.\d+)?)/i) || w.match(/(?:≤|<=|不超过)\s*(\d+(?:\.\d+)?)\s*(?:元|块|RMB|CNY)/i);
+  if (mBudget) {
+    const v = Number(mBudget[1]);
+    if (Number.isFinite(v) && v > 0 && v <= 10000) { overrides.bom_ceiling = v; notes.push(`成本上限取 ¥${v}（来自需求文本）`); }
+  }
+  const mSize = w.match(/(\d+(?:\.\d+)?)\s*(?:mm)?\s*[×xX*]\s*(\d+(?:\.\d+)?)\s*mm/i);
+  if (mSize) {
+    const a = Number(mSize[1]), b = Number(mSize[2]);
+    if (a >= 10 && a <= 300 && b >= 10 && b <= 300) { overrides.width_mm = a; overrides.height_mm = b; notes.push(`板框取 ${a}×${b}mm（来自需求文本）`); }
+  }
+  if (/手焊/.test(w)) { overrides.hand_solder = true; notes.push('要求可手焊'); }
+  if (/0603/.test(w)) { overrides.min_package = '0603'; notes.push('封装下限 0603'); }
+  else if (/0805/.test(w)) { overrides.min_package = '0805'; notes.push('封装下限 0805'); }
+  else if (/0402/.test(w)) { overrides.min_package = '0402'; notes.push('封装下限 0402'); }
+  if (/无认证|不需要认证|不用认证|不认证/.test(w)) { overrides.certification_none = true; notes.push('无认证要求'); }
+  if (/M3/i.test(w)) notes.push('安装孔按 M3 处理');
+  return { overrides, notes, matchedTemplate: template.name };
+}
+
+// ---------- 阶段定义 ----------
+const STAGE_DEFS = [
+  { id: 1, key: 'requirement', name: '需求卡', mode: 'review', desc: '规则模板解析需求文本 → 生成需求卡 → gates 卡点校验 → 人工确认' },
+  { id: 2, key: 'candidates', name: '方案候选', mode: 'review', desc: '输出 2~3 个方案候选与取舍理由 → 人工拍板选中方案' },
+  { id: 3, key: 'bom', name: '选型 / BOM', mode: 'review', desc: '生成 BOM → bom_check 校验（成本上限/封装下限/可手焊）→ 人工核对' },
+  { id: 4, key: 'gates', name: '强制卡点', mode: 'auto', desc: '四卡点（电源树/接口电平/封装/板框）复核并回写需求卡' },
+  { id: 5, key: 'eda_check', name: '原理图 / PCB 校验', mode: 'review', desc: '调用 EDA 只读校验 pcb_check（DRC / 布局规则）→ 人工确认' },
+  { id: 6, key: 'export', name: '制造文件导出', mode: 'auto', desc: '从 EDA 导出 Gerber / BOM / 坐标文件到本次许愿产物目录' },
+];
+
+function freshStages() {
+  return STAGE_DEFS.map((d) => ({ ...d, status: 'pending', ok: null, summary: '', output: null, logs: [], artifacts: [], reviewedAt: null, reviewNote: '' }));
+}
+
+// ---------- 各阶段执行 ----------
+function stageRequirement(state, stage) {
+  const tpl = TEMPLATES.find((x) => x.id === state.templateId) || TEMPLATES[0];
+  const cardPath = join(ROOT, tpl.example.card);
+  const card = JSON.parse(readFileSync(cardPath, 'utf8'));
+  const parsed = parseWish(state.wishText, tpl);
+  const ov = parsed.overrides;
+  card.project = card.project || {};
+  card.project.date = nowIso().slice(0, 10);
+  card.project.source = `一键许愿（规则模板 ${tpl.id}，${parsed.matchedTemplate}；识别依据：${state.matchedBy}）+ 需求原文：「${String(state.wishText).slice(0, 120)}」`;
+  card.target_cost = card.target_cost || {};
+  if (ov.bom_ceiling !== undefined) card.target_cost.bom_ceiling = ov.bom_ceiling;
+  card.board_outline = card.board_outline || {};
+  if (ov.width_mm !== undefined) { card.board_outline.width_mm = ov.width_mm; card.board_outline.height_mm = ov.height_mm; card.board_outline.source = 'manual'; }
+  card.process_capability = card.process_capability || {};
+  if (ov.hand_solder !== undefined) card.process_capability.hand_solder = true;
+  if (ov.min_package !== undefined) card.process_capability.min_package = ov.min_package;
+  if (ov.certification_none) card.certification = { ...(card.certification || {}), marks: ['none'] };
+  delete card.forced_gates;
+
+  const dir = runDir(state.id);
+  const outCard = join(dir, 'requirement-card.json');
+  writeFileSync(outCard, JSON.stringify(card, null, 2) + '\n', 'utf8');
+
+  const g = runNode(['schemas/gates.mjs', outCard], 60000);
+  const gates = parseJsonOut(g.stdout);
+  const ok = g.status === 0 && gates && gates.ok === true;
+  const gatePass = gates ? Object.values(gates.gates || {}).filter(Boolean).length : 0;
+  stage.ok = !!ok;
+  stage.status = ok ? 'awaiting_review' : 'failed';
+  stage.summary = ok
+    ? `需求卡已生成：${card.project.name || tpl.name} · 成本上限 ¥${card.target_cost.bom_ceiling ?? '—'} · 板框 ${card.board_outline.width_mm ?? '—'}×${card.board_outline.height_mm ?? '—'}mm · 卡点 ${gatePass}/4 通过`
+    : `需求卡卡点未通过：${(gates && gates.blockers && gates.blockers.join('；')) || (g.stderr || g.stdout || '未知错误').slice(0, 300)}`;
+  stage.output = { card, gates: gates || null, parsed, parseLogs: parsed.notes };
+  stage.artifacts = ['requirement-card.json'];
+  stage.logs = [`模板 ${tpl.id}（${state.matchedBy}）`, ...parsed.notes, `gates.mjs 退出码 ${g.status}`];
+}
+
+function stageCandidates(state, stage) {
+  const tpl = TEMPLATES.find((x) => x.id === state.templateId) || TEMPLATES[0];
+  const src = join(ROOT, tpl.example.candidates);
+  const out = join(runDir(state.id), 'solution-candidates.json');
+  copyFileSync(src, out);
+  const data = JSON.parse(readFileSync(src, 'utf8'));
+  const cands = Array.isArray(data.candidates) ? data.candidates : [];
+  const areas = [...new Set(cands.map((c) => c.area))].map((area) => {
+    const list = cands.filter((c) => c.area === area);
+    const sel = list.find((c) => c.status === 'selected') || null;
+    const selection = (data.selection || []).find((s) => s.area === area) || null;
+    return {
+      area,
+      selected: sel ? { id: sel.id, title: sel.title, reason: (selection && selection.reason) || sel.source || '' } : null,
+      alternatives: list.filter((c) => c !== sel).map((c) => ({ id: c.id, title: c.title, status: c.status, cons: c.cons || [] })),
+    };
+  });
+  const selectedCount = areas.filter((a) => a.selected).length;
+  stage.ok = selectedCount > 0;
+  stage.status = stage.ok ? 'awaiting_review' : 'failed';
+  stage.summary = stage.ok ? `方案候选 ${cands.length} 个 / ${areas.length} 个方向，已给出 ${selectedCount} 个推荐选中方案` : '未找到可用方案候选';
+  stage.output = { areas, candidate_count: cands.length, notes: data.notes || [] };
+  stage.artifacts = ['solution-candidates.json'];
+  stage.logs = [`复制模板方案候选 ${cands.length} 条`];
+}
+
+function stageBom(state, stage) {
+  const tpl = TEMPLATES.find((x) => x.id === state.templateId) || TEMPLATES[0];
+  const dir = runDir(state.id);
+  const out = join(dir, 'bom.json');
+  copyFileSync(join(ROOT, tpl.example.bom), out);
+  const cardPath = join(dir, 'requirement-card.json');
+  const r = runNode(['schemas/bom_check.mjs', out, '--card', cardPath, '--update'], 60000);
+  const res = parseJsonOut(r.stdout);
+  const ok = r.status === 0 && res && res.ok === true;
+  stage.ok = !!ok;
+  stage.status = ok ? 'awaiting_review' : 'failed';
+  const sum = (res && res.summary) || {};
+  const cost = sum.estimated_cost || {};
+  const errs = ((res && res.issues) || []).filter((i) => i.level === 'error');
+  const warns = ((res && res.issues) || []).filter((i) => i.level === 'warn');
+  stage.summary = ok
+    ? `BOM 校验通过：${sum.line_items ?? '—'} 行 / ${sum.components ?? '—'} 个器件 · 估算成本 ¥${cost.min ?? '—'} ~ ¥${cost.max ?? '—'}（上限 ¥${(JSON.parse(readFileSync(cardPath, 'utf8')).target_cost || {}).bom_ceiling ?? '—'}）· error ${errs.length} / warn ${warns.length}`
+    : `BOM 校验未通过：${errs.map((e) => e.rule + ' ' + e.detail).join('；').slice(0, 300) || (r.stderr || '').slice(0, 200)}`;
+  stage.output = { summary: sum, issues: (res && res.issues) || [], card_checks: (res && res.card_checks) || null, bom: JSON.parse(readFileSync(out, 'utf8')) };
+  stage.artifacts = ['bom.json'];
+  stage.logs = [`bom_check.mjs 退出码 ${r.status}`, `error ${errs.length} / warn ${warns.length}`];
+}
+
+function stageGates(state, stage) {
+  const dir = runDir(state.id);
+  const cardPath = join(dir, 'requirement-card.json');
+  const bomPath = join(dir, 'bom.json');
+  const r = runNode(['schemas/gates.mjs', cardPath, '--bom', bomPath, '--update'], 60000);
+  const res = parseJsonOut(r.stdout);
+  const ok = r.status === 0 && res && res.ok === true;
+  stage.ok = !!ok;
+  stage.status = ok ? 'passed' : 'failed';
+  const gates = (res && res.gates) || {};
+  stage.summary = ok
+    ? `四卡点全部通过：电源树 ✓ / 接口电平 ✓ / 封装与可手焊 ✓ / 板框 ✓（已回写需求卡 forced_gates）`
+    : `卡点未通过：${(res && res.blockers && res.blockers.join('；')) || (r.stderr || '').slice(0, 300)}`;
+  stage.output = res || { raw: (r.stdout + r.stderr).slice(0, 2000) };
+  stage.artifacts = ['requirement-card.json（已回写 forced_gates）'];
+  stage.logs = [`gates.mjs 退出码 ${r.status}`, `gates=${JSON.stringify(gates)}`];
+}
+
+function stageEdaCheck(state, stage) {
+  const r = runNode(['eda-bridge/scripts/pcb_check.mjs', '--save'], 90000);
+  const text = `${r.stdout || ''}${r.stderr || ''}`.trim();
+  const err = /没有 alive 会话|没有可用的 EDA 会话|找不到|❌/.test(text) && r.status === 2;
+  const mErr = text.match(/error\s+(\d+)\s*·\s*warn\s+(\d+)/i);
+  const mDrc = text.match(/DRC\s+([a-z]+)/i);
+  const mBoard = text.match(/板框\s+([0-9.]+\s*mm\s*×\s*[0-9.]+\s*mm)/);
+  if (err) {
+    stage.ok = null;
+    stage.status = 'blocked';
+    stage.summary = 'EDA 未连接或读取失败，本次未实测（不假绿）；可打开嘉立创EDA 后点「重试本工位」，或人工确认跳过';
+    stage.output = { exitCode: r.status, text: text.slice(0, 2000) };
+  } else if (r.status === 0) {
+    stage.ok = true;
+    stage.status = 'awaiting_review';
+    stage.summary = `PCB 只读校验通过：error ${mErr ? mErr[1] : '0'} / warn ${mErr ? mErr[2] : '?'}${mDrc ? ' · DRC ' + mDrc[1] : ''}${mBoard ? ' · 板框 ' + mBoard[1].replace(/\s+/g, '') : ''}`;
+    stage.output = { exitCode: r.status, text: text.slice(0, 4000) };
+  } else {
+    stage.ok = false;
+    stage.status = 'failed';
+    stage.summary = `PCB 校验未通过（error ${mErr ? mErr[1] : '?'} / warn ${mErr ? mErr[2] : '?'}）`;
+    stage.output = { exitCode: r.status, text: text.slice(0, 4000) };
+  }
+  stage.logs = [`pcb_check.mjs 退出码 ${r.status}`];
+  stage.artifacts = [];
+}
+
+function stageExport(state, stage) {
+  const dir = runDir(state.id);
+  const outDir = join(dir, 'out');
+  const r = runNode(['eda-bridge/scripts/export_manufacture.mjs', '--out', outDir], 180000);
+  const res = parseJsonOut(r.stdout);
+  const files = (res && res.files) || [];
+  const ok = r.status === 0 && res && res.ok === true && files.length >= 3;
+  if (ok) {
+    stage.ok = true;
+    stage.status = 'passed';
+    stage.summary = `制造文件已导出：${files.map((f) => `${f.name} ${(f.size / 1024).toFixed(1)}KB`).join(' · ')}`;
+    stage.output = { files, outDir };
+    stage.artifacts = files.map((f) => 'out/' + f.name);
+  } else {
+    const text = `${r.stdout || ''}${r.stderr || ''}`.trim();
+    const noSess = /没有 alive 会话|没有可用的 EDA 会话|找不到/.test(text);
+    stage.ok = null;
+    stage.status = 'blocked';
+    stage.summary = noSess ? 'EDA 未连接，无法导出制造文件（不假绿）；可打开 EDA 后点「重试本工位」' : `导出失败：${(res && res.error) || text.slice(0, 300)}`;
+    stage.output = { exitCode: r.status, text: text.slice(0, 2000) };
+  }
+  stage.logs = [`export_manufacture.mjs 退出码 ${r.status}`];
+}
+
+const RUNNERS = {
+  requirement: stageRequirement,
+  candidates: stageCandidates,
+  bom: stageBom,
+  gates: stageGates,
+  eda_check: stageEdaCheck,
+  export: stageExport,
+};
+
+function runStage(state, id) {
+  const stage = state.stages.find((s) => s.id === id);
+  stage.status = 'running';
+  stage.ok = null;
+  stage.summary = '';
+  stage.logs = [];
+  stage.artifacts = [];
+  stage.reviewedAt = null;
+  stage.reviewNote = '';
+  state.currentStage = id;
+  state.status = 'running';
+  saveState(state);
+  try {
+    RUNNERS[stage.key](state, stage);
+  } catch (e) {
+    stage.ok = false;
+    stage.status = 'failed';
+    stage.summary = `执行异常：${e && e.message ? e.message : String(e)}`;
+  }
+  if (stage.status === 'awaiting_review') state.status = 'awaiting_review';
+  else if (stage.status === 'failed') state.status = 'failed';
+  else if (stage.status === 'blocked') state.status = 'blocked';
+  else if (stage.status === 'passed') state.status = 'running';
+  saveState(state);
+  return stage;
+}
+
+function advance(state, fromId) {
+  let next = fromId + 1;
+  while (next <= state.stages.length) {
+    const st = runStage(state, next);
+    if (st.status === 'passed' && st.mode === 'auto') { next++; continue; }
+    break;
+  }
+  if (next > state.stages.length) {
+    state.status = 'completed';
+    state.currentStage = null;
+    saveState(state);
+  }
+  return state;
+}
+
+// ---------- 对外 API ----------
+export function createRun({ wishText, templateId } = {}) {
+  const text = String(wishText || '').trim();
+  if (!text) throw new Error('请先输入许愿需求');
+  const { template, matched } = pickTemplate(text, templateId);
+  const id = `${stamp()}-${Math.random().toString(36).slice(2, 6)}`;
+  const state = {
+    id,
+    createdAt: nowIso(),
+    updatedAt: nowIso(),
+    wishText: text,
+    templateId: template.id,
+    templateName: template.name,
+    matchedBy: matched,
+    status: 'running',
+    currentStage: 1,
+    stages: freshStages(),
+  };
+  mkdirSync(runDir(id), { recursive: true });
+  saveState(state);
+  runStage(state, 1);
+  return state;
+}
+
+export function getRun(id) {
+  if (!id || /[^a-zA-Z0-9_-]/.test(id)) return null;
+  const f = stateFile(id);
+  if (!existsSync(f)) return null;
+  try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return null; }
+}
+
+export function listRuns() {
+  if (!existsSync(RUNS_DIR)) return [];
+  return readdirSync(RUNS_DIR).map((id) => getRun(id)).filter(Boolean)
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+    .map((s) => ({ id: s.id, createdAt: s.createdAt, wishText: s.wishText, templateName: s.templateName, status: s.status, currentStage: s.currentStage }));
+}
+
+export function approveStage(id, stageId, note = '') {
+  const state = getRun(id);
+  if (!state) throw new Error('运行记录不存在');
+  const stage = state.stages.find((s) => s.id === Number(stageId));
+  if (!stage) throw new Error('工位不存在');
+  if (!['awaiting_review', 'blocked'].includes(stage.status)) throw new Error(`工位 ${stageId} 当前状态为 ${stage.status}，不能确认`);
+  stage.status = 'passed';
+  stage.ok = stage.ok === null ? null : stage.ok;
+  stage.reviewedAt = nowIso();
+  stage.reviewNote = String(note || (stage.ok === null ? '人工确认（未实测，记为人工豁免）' : '人工确认通过'));
+  saveState(state);
+  advance(state, Number(stageId));
+  return getRun(id);
+}
+
+export function rejectStage(id, stageId, reason = '') {
+  const state = getRun(id);
+  if (!state) throw new Error('运行记录不存在');
+  const stage = state.stages.find((s) => s.id === Number(stageId));
+  if (!stage) throw new Error('工位不存在');
+  stage.status = 'rejected';
+  stage.ok = false;
+  stage.reviewedAt = nowIso();
+  stage.reviewNote = String(reason || '人工驳回');
+  state.status = 'rejected';
+  state.currentStage = Number(stageId);
+  saveState(state);
+  return state;
+}
+
+export function retryStage(id) {
+  const state = getRun(id);
+  if (!state) throw new Error('运行记录不存在');
+  if (!['blocked', 'failed'].includes(state.status)) throw new Error('只有 blocked/failed 状态可以重试');
+  const stageId = state.currentStage || state.stages.find((s) => ['blocked', 'failed'].includes(s.status))?.id;
+  if (!stageId) throw new Error('没有可重试的工位');
+  const st = runStage(state, stageId);
+  if (st.status === 'passed' && st.mode === 'auto') advance(state, stageId);
+  return getRun(id);
+}
+
+// ---------- CLI ----------
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  const argv = process.argv.slice(2);
+  const val = (name) => { const i = argv.indexOf(name); return i >= 0 && i + 1 < argv.length ? argv[i + 1] : null; };
+  const wish = val('--wish');
+  const template = val('--template');
+  const auto = argv.includes('--auto');
+  if (!wish) {
+    console.error('用法：node schemas/wish_pipeline.mjs --wish "<需求文本>" [--template 555-breath-led] [--auto]');
+    process.exit(2);
+  }
+  let state = createRun({ wishText: wish, templateId: template });
+  if (auto) {
+    for (let guard = 0; guard < 12; guard++) {
+      const cur = state.stages.find((s) => s.id === state.currentStage);
+      if (!cur) break;
+      if (cur.status === 'awaiting_review') state = approveStage(state.id, cur.id, 'CLI --auto 自动确认');
+      else if (cur.status === 'blocked' || cur.status === 'failed') state = retryStage(state.id);
+      else break;
+    }
+  }
+  console.log(JSON.stringify(state, null, 2));
+}
