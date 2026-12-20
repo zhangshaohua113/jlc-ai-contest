@@ -34,6 +34,7 @@ const TEMPLATES = [
     desc: '24V 供电 + TMC2209 驱动 42 步进 + STM32F103 主控 + 双 CAN 手拉手 + UART + 0.96 寸 OLED（42×42mm，参考成熟开源方案）',
     keywords: ['步进', '步进电机', '电机', '电机驱动', '42步进', 'tmc2209', 'foc', 'can', 'uart', 'oled', '驱动板', '控制板', 'stm32'],
     edaProject: null,
+    projectName: '42步进电机驱动控制板',
     boostModules: ['mcu-stm32f103c8t6', 'driver-tmc2209', 'power-24v-buck-5v-ldo-3v3', 'comm-can-2port', 'comm-uart-ttl', 'display-oled-096-i2c', 'io-protect-limit-optocoupler', 'protect-esd-tvs-fuse', 'structure-42-board'],
     boostRefs: ['ref-stepper-ctrl-stm32f103-tmc2209', 'ref-tmc2209-2layer', 'ref-zhangdatou-emm42-v5'],
     example: {
@@ -298,14 +299,30 @@ function probeEda() {
 function stageEdaCheck(state, stage) {
   const tpl = TEMPLATES.find((x) => x.id === state.templateId) || TEMPLATES[0];
   if (!tpl.edaProject) {
-    // 新板尚未在 EDA 建工程：不卡死流程，自动跳过并明确标「未实测」，继续导出方案包
-    const eda = probeEda();
-    stage.ok = null;
-    stage.status = 'skipped';
-    stage.summary = `未实测：${tpl.name} 尚未在 EDA 建工程，已自动跳过本工位并继续导出方案包（不假绿）`
-      + (eda.ok ? `；EDA 已连接（当前打开：${eda.title || '未知项目'}）` : '；EDA 未连接');
-    stage.output = { skipped: true, reason: 'no_eda_project', eda };
-    stage.logs = ['无 EDA 工程，自动跳过实测校验（标记未实测）'];
+    // 新板：自动检测 EDA → 需要时拉起 → 新建/复用本地 .eprj3 工程并打开（不关闭用户其它工程）
+    const projName = tpl.projectName || tpl.name;
+    const r = runNode(['eda-bridge/scripts/ensure_project.mjs', '--name', projName, '--desc', `${projName}（一键许愿自动建工程）`], 150000);
+    const res = parseJsonOut(r.stdout);
+    const dir = runDir(state.id);
+    if (res && res.ok) {
+      writeFileSync(join(dir, 'eda-project.json'), JSON.stringify(res, null, 2) + '\n', 'utf8');
+      const boards = (res.boards || []).map((b) => `${b.name}(${b.schematic || '?'}/${b.page || '?'} + ${b.pcb || '?'})`).join('、');
+      stage.ok = null;
+      stage.status = 'skipped';
+      stage.summary = `已自动${res.action === 'created' ? '新建' : '打开'}本地工程「${projName}」：${res.eprj3File || res.projectPath}`
+        + (boards ? `；文档 ${boards}` : '；文档待初始化')
+        + `；原理图/PCB 尚未绘制，校验待绘图后执行（未实测）`;
+      stage.output = { skipped: true, reason: 'project_ready_pending_drawing', project: res };
+      stage.logs = [`ensure_project.mjs 退出码 ${r.status}`, res.note || ''];
+      stage.artifacts = ['eda-project.json'];
+      return;
+    }
+    const errText = (res && res.error) || (r.stdout + r.stderr || '').slice(0, 300);
+    stage.ok = false;
+    stage.status = 'blocked';
+    stage.summary = `自动创建/打开本地工程失败：${errText}（不假绿；可检查 EDA 后点「重试本工位」）`;
+    stage.output = { error: errText, exitCode: r.status };
+    stage.logs = [`ensure_project.mjs 退出码 ${r.status}`];
     stage.artifacts = [];
     return;
   }
@@ -366,10 +383,10 @@ function stageExport(state, stage) {
       '- `requirement-card.json`：需求卡（含叠层、电源树、接口、卡点回写）',
       '- `solution-candidates.json`：方案候选与选中理由（7 方向）',
       '- `bom.json`：选型 BOM 与成本估算',
-      '- **未包含 Gerber/BOM/坐标**：本板尚未在嘉立创 EDA 建工程，校验工位已标「跳过（未实测）」。',
+      '- **未包含 Gerber/BOM/坐标**：本板尚未在嘉立创 EDA 绘制原理图/PCB，校验工位已标「跳过（未实测）」。',
       '',
       '## 下一步',
-      '按 `knowledge/modules.json` 模块卡与参考项目，在 EDA 新建工程并生成原理图/PCB，跑 DRC/DFM 后再导出制造文件。',
+      '按 `knowledge/modules.json` 模块卡与参考项目，在已自动创建的本地 .eprj3 工程中生成原理图/PCB，跑 DRC/DFM 后再导出制造文件。',
       '',
     ].join('\n');
     const mdPath = join(outDir, '方案包说明.md');
@@ -377,7 +394,7 @@ function stageExport(state, stage) {
     files.push({ name: '方案包说明.md', size: Buffer.byteLength(md, 'utf8') });
     stage.ok = true;
     stage.status = 'passed';
-    stage.summary = `方案包已导出：${files.map((f) => `${f.name} ${(f.size / 1024).toFixed(1)}KB`).join(' · ')}（⚠ 未含 Gerber：待 EDA 建工程后补导出）`;
+    stage.summary = `方案包已导出：${files.map((f) => `${f.name} ${(f.size / 1024).toFixed(1)}KB`).join(' · ')}（⚠ 未含 Gerber：待原理图/PCB 绘制后补导出）`;
     stage.output = { files, outDir, plan_only: true };
     stage.artifacts = files.map((f) => 'out/' + f.name);
     stage.logs = ['无 EDA 工程：导出方案包（不含 Gerber）'];

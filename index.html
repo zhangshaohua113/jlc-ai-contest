@@ -178,7 +178,7 @@
             <button class="btn btn-primary" id="wishStartBtn" onclick="startWish()">开始许愿 →</button>
             <span id="wishMsg" style="font-size:12px;color:var(--muted)"></span>
           </div>
-          <div class="tip"><b>全自动</b>：提需求后自动匹配方案库并审批各工位一路跑到方案包/制造文件，只在「需求未命中 / 成本接近预算 / BOM 或 DRC 不通过 / 导出失败」等异常时停下等你确认。EDA 里还没建工程的新板子，校验工位会标「跳过（未实测）」并继续导出方案包，不假绿；待 EDA 工程建立后再补实测。<b>向导模式</b>：每个工位都停下来人工确认。</div>
+          <div class="tip"><b>全自动</b>：提需求后自动匹配方案库并审批各工位一路跑到方案包/制造文件，只在「需求未命中 / 成本接近预算 / BOM 或 DRC 不通过 / 导出失败」等异常时停下等你确认。到 EDA 工位会自动检测嘉立创EDA（没开就拉起），并新建/复用本地 .eprj3 工程（不关闭你已打开的工程）；原理图/PCB 尚未绘制时校验标「跳过（未实测）」并继续导出方案包，不假绿。<b>向导模式</b>：每个工位都停下来人工确认。</div>
         </div>
       </div>
 
