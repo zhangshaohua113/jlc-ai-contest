@@ -31,7 +31,7 @@ async function handleApi(req, res, pathname) {
     if (req.method === 'GET' && pathname === '/api/wish/runs') return sendJson(res, 200, { ok: true, runs: mod.listRuns() });
     if (req.method === 'POST' && pathname === '/api/wish/start') {
       var b1 = await readBody(req);
-      var st = mod.createRun({ wishText: b1.wishText, templateId: b1.templateId || undefined });
+      var st = mod.createRun({ wishText: b1.wishText, templateId: b1.templateId || undefined, mode: b1.mode || 'auto' });
       return sendJson(res, 200, { ok: true, run: st });
     }
     var m = pathname.match(/^\/api\/wish\/runs\/([^/]+)(?:\/(approve|reject|retry))?$/);

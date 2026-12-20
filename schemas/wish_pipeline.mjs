@@ -109,7 +109,24 @@ const STAGE_DEFS = [
 ];
 
 function freshStages() {
-  return STAGE_DEFS.map((d) => ({ ...d, status: 'pending', ok: null, summary: '', output: null, logs: [], artifacts: [], reviewedAt: null, reviewNote: '' }));
+  return STAGE_DEFS.map((d) => ({ ...d, status: 'pending', ok: null, summary: '', output: null, logs: [], artifacts: [], reviewedAt: null, reviewNote: '', reviewer: null, autoHold: false, autoHoldReason: '' }));
+}
+
+// 全自动模式下的「异常介入」判定：命中的工位不自动审批，停下来等人确认
+function markAutoHold(stage, reason) {
+  stage.autoHold = true;
+  stage.autoHoldReason = reason;
+  stage.summary = `${stage.summary} · ⚠ 异常介入：${reason}`;
+  stage.logs = [...(stage.logs || []), `异常介入：${reason}`];
+}
+
+function autoApprove(state, st) {
+  st.status = 'passed';
+  st.reviewedAt = nowIso();
+  st.reviewNote = 'AI 自动审批（全自动模式）';
+  st.reviewer = 'auto';
+  state.status = 'running';
+  saveState(state);
 }
 
 // ---------- 各阶段执行 ----------
@@ -148,6 +165,7 @@ function stageRequirement(state, stage) {
   stage.output = { card, gates: gates || null, parsed, parseLogs: parsed.notes };
   stage.artifacts = ['requirement-card.json'];
   stage.logs = [`模板 ${tpl.id}（${state.matchedBy}）`, ...parsed.notes, `gates.mjs 退出码 ${g.status}`];
+  if (ok && state.mode === 'auto' && /回退/.test(state.matchedBy)) markAutoHold(stage, '需求未命中模板关键词，已回退默认模板，请确认是否按该模板继续');
 }
 
 function stageCandidates(state, stage) {
@@ -197,6 +215,11 @@ function stageBom(state, stage) {
   stage.output = { summary: sum, issues: (res && res.issues) || [], card_checks: (res && res.card_checks) || null, bom: JSON.parse(readFileSync(out, 'utf8')) };
   stage.artifacts = ['bom.json'];
   stage.logs = [`bom_check.mjs 退出码 ${r.status}`, `error ${errs.length} / warn ${warns.length}`];
+  if (ok && state.mode === 'auto') {
+    const ceiling = (JSON.parse(readFileSync(cardPath, 'utf8')).target_cost || {}).bom_ceiling;
+    const maxCost = cost.max;
+    if (ceiling && maxCost && maxCost > ceiling * 0.9) markAutoHold(stage, `估算成本上限 ¥${maxCost} 已超过预算 ¥${ceiling} 的 90%，请确认是否接受`);
+  }
 }
 
 function stageGates(state, stage) {
@@ -308,8 +331,16 @@ function advance(state, fromId) {
   let next = fromId + 1;
   while (next <= state.stages.length) {
     const st = runStage(state, next);
+    if (st.status === 'awaiting_review') {
+      if (state.mode === 'auto' && st.ok === true && !st.autoHold) {
+        autoApprove(state, st);
+        next++;
+        continue;
+      }
+      break; // 向导模式 or 异常介入：停下等人
+    }
     if (st.status === 'passed' && st.mode === 'auto') { next++; continue; }
-    break;
+    break; // failed / blocked：停下
   }
   if (next > state.stages.length) {
     state.status = 'completed';
@@ -320,10 +351,11 @@ function advance(state, fromId) {
 }
 
 // ---------- 对外 API ----------
-export function createRun({ wishText, templateId } = {}) {
+export function createRun({ wishText, templateId, mode } = {}) {
   const text = String(wishText || '').trim();
   if (!text) throw new Error('请先输入许愿需求');
   const { template, matched } = pickTemplate(text, templateId);
+  const runMode = mode === 'wizard' ? 'wizard' : 'auto';
   const id = `${stamp()}-${Math.random().toString(36).slice(2, 6)}`;
   const state = {
     id,
@@ -333,13 +365,18 @@ export function createRun({ wishText, templateId } = {}) {
     templateId: template.id,
     templateName: template.name,
     matchedBy: matched,
+    mode: runMode,
     status: 'running',
     currentStage: 1,
     stages: freshStages(),
   };
   mkdirSync(runDir(id), { recursive: true });
   saveState(state);
-  runStage(state, 1);
+  const st1 = runStage(state, 1);
+  if (runMode === 'auto' && st1.status === 'awaiting_review' && st1.ok === true && !st1.autoHold) {
+    autoApprove(state, st1);
+    advance(state, 1);
+  }
   return state;
 }
 
@@ -354,7 +391,7 @@ export function listRuns() {
   if (!existsSync(RUNS_DIR)) return [];
   return readdirSync(RUNS_DIR).map((id) => getRun(id)).filter(Boolean)
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
-    .map((s) => ({ id: s.id, createdAt: s.createdAt, wishText: s.wishText, templateName: s.templateName, status: s.status, currentStage: s.currentStage }));
+    .map((s) => ({ id: s.id, createdAt: s.createdAt, wishText: s.wishText, templateName: s.templateName, mode: s.mode || 'wizard', status: s.status, currentStage: s.currentStage }));
 }
 
 export function approveStage(id, stageId, note = '') {
@@ -366,6 +403,7 @@ export function approveStage(id, stageId, note = '') {
   stage.status = 'passed';
   stage.ok = stage.ok === null ? null : stage.ok;
   stage.reviewedAt = nowIso();
+  stage.reviewer = 'human';
   stage.reviewNote = String(note || (stage.ok === null ? '人工确认（未实测，记为人工豁免）' : '人工确认通过'));
   saveState(state);
   advance(state, Number(stageId));
@@ -380,6 +418,7 @@ export function rejectStage(id, stageId, reason = '') {
   stage.status = 'rejected';
   stage.ok = false;
   stage.reviewedAt = nowIso();
+  stage.reviewer = 'human';
   stage.reviewNote = String(reason || '人工驳回');
   state.status = 'rejected';
   state.currentStage = Number(stageId);
@@ -395,6 +434,10 @@ export function retryStage(id) {
   if (!stageId) throw new Error('没有可重试的工位');
   const st = runStage(state, stageId);
   if (st.status === 'passed' && st.mode === 'auto') advance(state, stageId);
+  else if (state.mode === 'auto' && st.status === 'awaiting_review' && st.ok === true && !st.autoHold) {
+    autoApprove(state, st);
+    advance(state, stageId);
+  }
   return getRun(id);
 }
 
@@ -405,12 +448,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const wish = val('--wish');
   const template = val('--template');
   const auto = argv.includes('--auto');
+  const mode = argv.includes('--wizard') ? 'wizard' : 'auto';
   if (!wish) {
-    console.error('用法：node schemas/wish_pipeline.mjs --wish "<需求文本>" [--template 555-breath-led] [--auto]');
+    console.error('用法：node schemas/wish_pipeline.mjs --wish "<需求文本>" [--template 555-breath-led] [--wizard] [--auto]');
     process.exit(2);
   }
-  let state = createRun({ wishText: wish, templateId: template });
-  if (auto) {
+  let state = createRun({ wishText: wish, templateId: template, mode });
+  if (auto || mode === 'auto') {
     for (let guard = 0; guard < 12; guard++) {
       const cur = state.stages.find((s) => s.id === state.currentStage);
       if (!cur) break;

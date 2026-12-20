@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>硬件流水线驾驶舱 · v0.3 分页向导版</title>
+<title>硬件流水线驾驶舱 · v0.4 全自动+异常介入</title>
 <style>
   :root{
     --bg:#f6f7f9; --card:#fff; --line:#e3e5ea;
@@ -138,8 +138,8 @@
 <body>
 <div class="topbar">
   <div class="inner">
-    <h1>硬件流水线驾驶舱</h1><span class="tag tag-wait">v0.3 分页向导版</span>
-    <div class="sub">你提需求，我来生产 —— 每个工位一页，人工确认后才进入下一步</div>
+    <h1>硬件流水线驾驶舱</h1><span class="tag tag-wait">v0.4 全自动+异常介入</span>
+    <div class="sub">你提需求，我来生产 —— 默认全自动跑完，异常才停下问你；向导模式可选</div>
   </div>
 </div>
 
@@ -168,10 +168,14 @@
           <textarea id="wishText" class="wish-input" placeholder="例：Type-C 取电 + 锂电充电 + 555 呼吸灯，26×30mm 圆角小板，四角 M3 安装孔，成本 ≤15 元，无认证要求，全基础库可手焊">Type-C 取电 + 锂电充电 + 555 呼吸灯，26×30mm 圆角小板，四角 M3 安装孔，成本 ≤15 元，无认证要求，全基础库可手焊</textarea>
           <div class="f" style="margin-top:10px">
             模板 <select id="wishTpl"><option value="">自动识别</option></select>
+            模式 <select id="wishMode">
+              <option value="auto" selected>全自动（默认 · 异常才停）</option>
+              <option value="wizard">向导模式（每步人工确认）</option>
+            </select>
             <button class="btn btn-primary" id="wishStartBtn" onclick="startWish()">开始许愿 →</button>
             <span id="wishMsg" style="font-size:12px;color:var(--muted)"></span>
           </div>
-          <div class="tip">流程：提需求 → 方案候选 → 选型/BOM → 强制卡点 → 原理图/PCB 校验 → 制造文件导出。每个需审核的工位确认通过后才进入下一页；EDA 未连接时诚实标「阻塞」，不假绿。首版用规则模板生成，不调用外部大模型。</div>
+          <div class="tip"><b>全自动</b>：提需求后 AI 自动审批各工位一路跑到制造文件，只在「需求未命中模板 / 成本接近预算 / DRC 不通过 / EDA 未连接 / 导出失败」等异常时停下等你确认。<b>向导模式</b>：每个工位都停下来人工确认。EDA 未连接时诚实标「阻塞」，不假绿。</div>
         </div>
       </div>
 
@@ -270,7 +274,7 @@
           走线规则卡：按信号类型记规则（差分阻抗、等长公差、参考层、包地、跨分割禁忌），来源标注教程原文链接。
         </div>
       </div>
-      <footer>v0.3 分页向导版 · 详细路线见 docs/路线图.md · 阶段二：工位 1/2 接 AI，知识库供血</footer>
+      <footer>v0.4 全自动+异常介入 · 详细路线见 docs/路线图.md · 阶段二：工位 1/2 接 AI，知识库供血</footer>
     </section>
   </main>
 </div>
@@ -556,7 +560,7 @@ function loadWishRuns(){
     if(!arr.length){el.innerHTML="";return;}
     var h='<span style="font-size:12px;color:var(--muted)">历史许愿：</span> ';
     arr.slice(0,10).forEach(function(r){
-      h+='<span class="wish-item" onclick="openWishRun(\''+esc(r.id)+'\')">'+esc((r.createdAt||"").slice(5,16).replace("T"," "))+' · '+esc(r.templateName||"")+' · '+esc(WISH_STATUS[r.status]||r.status)+'</span>';
+      h+='<span class="wish-item" onclick="openWishRun(\''+esc(r.id)+'\')">'+esc((r.createdAt||"").slice(5,16).replace("T"," "))+' · '+esc(r.templateName||"")+(r.mode==="wizard"?" · 向导":" · 全自动")+' · '+esc(WISH_STATUS[r.status]||r.status)+'</span>';
     });
     el.innerHTML=h;
   }).catch(function(e){wishMsg("记录加载失败："+e.message);});
@@ -576,9 +580,9 @@ function startWish(){
   var txt=(document.getElementById("wishText").value||"").trim();
   if(!txt){alert("先写下你的许愿需求");return;}
   var btn=document.getElementById("wishStartBtn");btn.disabled=true;wishMsg("正在启动流水线…");
-  api("POST","/api/wish/start",{wishText:txt,templateId:document.getElementById("wishTpl").value||undefined})
+  api("POST","/api/wish/start",{wishText:txt,templateId:document.getElementById("wishTpl").value||undefined,mode:document.getElementById("wishMode").value||"auto"})
     .then(function(j){
-      wishRun=j.run;save(LS_WISH_RUN,wishRun.id);wishViewStage=wishRun.currentStage||1;
+      wishRun=j.run;save(LS_WISH_RUN,wishRun.id);wishViewStage=wishRun.currentStage||wishRun.stages[wishRun.stages.length-1].id;
       wishMsg("已启动："+wishRun.id);renderWishWizard();loadWishRuns();ensureWishProject(wishRun);
     })
     .catch(function(e){wishMsg("启动失败："+e.message);})
@@ -652,13 +656,16 @@ function renderWishWizard(){
   var stage=null;for(var i=0;i<stages.length;i++)if(stages[i].id===wishViewStage)stage=stages[i];
   if(!stage)stage=visible[visible.length-1]||stages[0];
   wishViewStage=stage.id;
-  var isCur=(wishRun.currentStage===stage.id);
+  var isCur=(wishRun.currentStage===stage.id)||(wishRun.status==="completed"&&stage.id===6);
   var idx=-1;for(var k=0;k<visible.length;k++)if(visible[k].id===stage.id)idx=k;
-  document.getElementById("wizTitle").innerHTML='工位'+stage.id+' · '+esc(stage.name)+' <span class="ws-tag '+esc(stage.status)+'">'+esc(WISH_STATUS[stage.status]||stage.status)+'</span>'+(stage.mode==="auto"?'<span class="ws-tag">自动</span>':'<span class="ws-tag">人工卡点</span>');
-  document.getElementById("wizMeta").textContent='许愿单 '+wishRun.id+' · 模板 '+wishRun.templateName+'（'+wishRun.matchedBy+'） · 总状态：'+(WISH_STATUS[wishRun.status]||wishRun.status);
+  document.getElementById("wizTitle").innerHTML='工位'+stage.id+' · '+esc(stage.name)+' <span class="ws-tag '+esc(stage.status)+'">'+esc(WISH_STATUS[stage.status]||stage.status)+'</span>'+(stage.mode==="auto"?'<span class="ws-tag">自动</span>':'<span class="ws-tag">人工卡点</span>')+(stage.reviewer==="auto"?'<span class="ws-tag passed">AI 自动审批</span>':'');
+  document.getElementById("wizMeta").textContent='许愿单 '+wishRun.id+' · 模板 '+wishRun.templateName+'（'+wishRun.matchedBy+'） · 模式：'+(wishRun.mode==="wizard"?"向导模式":"全自动 + 异常介入")+' · 总状态：'+(WISH_STATUS[wishRun.status]||wishRun.status);
 
   var h='<div class="wish-stage">';
   h+='<div class="desc">'+esc(stage.desc||"")+'</div>';
+  if(wishRun.mode!=="wizard"&&isCur&&stage.status==="awaiting_review"){
+    h+='<div class="sum" style="border-left-color:var(--amber);background:var(--amber-bg)">⚠ 异常介入：'+(stage.autoHoldReason?esc(stage.autoHoldReason):"该工位需要你确认后才会继续")+'</div>';
+  }
   h+=renderWishStageBody(stage);
   h+='<div class="acts">';
   if(isCur&&stage.status==="awaiting_review"){
