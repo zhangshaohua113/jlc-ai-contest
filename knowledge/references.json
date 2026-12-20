@@ -1,0 +1,70 @@
+[
+  {
+    "id": "ref-stepper-ctrl-stm32f103-tmc2209",
+    "title": "步进电机控制器（STM32F103 + TMC2209 + CAN + RS485）",
+    "source_url": "https://x.jlc.com/platform/detail/21970294b0df45a1abd3af53fcd68435?type=1",
+    "platform": "硬创社 / 立创开源硬件平台",
+    "author": "可口可乐",
+    "published": "2022-04-26",
+    "license": "CC BY-SA",
+    "metrics": { "views": "未知", "likes": 60, "sales": 34 },
+    "hardware": {
+      "mcu": "STM32F103",
+      "driver": "TMC2209",
+      "voltage": "9-24V",
+      "current_peak": "2A（持续建议 ≤1.5A）",
+      "size_mm": "45×35",
+      "comm": ["CAN 500kbps", "RS485 9600 8N1"],
+      "extras": ["3 路 5V 信号输入（正反限位/原点）", "ABZ 增量编码器接口", "TMC 细分最大 1/256", "梯形加减速/往返/回原点"]
+    },
+    "protocol": "帧头 AA55 + 地址 + 寄存器指令 + 读写位 + 4 数据字节 + CRC（默认关闭）；CAN 与 485 可同时使用；寄存器覆盖 TMC2209 寄存器与板级控制寄存器 0x30~0x36。",
+    "why_use": "与本项目最接近：同为主控+集成步进驱动+双总线+小尺寸+开源固件；可复用其主控/电源/CAN/TMC2209 电路与协议框架。",
+    "reuse_modules": ["mcu-stm32f103c8t6", "driver-tmc2209", "power-24v-buck-5v-ldo-3v3", "comm-can-2port", "io-protect-limit-optocoupler"],
+    "gaps_vs_our_need": ["只有 1 路 CAN 接口，需要增加第二路 CAN 接口做手拉手", "没有 OLED，需要新增 0.96 寸 I2C OLED 与按键菜单", "尺寸 45×35，需要改成约 42×42 与 31×31 安装孔"],
+    "verified": false
+  },
+  {
+    "id": "ref-tmc2209-2layer",
+    "title": "TMC2209 两层板驱动（TMC2208/TMC2209/TMC2226）",
+    "source_url": "https://u.lceda.cn/onnsenn/tmc2209",
+    "platform": "立创开源硬件平台",
+    "author": "onnsenn",
+    "license": "未核实（落地前核对）",
+    "metrics": { "views": "未知", "likes": "未知" },
+    "hardware": {
+      "driver": "TMC2208/TMC2209/TMC2226",
+      "layers": 2,
+      "purpose": "3D 打印机步进驱动模块",
+      "extras": ["LED 指示"]
+    },
+    "why_use": "TMC2209 驱动级参考电路与两层板布局参考（退耦、采样电阻、散热焊盘）。",
+    "reuse_modules": ["driver-tmc2209"],
+    "gaps_vs_our_need": ["仅驱动模块，不含主控/通信/显示"],
+    "verified": false
+  },
+  {
+    "id": "ref-zhangdatou-emm42-v5",
+    "title": "张大头 Emm42_V5.0 闭环步进驱动（产品参考）",
+    "source_url": "https://devpress.csdn.net/xian/68945b69080e555a88d61cd3.html",
+    "platform": "张大头智控说明书 Rev1.3",
+    "author": "张大头智控",
+    "license": "闭源商业产品（仅作需求/规格参考，不复制其设计文件）",
+    "metrics": { "views": "96322" },
+    "hardware": {
+      "mcu": "32 位 ARM Cortex-M4F 120MHz",
+      "driver": "8 MOS 双 H 桥 + FOC 矢量闭环",
+      "sensor": "16384 线磁编码器 + 精密电流传感器",
+      "voltage": "7-32V",
+      "current": "0-3000mA 可调",
+      "microstep": "1-256 任意细分",
+      "comm": ["UART", "RS232", "RS485", "CAN", "脉冲/方向/使能"],
+      "display": "板载 OLED + 按键",
+      "size_mm": "约 42×42（42 电机一体安装，孔距 31×31mm；手册尺寸页为图片，具体以实物/官方图为准）"
+    },
+    "protocol": "Modbus-RTU 与自定义协议；最多 255 地址多机同步；速度/位置模式、回零、堵转保护。",
+    "why_use": "产品定义与接口布局的标杆：驱动+控制+OLED+通信一体化、板载按键、多总线与多机控制。",
+    "reuse_modules": ["structure-42-board", "display-oled-096-i2c", "comm-can-2port", "comm-uart-ttl"],
+    "gaps_vs_our_need": ["闭源，无开源电路文件", "闭环 FOC 需要磁编码器安装、电流采样与 FOC 固件，首版不做"],
+    "verified": false
+  }
+]

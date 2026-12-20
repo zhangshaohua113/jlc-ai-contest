@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { searchKnowledge } from './knowledge_base.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
@@ -20,10 +21,25 @@ const TEMPLATES = [
     name: '555 呼吸灯板',
     desc: 'Type-C 取电 + TP4056 锂电充电 + NE555 呼吸灯（26×30mm 圆角板 + 4×M3 安装孔，全基础库可手焊）',
     keywords: ['555', '呼吸灯', 'ne555', '呼吸'],
+    edaProject: '555呼吸灯板-练习',
     example: {
       card: 'schemas/examples/555-breath-led.requirement-card.json',
       candidates: 'schemas/examples/555-breath-led.solution-candidates.json',
       bom: 'schemas/examples/555-breath-led.bom.json',
+    },
+  },
+  {
+    id: '42-stepper-ctrl',
+    name: '42 步进电机驱动控制板',
+    desc: '24V 供电 + TMC2209 驱动 42 步进 + STM32F103 主控 + 双 CAN 手拉手 + UART + 0.96 寸 OLED（42×42mm，参考成熟开源方案）',
+    keywords: ['步进', '电机', '42步进', 'tmc2209', 'foc', 'can', 'oled', '驱动板'],
+    edaProject: null,
+    boostModules: ['mcu-stm32f103c8t6', 'driver-tmc2209', 'power-24v-buck-5v-ldo-3v3', 'comm-can-2port', 'comm-uart-ttl', 'display-oled-096-i2c', 'io-protect-limit-optocoupler', 'protect-esd-tvs-fuse', 'structure-42-board'],
+    boostRefs: ['ref-stepper-ctrl-stm32f103-tmc2209', 'ref-tmc2209-2layer', 'ref-zhangdatou-emm42-v5'],
+    example: {
+      card: 'schemas/examples/42-stepper-ctrl.requirement-card.json',
+      candidates: 'schemas/examples/42-stepper-ctrl.solution-candidates.json',
+      bom: 'schemas/examples/42-stepper-ctrl.bom.json',
     },
   },
 ];
@@ -100,6 +116,7 @@ function parseWish(wishText, template) {
 
 // ---------- 阶段定义 ----------
 const STAGE_DEFS = [
+  { id: 0, key: 'research', name: '调研 / 模块匹配', mode: 'auto', desc: '检索本地知识库（模块卡 + 参考项目），匹配可复用模块与成熟开源参考' },
   { id: 1, key: 'requirement', name: '需求卡', mode: 'review', desc: '规则模板解析需求文本 → 生成需求卡 → gates 卡点校验 → 人工确认' },
   { id: 2, key: 'candidates', name: '方案候选', mode: 'review', desc: '输出 2~3 个方案候选与取舍理由 → 人工拍板选中方案' },
   { id: 3, key: 'bom', name: '选型 / BOM', mode: 'review', desc: '生成 BOM → bom_check 校验（成本上限/封装下限/可手焊）→ 人工核对' },
@@ -130,6 +147,23 @@ function autoApprove(state, st) {
 }
 
 // ---------- 各阶段执行 ----------
+function stageResearch(state, stage) {
+  const tpl = TEMPLATES.find((x) => x.id === state.templateId) || TEMPLATES[0];
+  const kb = searchKnowledge(state.wishText, { boostModuleIds: tpl.boostModules || [], boostRefIds: tpl.boostRefs || [] });
+  const mods = kb.matched_modules || [], refs = kb.matched_references || [];
+  writeFileSync(join(runDir(state.id), 'knowledge-match.json'), JSON.stringify({ query: state.wishText, template: tpl.id, matched_modules: mods, matched_references: refs }, null, 2) + '\n', 'utf8');
+  stage.ok = true;
+  stage.status = 'passed';
+  const modNames = mods.slice(0, 4).map((m) => m.name).join('、');
+  const refTitles = refs.slice(0, 2).map((r) => r.title).join('；');
+  stage.summary = mods.length || refs.length
+    ? `知识库检索：匹配 ${mods.length} 个模块卡（${modNames}${mods.length > 4 ? '…' : ''}）/ ${refs.length} 个参考项目（${refTitles}${refs.length > 2 ? '…' : ''}）`
+    : '知识库未检索到匹配模块（可补充 knowledge/modules.json 与 references.json）';
+  stage.output = { matched_modules: mods, matched_references: refs, counts: { modules: mods.length, references: refs.length } };
+  stage.artifacts = ['knowledge-match.json'];
+  stage.logs = [`检索词：${String(state.wishText).slice(0, 60)}`, `命中模块 ${mods.length} 个 / 参考项目 ${refs.length} 个`];
+}
+
 function stageRequirement(state, stage) {
   const tpl = TEMPLATES.find((x) => x.id === state.templateId) || TEMPLATES[0];
   const cardPath = join(ROOT, tpl.example.card);
@@ -241,6 +275,16 @@ function stageGates(state, stage) {
 }
 
 function stageEdaCheck(state, stage) {
+  const tpl = TEMPLATES.find((x) => x.id === state.templateId) || TEMPLATES[0];
+  if (!tpl.edaProject) {
+    stage.ok = null;
+    stage.status = 'blocked';
+    stage.summary = '新项目尚未在嘉立创EDA 建立工程：待原理图/PCB 生成后再做实测校验（不拿旧板假绿）';
+    stage.output = { text: `模板 ${tpl.id} 没有对应的 EDA 工程（edaProject=null）。\n下一步：按知识库模块卡在 EDA 建工程并生成原理图/PCB，再运行 pcb_check。` };
+    stage.logs = ['无 EDA 工程，跳过实测校验'];
+    stage.artifacts = [];
+    return;
+  }
   const r = runNode(['eda-bridge/scripts/pcb_check.mjs', '--save'], 90000);
   const text = `${r.stdout || ''}${r.stderr || ''}`.trim();
   const err = /没有 alive 会话|没有可用的 EDA 会话|找不到|❌/.test(text) && r.status === 2;
@@ -268,6 +312,16 @@ function stageEdaCheck(state, stage) {
 }
 
 function stageExport(state, stage) {
+  const tpl = TEMPLATES.find((x) => x.id === state.templateId) || TEMPLATES[0];
+  if (!tpl.edaProject) {
+    stage.ok = null;
+    stage.status = 'blocked';
+    stage.summary = '尚未在 EDA 建立工程，暂无 Gerber/BOM/坐标可导出（可人工确认豁免以完成方案阶段）';
+    stage.output = { text: `模板 ${tpl.id} 没有对应的 EDA 工程。\n下一步：原理图/PCB 落地后运行 eda-bridge/scripts/export_manufacture.mjs 导出制造文件。` };
+    stage.logs = ['无 EDA 工程，跳过制造文件导出'];
+    stage.artifacts = [];
+    return;
+  }
   const dir = runDir(state.id);
   const outDir = join(dir, 'out');
   const r = runNode(['eda-bridge/scripts/export_manufacture.mjs', '--out', outDir], 180000);
@@ -292,6 +346,7 @@ function stageExport(state, stage) {
 }
 
 const RUNNERS = {
+  research: stageResearch,
   requirement: stageRequirement,
   candidates: stageCandidates,
   bom: stageBom,
@@ -329,7 +384,8 @@ function runStage(state, id) {
 
 function advance(state, fromId) {
   let next = fromId + 1;
-  while (next <= state.stages.length) {
+  const lastId = state.stages[state.stages.length - 1].id;
+  while (next <= lastId) {
     const st = runStage(state, next);
     if (st.status === 'awaiting_review') {
       if (state.mode === 'auto' && st.ok === true && !st.autoHold) {
@@ -342,7 +398,7 @@ function advance(state, fromId) {
     if (st.status === 'passed' && st.mode === 'auto') { next++; continue; }
     break; // failed / blocked：停下
   }
-  if (next > state.stages.length) {
+  if (next > lastId) {
     state.status = 'completed';
     state.currentStage = null;
     saveState(state);
@@ -372,11 +428,8 @@ export function createRun({ wishText, templateId, mode } = {}) {
   };
   mkdirSync(runDir(id), { recursive: true });
   saveState(state);
-  const st1 = runStage(state, 1);
-  if (runMode === 'auto' && st1.status === 'awaiting_review' && st1.ok === true && !st1.autoHold) {
-    autoApprove(state, st1);
-    advance(state, 1);
-  }
+  const st0 = runStage(state, 0);
+  if (st0.status === 'passed') advance(state, 0);
   return state;
 }
 

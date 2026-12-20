@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "42 步进电机驱动控制板（UART + CAN×2 + OLED）",
+    "date": "2026-12-20",
+    "version": "V1（方案设计）",
+    "one_line_desc": "24V 供电、TMC2209 驱动 42 两相步进电机，STM32F103 主控，双 CAN 手拉手接口 + UART + 0.96 寸 OLED",
+    "source": "用户 2026-12-20 口述需求 + 知识库参考项目 ref-stepper-ctrl-stm32f103-tmc2209"
+  },
+  "target_cost": {
+    "currency": "CNY",
+    "bom_ceiling": 65,
+    "unit_price_range": { "min": 30, "max": 55 },
+    "source": "用户口述：成本尽可能低；参考同类开源方案估算"
+  },
+  "certification": {
+    "marks": ["none"],
+    "emc_floor": "无强制认证；电源入口 TVS/保险、CAN ESD、电机线 ESD 预留",
+    "source": "用户口述：创客/机器人验证板，无认证要求"
+  },
+  "process_capability": {
+    "min_package": "0603",
+    "bga_capable": false,
+    "min_pitch_mm": 0.5,
+    "min_hole_mm": 0.3,
+    "hand_solder": false,
+    "source": "TMC2209 QFN28 需钢网/热风，其余 0603 及以上；参考硬创社步进电机控制器"
+  },
+  "board_outline": {
+    "source": "manual",
+    "width_mm": 42,
+    "height_mm": 42,
+    "mounting_holes": [
+      { "count": 4, "diameter_mm": 3.2, "positions_mm": [[5.5, 5.5], [36.5, 5.5], [36.5, 36.5], [5.5, 36.5]], "note": "四角 M3 安装孔，孔距 31×31mm，兼容 42 步进电机背面安装孔；坐标原点=板左下角，单位 mm" }
+    ],
+    "height_limit": { "enabled": true, "max_height_mm": 15, "regions": ["全板"] },
+    "connectors": [
+      { "ref": "J_PWR", "edge": "left", "offset_mm": 10, "align_shell_opening": false },
+      { "ref": "J_MOTOR", "edge": "right", "offset_mm": 10, "align_shell_opening": false },
+      { "ref": "J_CAN1/J_CAN2", "edge": "top", "offset_mm": 8, "align_shell_opening": false },
+      { "ref": "J_UART/J_SWD", "edge": "bottom", "offset_mm": 8, "align_shell_opening": false }
+    ],
+    "board_spec": {
+      "thickness_mm": 1.6,
+      "layers": 2,
+      "source": "首版两层板优先（参考硬创社 45×35mm 同类方案）；若功率/信号干扰大再升四层"
+    }
+  },
+  "power_tree": {
+    "rails": [
+      { "rail": "VIN", "voltage": 24, "from": "DC 9-28V 电源输入", "max_current_ma": 3000, "consumers": ["TMC2209 VS", "5V 降压"], "source": "用户口述 24V 供电 + 参考硬创社 9-24V 方案" },
+      { "rail": "5V", "voltage": 5, "from": "MP1584EN/LM2596S-5.0 降压", "topology": "DCDC-buck", "max_current_ma": 1500, "consumers": ["OLED", "CAN 收发器", "限位光耦", "按键上拉"], "source": "参考硬创社步进电机控制器 5V 电源与官方典型电路" },
+      { "rail": "3V3", "voltage": 3.3, "from": "AMS1117-3.3 LDO", "topology": "LDO", "max_current_ma": 500, "consumers": ["STM32F103", "TMC2209 VCC_IO", "OLED 逻辑"], "source": "STM32F103 与 TMC2209 逻辑供电要求" }
+    ]
+  },
+  "interface_levels": {
+    "interfaces": [
+      { "name": "UART TTL（J_UART）", "level_v": 3.3, "mcu_level_v": 3.3, "level_shift_required": false, "source": "STM32F103 USART1 3.3V TTL；串 1k 保护电阻" },
+      { "name": "CAN×2（J_CAN1/J_CAN2 手拉手）", "level_v": 3.3, "mcu_level_v": 3.3, "level_shift_required": false, "source": "SN65HVD230 3.3V CAN 收发器；CAN_H/CAN_L 差分，120Ω 跳线可选" },
+      { "name": "TMC2209 UART 配置", "level_v": 3.3, "mcu_level_v": 3.3, "level_shift_required": false, "source": "TMC2209 datasheet：VCC_IO=3.3V，PDN_UART 单线经 1k 接 MCU" },
+      { "name": "OLED SSD1306 I2C", "level_v": 3.3, "mcu_level_v": 3.3, "level_shift_required": false, "source": "SSD1306 模块 4 针 I2C，3.3V 逻辑，4.7k 上拉" },
+      { "name": "限位/原点输入×2", "level_v": 5, "mcu_level_v": 3.3, "level_shift_required": true, "shift_device": "PC817 光耦隔离", "source": "参考硬创社步进电机控制器 5V 信号输入；PC817 隔离后接 3.3V GPIO" }
+    ]
+  }
+}

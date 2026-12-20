@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "42 步进电机驱动控制板（UART + CAN×2 + OLED）",
+    "date": "2026-12-20",
+    "version": "V1（方案设计）",
+    "requirement_card": "examples/42-stepper-ctrl.requirement-card.json",
+    "source": "用户需求 + knowledge/modules.json + knowledge/references.json"
+  },
+  "candidates": [
+    {
+      "id": "power-buck-24v-5v-3v3",
+      "area": "power",
+      "title": "24V 输入 → MP1584EN 降压 5V → AMS1117-3.3",
+      "summary": "9-28V 输入经 2A 自恢复保险、SMBJ28A TVS、防反接后，MP1584EN 降压到 5V（给 OLED/CAN/光耦），再用 AMS1117-3.3 给 MCU/TMC2209 逻辑供电。",
+      "pros": ["效率高、发热小，适合 24V 直接输入", "器件便宜且立创基础库常见", "参考硬创社同类方案验证过"],
+      "cons": ["比纯 LDO 多电感与二极管，布局面积略大", "Buck 开关噪声需远离 CAN/UART 与晶振"],
+      "estimated_cost": { "min": 3.0, "max": 6.0, "currency": "CNY", "source": "示例估算，待对接立创商城核价" },
+      "key_parts": [
+        { "supplier_part": "C14259", "value": "AMS1117-3.3", "note": "U3 3.3V LDO", "source": "立创商城常见料号（待核实）" },
+        { "supplier_part": "C113974", "value": "SMBJ28A", "note": "D1 输入 TVS", "source": "立创商城常见料号（待核实）" }
+      ],
+      "status": "selected",
+      "source": "knowledge/modules.json#power-24v-buck-5v-ldo-3v3 + 硬创社步进电机控制器"
+    },
+    {
+      "id": "power-linear-24v-5v",
+      "area": "power",
+      "title": "24V 线性降压 5V（7805/LDO）",
+      "summary": "用线性稳压从 24V 直接降到 5V，电路最简单。",
+      "pros": ["外围最少、成本最低", "无开关噪声"],
+      "cons": ["24V→5V 压差 19V，1A 时发热约 19W，不可接受", "需要大散热片，体积大"],
+      "estimated_cost": { "min": 1.0, "max": 3.0, "currency": "CNY", "source": "示例估算" },
+      "key_parts": [
+        { "supplier_part": "C6186", "value": "L7805", "note": "线性稳压 5V", "source": "立创商城常见料号（待核实）" }
+      ],
+      "status": "rejected",
+      "source": "热设计常识：24V 输入不适合线性降压到 5V"
+    },
+    {
+      "id": "mcu-stm32f103c8t6",
+      "area": "mcu",
+      "title": "STM32F103C8T6（LQFP48，72MHz）",
+      "summary": "Cortex-M3 72MHz，CAN/多路 UART/I2C/SPI 齐全，LQFP48 易焊，资料与开源例程最多；参考硬创社方案同款。",
+      "pros": ["参考项目直接复用固件框架", "LQFP48 手工/热风都好处理", "价格低、供货稳"],
+      "cons": ["无 FPU，做闭环 FOC 算力偏紧（首版开环够用）", "内存 64KB Flash/20KB RAM 有限"],
+      "estimated_cost": { "min": 6.0, "max": 10.0, "currency": "CNY", "source": "示例估算，待对接立创商城核价" },
+      "key_parts": [
+        { "supplier_part": "C8734", "value": "STM32F103C8T6", "note": "U1 主控", "source": "立创商城常见料号（待核实）" }
+      ],
+      "status": "selected",
+      "source": "knowledge/modules.json#mcu-stm32f103c8t6 + 硬创社步进电机控制器"
+    },
+    {
+      "id": "mcu-stm32g431",
+      "area": "mcu",
+      "title": "STM32G431CBT6（Cortex-M4F，170MHz）",
+      "summary": "带 FPU 与高级定时器/运放，适合后续升级 FOC 闭环。",
+      "pros": ["算力强，可直接升级 FOC", "外设更适合电机控制"],
+      "cons": ["价格略高、开源参考例程少", "首版开环用不满其性能"],
+      "estimated_cost": { "min": 10.0, "max": 18.0, "currency": "CNY", "source": "示例估算，待对接立创商城核价" },
+      "key_parts": [
+        { "supplier_part": "C529329", "value": "STM32G431CBT6", "note": "U1 主控（升级选项）", "source": "立创商城常见料号（待核实）" }
+      ],
+      "status": "rejected",
+      "source": "首版成本优先 + 参考项目为 STM32F103，保留 P2 闭环升级"
+    },
+    {
+      "id": "driver-tmc2209-uart",
+      "area": "driver",
+      "title": "TMC2209（UART 配置，2A RMS，1/256 细分）",
+      "summary": "两相步进驱动，UART 配置电流/细分/衰减，支持 StallGuard 堵转检测与静音驱动；参考硬创社与立创开源 TMC2209 两层板。",
+      "pros": ["静音、细分高、UART 可调电流", "开源参考多，驱动电路成熟", "支持 StallGuard 省去部分限位"],
+      "cons": ["QFN28 需钢网/热风，不可纯手焊", "大电流时需散热过孔/散热片"],
+      "estimated_cost": { "min": 7.0, "max": 12.0, "currency": "CNY", "source": "示例估算，待对接立创商城核价" },
+      "key_parts": [
+        { "supplier_part": "C465949", "value": "TMC2209-LA", "note": "U2 步进驱动 QFN28", "source": "立创商城料号（立创商城 TMC2209 文章）" }
+      ],
+      "status": "selected",
+      "source": "knowledge/modules.json#driver-tmc2209 + ref-tmc2209-2layer"
+    },
+    {
+      "id": "driver-drv8825",
+      "area": "driver",
+      "title": "DRV8825 模块/芯片（1/32 细分）",
+      "summary": "常见 3D 打印机步进驱动，细分靠拨码/引脚，不支持 UART 调流。",
+      "pros": ["便宜、模块易换", "电路简单"],
+      "cons": ["不支持 UART 配置电流/细分", "细分与静音不如 TMC2209", "无堵转检测"],
+      "estimated_cost": { "min": 3.0, "max": 6.0, "currency": "CNY", "source": "示例估算" },
+      "key_parts": [
+        { "supplier_part": "C100084", "value": "DRV8825", "note": "备选驱动", "source": "立创商城常见料号（待核实）" }
+      ],
+      "status": "rejected",
+      "source": "需求明确要 UART 控制，DRV8825 不满足"
+    },
+    {
+      "id": "comm-can2-uart",
+      "area": "comm",
+      "title": "CAN×2 手拉手 + UART TTL + 120Ω 跳线",
+      "summary": "SN65HVD230 收发器 + 2 个并联 2P CAN 接口（手拉手串接多台电机）+ 120Ω 终端电阻跳线；另留 4 针 3.3V UART TTL 接口。",
+      "pros": ["满足双 CAN 接口手拉手串接需求", "UART 便于调试/配置", "参考硬创社 CAN 500kbps 方案"],
+      "cons": ["单收发器双接口需要明确终端电阻位置", "CAN 与 UART 布线需避开功率区"],
+      "estimated_cost": { "min": 4.0, "max": 8.0, "currency": "CNY", "source": "示例估算，待对接立创商城核价" },
+      "key_parts": [
+        { "supplier_part": "C12091", "value": "SN65HVD230", "note": "U4 CAN 收发器", "source": "立创商城常见料号（待核实）" }
+      ],
+      "status": "selected",
+      "source": "knowledge/modules.json#comm-can-2port + comm-uart-ttl + 用户口述双 CAN 接口"
+    },
+    {
+      "id": "comm-can1-rs485",
+      "area": "comm",
+      "title": "单 CAN + RS485（参考硬创社原版）",
+      "summary": "保留参考项目的 CAN + RS485 组合，只有一个 CAN 接口。",
+      "pros": ["完全照搬参考项目通信电路"],
+      "cons": ["不满足双 CAN 接口手拉手串接需求", "RS485 本项目暂时用不到"],
+      "estimated_cost": { "min": 3.0, "max": 6.0, "currency": "CNY", "source": "示例估算" },
+      "key_parts": [
+        { "supplier_part": "C12091", "value": "SN65HVD230", "note": "CAN 收发器", "source": "立创商城常见料号（待核实）" }
+      ],
+      "status": "rejected",
+      "source": "用户明确要两个 CAN 接口用于电机串联"
+    },
+    {
+      "id": "display-oled096-i2c-keys",
+      "area": "display",
+      "title": "0.96 寸 OLED（I2C）+ 3 按键",
+      "summary": "SSD1306 0.96 寸 OLED 居中放置，4 针 I2C 排母，配 3 个轻触按键做本地菜单；显示状态/速度/电流/电压/故障。",
+      "pros": ["满足 OLED 居中显示需求", "I2C 只占 2 根线，模块便宜", "按键调参不依赖上位机"],
+      "cons": ["OLED 模块占正面面积，需外壳开窗", "I2C 走线需远离功率区"],
+      "estimated_cost": { "min": 8.0, "max": 13.0, "currency": "CNY", "source": "示例估算，待对接立创商城核价" },
+      "key_parts": [
+        { "supplier_part": "C5248080", "value": "0.96寸 OLED SSD1306 I2C 4P", "note": "显示屏模块", "source": "立创商城常见料号（待核实）" }
+      ],
+      "status": "selected",
+      "source": "knowledge/modules.json#display-oled-096-i2c + ui-keys + 用户口述 OLED 居中"
+    },
+    {
+      "id": "display-none",
+      "area": "display",
+      "title": "无显示屏（仅指示灯）",
+      "summary": "去掉 OLED 与按键，只留电源/状态 LED，靠 UART/CAN 查看状态。",
+      "pros": ["成本最低、面积最小"],
+      "cons": ["不满足 OLED 显示需求", "现场调试不便"],
+      "estimated_cost": { "min": 0.5, "max": 1.5, "currency": "CNY", "source": "示例估算" },
+      "key_parts": [
+        { "supplier_part": "C2286", "value": "LED 0603", "note": "状态灯", "source": "立创商城常见料号（待核实）" }
+      ],
+      "status": "rejected",
+      "source": "用户明确要 0.96 寸 OLED"
+    },
+    {
+      "id": "io-limit-optocoupler",
+      "area": "io",
+      "title": "2 路限位/原点光耦隔离输入",
+      "summary": "2 路 PC817 光耦隔离输入，兼容 5-24V，低电平有效；配合固件做正反限位与回零。",
+      "pros": ["参考硬创社原版，抗干扰", "保留回零/限位能力"],
+      "cons": ["增加少量成本与板面积"],
+      "estimated_cost": { "min": 2.0, "max": 4.0, "currency": "CNY", "source": "示例估算" },
+      "key_parts": [
+        { "supplier_part": "C24254", "value": "PC817C", "note": "光耦×2", "source": "立创商城常见料号（待核实）" }
+      ],
+      "status": "selected",
+      "source": "knowledge/modules.json#io-protect-limit-optocoupler + 参考硬创社原版"
+    },
+    {
+      "id": "io-none",
+      "area": "io",
+      "title": "不接限位/原点输入",
+      "summary": "仅靠 CAN/UART 控制，不做本地限位输入。",
+      "pros": ["最简、省成本"],
+      "cons": ["无法做回零与硬限位保护"],
+      "estimated_cost": { "min": 0.0, "max": 0.0, "currency": "CNY", "source": "无新增物料" },
+      "key_parts": [
+        { "supplier_part": "C24254", "value": "PC817C", "note": "本方案不使用（占位说明）", "source": "方案对比占位" }
+      ],
+      "status": "rejected",
+      "source": "机器人关节场景需要限位/回零保护"
+    }
+  ],
+  "selection": [
+    { "area": "power", "selected_id": "power-buck-24v-5v-3v3", "reason": "24V 输入线性降压发热不可接受；Buck+3.3V LDO 效率高且成本低，参考硬创社方案成熟。", "source": "knowledge/modules.json#power-24v-buck-5v-ldo-3v3" },
+    { "area": "mcu", "selected_id": "mcu-stm32f103c8t6", "reason": "首版成本优先且可直接复用参考项目固件；G431 留作 P2 闭环升级。", "source": "knowledge/references.json#ref-stepper-ctrl-stm32f103-tmc2209" },
+    { "area": "driver", "selected_id": "driver-tmc2209-uart", "reason": "满足 UART 配置电流/细分与静音要求，参考设计多；DRV8825 不支持 UART。", "source": "knowledge/modules.json#driver-tmc2209" },
+    { "area": "comm", "selected_id": "comm-can2-uart", "reason": "用户明确要两个 CAN 接口手拉手串接电机，同时保留 UART TTL；RS485 暂不需要。", "source": "用户口述 + knowledge/modules.json#comm-can-2port" },
+    { "area": "display", "selected_id": "display-oled096-i2c-keys", "reason": "用户明确要 0.96 寸 OLED 居中显示；I2C 模块+按键成本低、调试方便。", "source": "用户口述 + knowledge/modules.json#display-oled-096-i2c" },
+    { "area": "io", "selected_id": "io-limit-optocoupler", "reason": "机器人/多电机场景需要限位与回零，光耦隔离抗干扰；成本仅增加几元。", "source": "knowledge/modules.json#io-protect-limit-optocoupler" }
+  ],
+  "notes": "首版开环 TMC2209 方案；磁编码器 FOC 闭环列为 P2 升级（需 STM32G431 + 电流采样 + 编码器 + FOC 固件）。"
+}

@@ -38,6 +38,7 @@
 - [x] **PCB 打磨 v8**（2026-12-19）：固化 [PCB走线规范](docs/PCB走线规范.md)（焊盘从长轴端部出线、45° 转折，禁止中心斜出）；U1 区域按用户修正的端部出线走线重新规划，重生成泪滴/拐角填充并重建铺铜 → **DRC 0 违规，ERROR=0**
 - [x] **easyeda-agent v1.27.0 集成**（2026-12-19）：CLI/daemon + Skill 已装；连接器 `.eext` 待 GUI 导入；方案见 `docs/easyeda-agent-集成方案.md`
 - [x] **一键许愿流程 MVP**（2026-12-20）：`schemas/wish_pipeline.mjs` 后端编排（需求卡→方案候选→选型/BOM→强制卡点→原理图/PCB 校验→制造文件导出，人工卡点逐步确认）；`server.js` 新增 `/api/wish/*`；驾驶舱新增「一键许愿」面板；`export_manufacture.mjs` 走官方 API 导出 Gerber/BOM/坐标；CLI `--auto` 实测 6 工位全通过（含真实 EDA 只读校验与导出）
+- [x] **知识库 + 42 步进驱动板方案**（2026-12-20）：`knowledge/modules.json`（9 张模块卡）+ `knowledge/references.json`（硬创社 STM32F103+TMC2209+CAN/485 开源项目、立创 TMC2209 两层板、张大头 Emm42_V5.0 产品参考）；`schemas/knowledge_base.mjs` 检索；许愿流水线新增工位 0「调研/模块匹配」；新增 42 步进驱动控制板模板（42×42mm、24V、双 CAN 手拉手、UART、0.96 OLED、BOM 33 行 ¥29.66~54.17），实测自动跑通至工位 5（待建 EDA 工程，不假绿）
 - [ ] T6 模块库闭环（block schema + 首批 5 个模块）
 - [ ] 多模型厂商实测记录（≥1 家，挑战多家兼容性加分）
 - [ ] 演示视频
