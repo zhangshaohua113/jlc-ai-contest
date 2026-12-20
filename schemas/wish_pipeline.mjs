@@ -95,7 +95,9 @@ function parseWish(wishText, template) {
   const w = String(wishText || '');
   const overrides = {};
   const notes = [];
-  const mBudget = w.match(/(?:成本|预算|价格|BOM)[^0-9]{0,8}(?:≤|<=|不超过|低于|控制在|在)?\s*(\d+(?:\.\d+)?)/i) || w.match(/(?:≤|<=|不超过)\s*(\d+(?:\.\d+)?)\s*(?:元|块|RMB|CNY)/i);
+  // 成本：必须带货币单位，避免把「成本尽量低…1 路」里的杂数字当成预算
+  const mBudget = w.match(/(?:成本|预算|价格|BOM)[^。；;\n]{0,24}?(?:≤|<=|不超过|低于|控制在|目标)?\s*[¥￥]?\s*(\d+(?:\.\d+)?)\s*(?:元|块|RMB|CNY)/i)
+    || w.match(/(?:≤|<=|不超过|低于)\s*[¥￥]?\s*(\d+(?:\.\d+)?)\s*(?:元|块|RMB|CNY)/i);
   if (mBudget) {
     const v = Number(mBudget[1]);
     if (Number.isFinite(v) && v > 0 && v <= 10000) { overrides.bom_ceiling = v; notes.push(`成本上限取 ¥${v}（来自需求文本）`); }
@@ -105,7 +107,12 @@ function parseWish(wishText, template) {
     const a = Number(mSize[1]), b = Number(mSize[2]);
     if (a >= 10 && a <= 300 && b >= 10 && b <= 300) { overrides.width_mm = a; overrides.height_mm = b; notes.push(`板框取 ${a}×${b}mm（来自需求文本）`); }
   }
-  if (/手焊/.test(w)) { overrides.hand_solder = true; notes.push('要求可手焊'); }
+  // 手焊：区分「要求手焊」与「不强制手焊 / 允许 SMT」
+  const noHand = /(?:不强制|不要求|无需|不需要|不必|非|不)[^。；;\n]{0,8}手焊|可\s*SMT|允许\s*SMT|SMT\s*(?:贴片|工艺)/i.test(w);
+  if (/手焊/.test(w)) {
+    if (noHand) { overrides.hand_solder = false; notes.push('不强制手焊（允许 SMT）'); }
+    else { overrides.hand_solder = true; notes.push('要求可手焊'); }
+  }
   if (/0603/.test(w)) { overrides.min_package = '0603'; notes.push('封装下限 0603'); }
   else if (/0805/.test(w)) { overrides.min_package = '0805'; notes.push('封装下限 0805'); }
   else if (/0402/.test(w)) { overrides.min_package = '0402'; notes.push('封装下限 0402'); }
@@ -178,7 +185,7 @@ function stageRequirement(state, stage) {
   card.board_outline = card.board_outline || {};
   if (ov.width_mm !== undefined) { card.board_outline.width_mm = ov.width_mm; card.board_outline.height_mm = ov.height_mm; card.board_outline.source = 'manual'; }
   card.process_capability = card.process_capability || {};
-  if (ov.hand_solder !== undefined) card.process_capability.hand_solder = true;
+  if (ov.hand_solder !== undefined) card.process_capability.hand_solder = ov.hand_solder;
   if (ov.min_package !== undefined) card.process_capability.min_package = ov.min_package;
   if (ov.certification_none) card.certification = { ...(card.certification || {}), marks: ['none'] };
   delete card.forced_gates;
