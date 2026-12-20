@@ -20,7 +20,7 @@ const TEMPLATES = [
     id: '555-breath-led',
     name: '555 呼吸灯板',
     desc: 'Type-C 取电 + TP4056 锂电充电 + NE555 呼吸灯（26×30mm 圆角板 + 4×M3 安装孔，全基础库可手焊）',
-    keywords: ['555', '呼吸灯', 'ne555', '呼吸'],
+    keywords: ['555', '呼吸灯', 'ne555', '呼吸', 'type-c', 'tp4056', '灯'],
     edaProject: '555呼吸灯板-练习',
     example: {
       card: 'schemas/examples/555-breath-led.requirement-card.json',
@@ -32,7 +32,7 @@ const TEMPLATES = [
     id: '42-stepper-ctrl',
     name: '42 步进电机驱动控制板',
     desc: '24V 供电 + TMC2209 驱动 42 步进 + STM32F103 主控 + 双 CAN 手拉手 + UART + 0.96 寸 OLED（42×42mm，参考成熟开源方案）',
-    keywords: ['步进', '电机', '42步进', 'tmc2209', 'foc', 'can', 'oled', '驱动板'],
+    keywords: ['步进', '步进电机', '电机', '电机驱动', '42步进', 'tmc2209', 'foc', 'can', 'uart', 'oled', '驱动板', '控制板', 'stm32'],
     edaProject: null,
     boostModules: ['mcu-stm32f103c8t6', 'driver-tmc2209', 'power-24v-buck-5v-ldo-3v3', 'comm-can-2port', 'comm-uart-ttl', 'display-oled-096-i2c', 'io-protect-limit-optocoupler', 'protect-esd-tvs-fuse', 'structure-42-board'],
     boostRefs: ['ref-stepper-ctrl-stm32f103-tmc2209', 'ref-tmc2209-2layer', 'ref-zhangdatou-emm42-v5'],
@@ -49,16 +49,19 @@ export function listTemplates() {
 }
 
 function pickTemplate(wishText, templateId) {
-  if (templateId) {
+  if (templateId && templateId !== 'auto') {
     const t = TEMPLATES.find((x) => x.id === templateId);
     if (!t) throw new Error(`未知模板：${templateId}`);
     return { template: t, matched: '指定模板' };
   }
+  // 自动匹配：按关键词命中数量打分，命中最多者胜出（无需用户手选）
   const lower = String(wishText || '').toLowerCase();
+  let best = null, bestHits = [];
   for (const t of TEMPLATES) {
-    const hit = t.keywords.find((k) => lower.includes(k.toLowerCase()));
-    if (hit) return { template: t, matched: `关键词「${hit}」` };
+    const hits = t.keywords.filter((k) => lower.includes(k.toLowerCase()));
+    if (hits.length > bestHits.length) { best = t; bestHits = hits; }
   }
+  if (best) return { template: best, matched: `自动匹配关键词「${bestHits.slice(0, 5).join('、')}」` };
   return { template: TEMPLATES[0], matched: '未命中关键词，回退到默认模板' };
 }
 
@@ -281,14 +284,28 @@ function stageGates(state, stage) {
   stage.logs = [`gates.mjs 退出码 ${r.status}`, `gates=${JSON.stringify(gates)}`];
 }
 
+function probeEda() {
+  try {
+    const r = spawnSync('lceda-pro session list 2>&1', { encoding: 'utf8', timeout: 15000, shell: true });
+    const j = parseJsonOut(r.stdout || '');
+    const alive = ((j && j.value) || []).filter((s) => s.status === 'alive');
+    return { ok: alive.length > 0, title: alive.length ? alive[alive.length - 1].title : '' };
+  } catch (e) {
+    return { ok: false, error: String(e && e.message ? e.message : e) };
+  }
+}
+
 function stageEdaCheck(state, stage) {
   const tpl = TEMPLATES.find((x) => x.id === state.templateId) || TEMPLATES[0];
   if (!tpl.edaProject) {
+    // 新板尚未在 EDA 建工程：不卡死流程，自动跳过并明确标「未实测」，继续导出方案包
+    const eda = probeEda();
     stage.ok = null;
-    stage.status = 'blocked';
-    stage.summary = '新项目尚未在嘉立创EDA 建立工程：待原理图/PCB 生成后再做实测校验（不拿旧板假绿）';
-    stage.output = { text: `模板 ${tpl.id} 没有对应的 EDA 工程（edaProject=null）。\n下一步：按知识库模块卡在 EDA 建工程并生成原理图/PCB，再运行 pcb_check。` };
-    stage.logs = ['无 EDA 工程，跳过实测校验'];
+    stage.status = 'skipped';
+    stage.summary = `未实测：${tpl.name} 尚未在 EDA 建工程，已自动跳过本工位并继续导出方案包（不假绿）`
+      + (eda.ok ? `；EDA 已连接（当前打开：${eda.title || '未知项目'}）` : '；EDA 未连接');
+    stage.output = { skipped: true, reason: 'no_eda_project', eda };
+    stage.logs = ['无 EDA 工程，自动跳过实测校验（标记未实测）'];
     stage.artifacts = [];
     return;
   }
@@ -321,12 +338,49 @@ function stageEdaCheck(state, stage) {
 function stageExport(state, stage) {
   const tpl = TEMPLATES.find((x) => x.id === state.templateId) || TEMPLATES[0];
   if (!tpl.edaProject) {
-    stage.ok = null;
-    stage.status = 'blocked';
-    stage.summary = '尚未在 EDA 建立工程，暂无 Gerber/BOM/坐标可导出（可人工确认豁免以完成方案阶段）';
-    stage.output = { text: `模板 ${tpl.id} 没有对应的 EDA 工程。\n下一步：原理图/PCB 落地后运行 eda-bridge/scripts/export_manufacture.mjs 导出制造文件。` };
-    stage.logs = ['无 EDA 工程，跳过制造文件导出'];
-    stage.artifacts = [];
+    // 尚未建 EDA 工程：导出「方案包」（需求卡/方案/BOM/说明），明确标注不含 Gerber
+    const dir = runDir(state.id);
+    const outDir = join(dir, 'out');
+    mkdirSync(outDir, { recursive: true });
+    const files = [];
+    for (const name of ['requirement-card.json', 'solution-candidates.json', 'bom.json']) {
+      const src = join(dir, name);
+      if (existsSync(src)) {
+        const dst = join(outDir, name);
+        copyFileSync(src, dst);
+        files.push({ name, size: readFileSync(dst).length });
+      }
+    }
+    const cardPath = join(dir, 'requirement-card.json');
+    const card = existsSync(cardPath) ? JSON.parse(readFileSync(cardPath, 'utf8')) : {};
+    const md = [
+      `# 一键许愿方案包：${card.project?.name || tpl.name}`,
+      '',
+      `- 许愿单：${state.id}`,
+      `- 需求原文：${state.wishText}`,
+      `- 自动匹配：${state.templateName}（${state.matchedBy}）`,
+      `- 成本上限：¥${card.target_cost?.bom_ceiling ?? '—'}`,
+      `- 板框：${card.board_outline?.width_mm ?? '—'} × ${card.board_outline?.height_mm ?? '—'} mm，${card.board_outline?.board_spec?.layers ?? '—'} 层`,
+      '',
+      '## 产物说明',
+      '- `requirement-card.json`：需求卡（含叠层、电源树、接口、卡点回写）',
+      '- `solution-candidates.json`：方案候选与选中理由（7 方向）',
+      '- `bom.json`：选型 BOM 与成本估算',
+      '- **未包含 Gerber/BOM/坐标**：本板尚未在嘉立创 EDA 建工程，校验工位已标「跳过（未实测）」。',
+      '',
+      '## 下一步',
+      '按 `knowledge/modules.json` 模块卡与参考项目，在 EDA 新建工程并生成原理图/PCB，跑 DRC/DFM 后再导出制造文件。',
+      '',
+    ].join('\n');
+    const mdPath = join(outDir, '方案包说明.md');
+    writeFileSync(mdPath, md, 'utf8');
+    files.push({ name: '方案包说明.md', size: Buffer.byteLength(md, 'utf8') });
+    stage.ok = true;
+    stage.status = 'passed';
+    stage.summary = `方案包已导出：${files.map((f) => `${f.name} ${(f.size / 1024).toFixed(1)}KB`).join(' · ')}（⚠ 未含 Gerber：待 EDA 建工程后补导出）`;
+    stage.output = { files, outDir, plan_only: true };
+    stage.artifacts = files.map((f) => 'out/' + f.name);
+    stage.logs = ['无 EDA 工程：导出方案包（不含 Gerber）'];
     return;
   }
   const dir = runDir(state.id);
@@ -384,7 +438,7 @@ function runStage(state, id) {
   if (stage.status === 'awaiting_review') state.status = 'awaiting_review';
   else if (stage.status === 'failed') state.status = 'failed';
   else if (stage.status === 'blocked') state.status = 'blocked';
-  else if (stage.status === 'passed') state.status = 'running';
+  else if (stage.status === 'passed' || stage.status === 'skipped') state.status = 'running';
   saveState(state);
   return stage;
 }
@@ -402,6 +456,7 @@ function advance(state, fromId) {
       }
       break; // 向导模式 or 异常介入：停下等人
     }
+    if (st.status === 'skipped') { next++; continue; }
     if (st.status === 'passed' && st.mode === 'auto') { next++; continue; }
     break; // failed / blocked：停下
   }

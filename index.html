@@ -33,6 +33,8 @@
   .side-step .dot{width:18px;height:18px;border-radius:50%;border:1.5px solid #c3c8d2;display:inline-flex;align-items:center;justify-content:center;font-size:10px;flex:0 0 18px;color:var(--muted);background:#fff}
   .side-step.passed .dot{background:var(--teal);border-color:var(--teal);color:#fff}
   .side-step.awaiting_review .dot{border-color:var(--amber);color:var(--amber);background:var(--amber-bg)}
+  .side-step.skipped .dot{border-color:var(--amber);color:var(--amber);background:var(--amber-bg)}
+  .side-step.skipped .sst{color:var(--amber)}
   .side-step.failed .dot,.side-step.blocked .dot,.side-step.rejected .dot{border-color:var(--red);color:var(--red);background:#fdecea}
   .side-step .sst{font-size:10px;margin-left:auto;color:var(--muted);white-space:nowrap}
   .side-step.awaiting_review .sst{color:var(--amber)}
@@ -111,7 +113,7 @@
   .wish-stage details{margin-top:10px}
   .wish-stage details summary{cursor:pointer;font-size:12px;color:var(--blue)}
   .ws-tag{font-size:11px;padding:1px 8px;border-radius:10px;background:#eee;color:#666;white-space:nowrap}
-  .ws-tag.awaiting_review{background:var(--amber-bg);color:var(--amber)}
+  .ws-tag.awaiting_review,.ws-tag.skipped{background:var(--amber-bg);color:var(--amber)}
   .ws-tag.passed{background:var(--teal-bg);color:var(--teal)}
   .ws-tag.running{background:var(--blue-bg);color:var(--blue)}
   .ws-tag.failed,.ws-tag.rejected,.ws-tag.blocked{background:#fdecea;color:var(--red)}
@@ -162,12 +164,12 @@
     <!-- ===== 一键许愿（向导分页） ===== -->
     <section id="page-wish" class="page active">
       <div id="wishSetup">
-        <h2>一键许愿 <span class="tag tag-ai">规则模板 MVP</span></h2>
+        <h2>一键许愿 <span class="tag tag-ai">知识库 + 自动匹配</span></h2>
         <div class="calc">
           <h3>第 1 步 · 提需求：一句话说清你要什么板子</h3>
           <textarea id="wishText" class="wish-input" placeholder="例：Type-C 取电 + 锂电充电 + 555 呼吸灯，26×30mm 圆角小板，四角 M3 安装孔，成本 ≤15 元，无认证要求，全基础库可手焊">Type-C 取电 + 锂电充电 + 555 呼吸灯，26×30mm 圆角小板，四角 M3 安装孔，成本 ≤15 元，无认证要求，全基础库可手焊</textarea>
           <div class="f" style="margin-top:10px">
-            模板 <select id="wishTpl"><option value="">自动识别</option></select>
+            <span style="font-size:12px;color:var(--muted)">自动匹配方案库（按需求内容判断，无需手选）</span>
             模式 <select id="wishMode">
               <option value="auto" selected>全自动（默认 · 异常才停）</option>
               <option value="wizard">向导模式（每步人工确认）</option>
@@ -176,7 +178,7 @@
             <button class="btn btn-primary" id="wishStartBtn" onclick="startWish()">开始许愿 →</button>
             <span id="wishMsg" style="font-size:12px;color:var(--muted)"></span>
           </div>
-          <div class="tip"><b>全自动</b>：提需求后 AI 自动审批各工位一路跑到制造文件，只在「需求未命中模板 / 成本接近预算 / DRC 不通过 / EDA 未连接 / 导出失败」等异常时停下等你确认。<b>向导模式</b>：每个工位都停下来人工确认。EDA 未连接时诚实标「阻塞」，不假绿。</div>
+          <div class="tip"><b>全自动</b>：提需求后自动匹配方案库并审批各工位一路跑到方案包/制造文件，只在「需求未命中 / 成本接近预算 / BOM 或 DRC 不通过 / 导出失败」等异常时停下等你确认。EDA 里还没建工程的新板子，校验工位会标「跳过（未实测）」并继续导出方案包，不假绿；待 EDA 工程建立后再补实测。<b>向导模式</b>：每个工位都停下来人工确认。</div>
         </div>
       </div>
 
@@ -541,20 +543,14 @@ function scrollToStation(id){var el=document.getElementById("station"+id);if(el)
 var LS_WISH_RUN="hw_pipeline_wish_run";
 var wishRun=null;
 var wishViewStage=1;
-var WISH_STATUS={pending:"待执行",running:"执行中",awaiting_review:"待人工确认",passed:"通过",failed:"未通过",blocked:"阻塞",rejected:"已驳回"};
+var WISH_STATUS={pending:"待执行",running:"执行中",awaiting_review:"待人工确认",passed:"通过",skipped:"跳过（未实测）",failed:"未通过",blocked:"阻塞",rejected:"已驳回"};
 var WISH_STEP_LABEL={0:"调研 / 模块匹配",1:"需求卡",2:"方案候选",3:"选型 / BOM",4:"强制卡点",5:"原理图 / PCB 校验",6:"制造文件导出"};
 function wishMsg(t){var el=document.getElementById("wishMsg");if(el)el.textContent=t||"";}
 function api(method,url,body){
   return fetch(url,{method:method,headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined})
     .then(function(r){return r.json().then(function(j){if(!r.ok||j.ok===false)throw new Error(j.error||("HTTP "+r.status));return j;});});
 }
-function loadWishTemplates(){
-  return api("GET","/api/wish/templates").then(function(j){
-    var sel=document.getElementById("wishTpl"),h='<option value="">自动识别</option>';
-    (j.templates||[]).forEach(function(t){h+='<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>';});
-    sel.innerHTML=h;
-  }).catch(function(e){wishMsg("模板加载失败："+e.message);});
-}
+function loadWishTemplates(){ return Promise.resolve(); }
 function loadWishRuns(){
   return api("GET","/api/wish/runs").then(function(j){
     var arr=j.runs||[],el=document.getElementById("wishRunsList");
@@ -582,16 +578,14 @@ var WISH_SAMPLES={
   "42-stepper-ctrl":"做一款 42 步进电机驱动控制板：24V 供电，TMC2209 驱动 42 两相步进电机（常规 1.5A 持续），STM32F103 主控；两个 CAN 接口手拉手串接多台电机，另带 UART TTL 接口；板子中间放 0.96 寸 I2C OLED 屏 + 3 个按键；2 路限位/回零输入；PCB 约 42×42mm，四角 M3 安装孔孔距 31×31mm；四层板：L1 顶层信号、L2 完整 GND 地平面不分割、L3 电源走线层（可走信号、不做分割电源平面）、L4 底层信号，全程 GND 铺铜+缝合过孔；成本尽量低，无认证要求，无强制手焊要求"
 };
 function fillWishSample(){
-  var tpl=document.getElementById("wishTpl").value;
-  var text=WISH_SAMPLES[tpl]||WISH_SAMPLES["42-stepper-ctrl"];
-  document.getElementById("wishText").value=text;
-  wishMsg("已填入示例需求，可直接点「开始许愿 →」");
+  document.getElementById("wishText").value=WISH_SAMPLES["42-stepper-ctrl"];
+  wishMsg("已填入 42 步进驱动板示例需求，可直接点「开始许愿 →」");
 }
 function startWish(){
   var txt=(document.getElementById("wishText").value||"").trim();
   if(!txt){alert("先写下你的许愿需求");return;}
   var btn=document.getElementById("wishStartBtn");btn.disabled=true;wishMsg("正在启动流水线…");
-  api("POST","/api/wish/start",{wishText:txt,templateId:document.getElementById("wishTpl").value||undefined,mode:document.getElementById("wishMode").value||"auto"})
+  api("POST","/api/wish/start",{wishText:txt,mode:document.getElementById("wishMode").value||"auto"})
     .then(function(j){
       wishRun=j.run;save(LS_WISH_RUN,wishRun.id);wishViewStage=wishRun.currentStage||wishRun.stages[wishRun.stages.length-1].id;
       wishMsg("已启动："+wishRun.id);renderWishWizard();loadWishRuns();ensureWishProject(wishRun);
@@ -637,7 +631,7 @@ function renderSideSteps(){
     (wishRun.stages||[]).forEach(function(s){
       if(s.status==="pending")return; // 未到达的工位不显示，随流程逐步出现
       var active=(curPage==="wish"&&wishViewStage===s.id)?" active":"";
-      var icon=s.status==="passed"?"✓":(s.status==="awaiting_review"?"●":(s.status==="running"?"…":(s.status==="failed"?"!":(s.status==="blocked"?"!":"×"))));
+      var icon=s.status==="passed"?"✓":(s.status==="skipped"?"↷":(s.status==="awaiting_review"?"●":(s.status==="running"?"…":(s.status==="failed"?"!":(s.status==="blocked"?"!":"×")))));
       h+='<div class="side-step '+esc(s.status)+active+'" onclick="goWishStage('+s.id+')"><span class="dot">'+icon+'</span>'+esc(WISH_STEP_LABEL[s.id]||s.name)+'<span class="sst">'+esc(WISH_STATUS[s.status]||s.status)+'</span></div>';
     });
   }
