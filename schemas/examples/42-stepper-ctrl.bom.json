@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": {
-    "name": "42 步进电机驱动控制板（UART + CAN×2 + OLED）",
+    "name": "42 步进电机驱动控制板（UART + CAN×2 + OLED + AS5600 磁编码器）",
     "date": "2026-12-20",
     "version": "V1（已与 EDA 设计同步）",
     "requirement_card": "examples/42-stepper-ctrl.requirement-card.json",
@@ -295,9 +295,10 @@
         "C13",
         "C14",
         "C15",
-        "C22"
+        "C22",
+        "C23"
       ],
-      "qty": 11,
+      "qty": 12,
       "value": "100nF",
       "footprint": "C0603",
       "package": "0603",
@@ -759,31 +760,11 @@
     },
     {
       "designators": [
-        "J_OLED"
-      ],
-      "qty": 1,
-      "value": "OLED",
-      "footprint": "HDR-TH_4P-P2.54-V-M",
-      "package": "SMD",
-      "hand_solderable": true,
-      "supplier_part": "C124380",
-      "supplier": "LCSC",
-      "unit_price_range": {
-        "min": 0.2,
-        "max": 0.5,
-        "moq": 10,
-        "source": "示例估算，待商城核价"
-      },
-      "alternates": [],
-      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
-    },
-    {
-      "designators": [
         "OLED1"
       ],
       "qty": 1,
-      "value": "0.96寸 OLED SSD1306 I2C 4P",
-      "footprint": "OLED-0.96-I2C-4P",
+      "value": "0.96 OLED I2C",
+      "footprint": "OLED-TH_L27.8-W27.2-P2.54_C9900033791",
       "package": "SMD",
       "hand_solderable": true,
       "supplier_part": "C5248080",
@@ -795,17 +776,37 @@
         "source": "示例估算，待商城核价"
       },
       "alternates": [],
-      "source": "外部模块：插在 J_OLED 4P 排针上（PCB 仅留 J_OLED 排针，不贴模块）"
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+    },
+    {
+      "designators": [
+        "U8"
+      ],
+      "qty": 1,
+      "value": "AS5600-ASOM",
+      "footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+      "package": "SMD",
+      "hand_solderable": true,
+      "supplier_part": "C79815",
+      "supplier": "LCSC",
+      "unit_price_range": {
+        "min": 2.5,
+        "max": 4.5,
+        "moq": 1,
+        "source": "示例估算，待商城核价"
+      },
+      "alternates": [],
+      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
     }
   ],
   "generated_by": "一键许愿 42-stepper-ctrl 模板 + 立创器件库选型（与自动绘图 design 同步）",
-  "notes": "PCB 实际器件 73 个（不含 OLED 模块本体）；OLED 模块插 J_OLED 排针。价格为示例估算，下单前用立创商城实时价复核。",
+  "notes": "PCB 实际器件 75 个（含正面居中 OLED 模块、背面中心 AS5600 磁编码器）；OLED 通过 4P 排针安装于正面，AS5600 贴背面中心对准电机轴磁铁。价格为示例估算，下单前用立创商城实时价复核。",
   "totals": {
     "line_count": 37,
-    "component_count": 74,
+    "component_count": 75,
     "estimated_cost": {
-      "min": 29.75,
-      "max": 54.36,
+      "min": 32.06,
+      "max": 58.39,
       "currency": "CNY"
     }
   },

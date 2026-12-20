@@ -15,8 +15,8 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPORT_DIR = join(HERE, '..', 'reports');
 
-// 单位：嘉立创 EDA 专业版 PCB 坐标 1 unit = 0.01mm（实测：42mm 板框 = 4200 单位，见 eda-bridge/PCB-API-摸底.md）
-const MM_PER_UNIT = 0.01;
+// 单位：嘉立创 EDA 专业版 PCB 坐标 1 unit = 1 mil = 0.0254mm（实测：42mm 板框 = 1654 单位）
+const MM_PER_UNIT = 0.0254;
 const EDGE_MIN = 0.3;      // 器件中心距板边最小 0.3mm
 const CONNECTOR_EDGE = 2;  // 连接器距板边应 < 2mm
 const DECOUP_MAX = 5;      // 去耦电容距最近 IC 应 ≤ 5mm
@@ -69,6 +69,7 @@ const SNAPSHOT = [
   '} catch (e) { out.errComps = String(e); }',
   'try {',
   '  await eda.pcb_Drc.check();',
+  '  await new Promise(function (r) { setTimeout(r, 2500); });',
   '  const d = await eda.pcb_Drc.getDrcResult();',
   '  out.drc = { state: d.state, totalCount: d.totalCount };',
   '} catch (e) { out.drc = { err: String(e) }; }',

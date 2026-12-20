@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "project": {
-    "name": "42 步进电机驱动控制板（UART + CAN×2 + OLED）",
+    "name": "42 步进电机驱动控制板（UART + CAN×2 + OLED + AS5600 磁编码器）",
     "date": "2026-12-20",
-    "version": "V1（方案设计）",
-    "one_line_desc": "24V 供电、TMC2209 驱动 42 两相步进电机，STM32F103 主控，双 CAN 手拉手接口 + UART + 0.96 寸 OLED",
+    "version": "V1.1（双面布局：OLED 正面居中 / AS5600 背面中心）",
+    "one_line_desc": "24V 供电、TMC2209 驱动 42 两相步进电机，STM32F103 主控，双 CAN 手拉手接口 + UART + 0.96 寸 OLED（正面居中）+ AS5600 磁编码器（背面中心感应转子角度）",
     "source": "用户 2026-12-20 口述需求 + 知识库参考项目 ref-stepper-ctrl-stm32f103-tmc2209"
   },
   "target_cost": {
@@ -65,6 +65,7 @@
       { "name": "CAN×2（J_CAN1/J_CAN2 手拉手）", "level_v": 3.3, "mcu_level_v": 3.3, "level_shift_required": false, "source": "SN65HVD230 3.3V CAN 收发器；CAN_H/CAN_L 差分，120Ω 跳线可选" },
       { "name": "TMC2209 UART 配置", "level_v": 3.3, "mcu_level_v": 3.3, "level_shift_required": false, "source": "TMC2209 datasheet：VCC_IO=3.3V，PDN_UART 单线经 1k 接 MCU" },
       { "name": "OLED SSD1306 I2C", "level_v": 3.3, "mcu_level_v": 3.3, "level_shift_required": false, "source": "SSD1306 模块 4 针 I2C，3.3V 逻辑，4.7k 上拉" },
+      { "name": "AS5600 磁编码器 I2C", "level_v": 3.3, "mcu_level_v": 3.3, "level_shift_required": false, "source": "AS5600-ASOM（SOIC-8）VDD5V/VDD3V3 接 3.3V，SCL/SDA 与 OLED 共用 I2C（地址不冲突），PGO/DIR 接地" },
       { "name": "限位/原点输入×2", "level_v": 5, "mcu_level_v": 3.3, "level_shift_required": true, "shift_device": "PC817 光耦隔离", "source": "参考硬创社步进电机控制器 5V 信号输入；PC817 隔离后接 3.3V GPIO" }
     ]
   }

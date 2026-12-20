@@ -87,37 +87,80 @@ const ensurePcbActive = async () => {
 };
 `;
 
-// ---------- step: place ----------
+// ---------- step: place（按功能分区摆放 + 分区框/标题） ----------
 function stepPlace(session) {
+  const layout = design.schLayout || {};
+  const blocks = design.schBlocks || [];
   const code = PRELUDE + `
 await ensureSchActive();
 const parts = ${JSON.stringify(design.parts)};
-const cols = 8, x0 = 800, y0 = 800, dx = 900, dy = 750;
+const layout = ${JSON.stringify(layout)};
+const blocks = ${JSON.stringify(blocks)};
+const sheetSize = ${JSON.stringify(design.sheet && design.sheet.size || 'A4')};
+// 0) 图幅检查：需要 A3 时替换图框（A4 放不下 74 个器件）
+try {
+  const cs = await eda.sch_PrimitiveComponent.getAll();
+  const sh = cs.find(c => c.componentType === 'sheet');
+  const symName = String(sh && sh.symbol && sh.symbol.name || '');
+  const curSize = (sh && sh.otherProperty && (sh.otherProperty.Size || sh.otherProperty['Page Size'])) || (/A3/.test(symName) ? 'A3' : (/A4/.test(symName) ? 'A4' : ''));
+  if (sh && sheetSize && curSize !== sheetSize) {
+    const sheetDev = sheetSize === 'A3' ? '0c5d0e47f9f04f14b0906112873b8a58' : 'bc676184ec9748d7b372ad543982403a';
+    const devS = await eda.lib_Device.get(sheetDev);
+    const rS = await eda.sch_PrimitiveComponent.create(devS, 0, 0, undefined, 0, false, false, false);
+    if (rS && rS.primitiveId) { try { eda.sch_PrimitiveComponent.delete([sh.primitiveId]); } catch (e) {} }
+    await wait(900);
+  }
+} catch (e) {}
+// 1) 清掉旧的分区框与标题（幂等重跑）
+try { const rs = await eda.sch_PrimitiveRectangle.getAll(); if (rs && rs.length) await eda.sch_PrimitiveRectangle.delete(rs.map(r => r.primitiveId)); } catch (e) {}
+try { const ts = await eda.sch_PrimitiveText.getAll(); if (ts && ts.length) await eda.sch_PrimitiveText.delete(ts.map(t => t.primitiveId)); } catch (e) {}
+await wait(300);
+// 2) 摆放器件（已存在则移动，缺的创建，多余的删除）
 const comps = await eda.sch_PrimitiveComponent.getAll();
 const existing = {};
-for (const c of (comps || [])) if (c && c.designator) existing[c.designator] = c.primitiveId;
+for (const c of (comps || [])) if (c && c.componentType === 'part' && c.designator) existing[c.designator] = c.primitiveId;
 const want = new Set(parts.map((p) => p.designator));
 const extra = Object.keys(existing).filter((d) => !want.has(d));
-if (extra.length) { try { await eda.sch_PrimitiveComponent.delete(extra.map((d) => existing[d])); await wait(800); } catch (e) {} }
+if (extra.length) {
+  // 注意：EDA 的组件 delete Promise 不会 resolve，只能 fire-and-forget 再等待
+  try { eda.sch_PrimitiveComponent.delete(extra.map((d) => existing[d])); } catch (e) {}
+  await wait(900);
+}
 const placed = [];
-const skipped = [];
+const moved = [];
 const errors = [];
-for (let i = 0; i < parts.length; i++) {
-  const p = parts[i];
-  if (existing[p.designator]) { skipped.push(p.designator); continue; }
+for (const p of parts) {
+  const pos = layout[p.designator] || { x: 100, y: 100 };
   try {
-    const dev = await eda.lib_Device.get(p.deviceUuid);
-    if (!dev) throw new Error('器件不存在 ' + p.deviceUuid);
-    const col = i % cols, row = Math.floor(i / cols);
-    const x = x0 + col * dx, y = y0 + row * dy;
-    const r = await eda.sch_PrimitiveComponent.create(dev, x, y, undefined, 0, false, true, true);
-    const pid = r && r.primitiveId;
-    if (!pid) throw new Error('create 未返回 primitiveId');
-    await eda.sch_PrimitiveComponent.modify(pid, { designator: p.designator, name: p.value });
-    placed.push({ d: p.designator, pid, x, y });
+    if (existing[p.designator]) {
+      await eda.sch_PrimitiveComponent.modify(existing[p.designator], { x: pos.x, y: pos.y, rotation: pos.rot || 0, designator: p.designator, name: p.value });
+      moved.push(p.designator);
+    } else {
+      const dev = await eda.lib_Device.get(p.deviceUuid);
+      if (!dev) throw new Error('器件不存在 ' + p.deviceUuid);
+      const r = await eda.sch_PrimitiveComponent.create(dev, pos.x, pos.y, undefined, pos.rot || 0, false, true, true);
+      const pid = r && r.primitiveId;
+      if (!pid) throw new Error('create 未返回 primitiveId');
+      await eda.sch_PrimitiveComponent.modify(pid, { designator: p.designator, name: p.value, x: pos.x, y: pos.y, rotation: pos.rot || 0 });
+      placed.push({ d: p.designator, pid, x: pos.x, y: pos.y });
+    }
   } catch (e) { errors.push(p.designator + ': ' + String(e && e.message || e)); }
 }
-await wait(1500);
+await wait(600);
+// 3) 画功能分区框 + 标题
+const frameIds = [];
+for (const b of blocks) {
+  try {
+    const r = await eda.sch_PrimitiveRectangle.create(b.x, b.y + b.h, b.w, b.h);
+    if (r && r.primitiveId) {
+      await eda.sch_PrimitiveRectangle.modify(r.primitiveId, { color: '#1565C0', lineWidth: 2 });
+      frameIds.push(r.primitiveId);
+    }
+    const t = await eda.sch_PrimitiveText.create(b.x + 14, b.y + b.h - 28, b.title, 0);
+    if (t && t.primitiveId) await eda.sch_PrimitiveText.modify(t.primitiveId, { fontSize: 14, bold: true, textColor: '#0D47A1' });
+  } catch (e) { errors.push('block ' + b.id + ': ' + String(e && e.message || e)); }
+}
+await wait(600);
 const nl = JSON.parse(await eda.sch_Netlist.getNetlist('JLCEDA'));
 const pinmap = {};
 for (const key of Object.keys(nl.components || {})) {
@@ -126,11 +169,11 @@ for (const key of Object.keys(nl.components || {})) {
   pinmap[d] = { device: c.props.DeviceName, footprint: c.props.FootprintName, lcsc: c.props['Supplier Part'], pins: Object.entries(c.pinInfoMap || {}).map(([n, v]) => ({ n, name: v.name })) };
 }
 await eda.sch_Document.save();
-return { placed: placed.length, skipped: skipped.length, errors, pinmap };
+return { placed: placed.length, moved: moved.length, removed: extra.length, frames: frameIds.length, errors, pinmap };
 `;
   const r = invoke(session, code, 300000);
   saveReport('42-pinmap.json', r.pinmap || {});
-  return { ok: !(r.errors && r.errors.length) && (r.placed + (r.skipped || 0)) > 0, placed: r.placed, skipped: r.skipped || 0, errors: r.errors || [], pinmapFile: 'eda-bridge/reports/42-pinmap.json' };
+  return { ok: !(r.errors && r.errors.length) && (r.placed + (r.moved || 0)) > 0, placed: r.placed, moved: r.moved || 0, removed: r.removed || 0, frames: r.frames || 0, errors: r.errors || [], pinmapFile: 'eda-bridge/reports/42-pinmap.json' };
 }
 
 // ---------- step: net ----------
@@ -138,6 +181,16 @@ function stepNet(session) {
   const nets = design.nets || {};
   const code = PRELUDE + `
 await ensureSchActive();
+// 清掉旧导线/网络符号，避免重跑叠加
+try {
+  const ws = await eda.sch_PrimitiveWire.getAll();
+  if (ws && ws.length) { await eda.sch_PrimitiveWire.delete(ws.map(w => w.primitiveId)); await wait(400); }
+} catch (e) {}
+try {
+  const cs = await eda.sch_PrimitiveComponent.getAll();
+  const junk = (cs || []).filter(c => c.componentType === 'netflag' || c.componentType === 'netport').map(c => c.primitiveId);
+  if (junk.length) { try { eda.sch_PrimitiveComponent.delete(junk); } catch (e) {} await wait(400); }
+} catch (e) {}
 const netsDef = ${JSON.stringify(nets)};
 const nl = JSON.parse(await eda.sch_Netlist.getNetlist('JLCEDA'));
 const byDes = {};
@@ -230,7 +283,8 @@ return { pcbUuid, tabId, imp, saved, compCount: Array.isArray(comps) ? comps.len
 
 // ---------- step: pcb-place（42×42mm 板框 + 4 层铜层 + 清空旧布线） ----------
 function stepPcbPlace(session) {
-  const W = Math.round(design.board.width_mm * 100), H = Math.round(design.board.height_mm * 100);
+  // EDA PCB 坐标单位是 mil（1 单位 = 0.0254mm）：42mm ≈ 1654
+  const W = Math.round(design.board.width_mm * 39.3701), H = Math.round(design.board.height_mm * 39.3701);
   const layers = design.board.layers || 4;
   const code = PRELUDE + `
 await ensurePcbActive();
@@ -272,10 +326,27 @@ return { outlineCreated: !!pl, W, H, layerSet, layerErr, activeLayers, compCount
 
 // ---------- step: pcb-spread（按器件实际包围盒均匀铺满 42×42mm 板面，替代 autoLayout 的中心堆叠） ----------
 function stepPcbSpread(session) {
-  const W = Math.round(design.board.width_mm * 100), H = Math.round(design.board.height_mm * 100);
+  const W = Math.round(design.board.width_mm * 39.3701), H = Math.round(design.board.height_mm * 39.3701);
+  const layout = design.pcbLayout || null;
   const code = PRELUDE + `
 await ensurePcbActive();
+const layout = ${JSON.stringify(layout)};
 const W = ${W}, H = ${H};
+if (layout) {
+  const ids = await eda.pcb_PrimitiveComponent.getAllPrimitiveId();
+  const comps = [];
+  for (const id of (ids || [])) { const c = await eda.pcb_PrimitiveComponent.get(id); comps.push({ id, d: c.getState_Designator() }); }
+  const placed = [], missing = [];
+  for (const { id, d } of comps) {
+    const p = layout[d];
+    if (!p) { missing.push(d); continue; }
+    const layer = p.layer === 'bottom' ? 2 : 1;
+    try { await eda.pcb_PrimitiveComponent.modify(id, { x: p.x, y: p.y, rotation: p.rot || 0, layer }); placed.push(d); } catch (e) { missing.push(d + ':ERR'); }
+  }
+  await wait(800);
+  let saved = false; try { saved = !!(await eda.pcb_Document.save()); } catch (e) {}
+  return { mode: 'layout', placed: placed.length, total: comps.length, overflow: false, missing, saved, comps: placed };
+}
 const margin = 110, padMargin = 70;
 const ids = await eda.pcb_PrimitiveComponent.getAllPrimitiveId();
 const items = [];
@@ -334,15 +405,23 @@ async function stepPcbRoute(session) {
   // 1) 激活 PCB 文档并启动极速布线作业
   const startCode = PRELUDE + `
 await ensurePcbActive();
+// 先清掉旧走线，避免叠加
+try { await eda.pcb_Document.clearRouting(); await wait(500); } catch (e) {}
 let jobId = null, startErr = null;
-try { const r = await eda.pcb_Document.startAutoRouting({ optimization: 2 }); jobId = r && r.jobId; if (!jobId) startErr = '未返回 jobId'; } catch (e) { startErr = String(e && e.message || e).slice(0, 300); }
+// 注意：极速引擎（optimization:2）实测会把底层 SMD 焊盘错接到内层导致 0 连接，
+// 这里改用常规引擎 COMPLETION（optimization:1），实测能正确从底层焊盘打孔换层。
+const props = {
+  optimization: 1,
+  existingPrimitiveMode: 'remove',
+};
+try { const r = await eda.pcb_Document.startAutoRouting(props); jobId = r && r.jobId; if (!jobId) startErr = '未返回 jobId'; } catch (e) { startErr = String(e && e.message || e).slice(0, 400); }
 return { jobId, startErr };
 `;
   const started = invoke(session, startCode, 60000);
   if (!started.jobId) {
     return { ok: false, startErr: started.startErr || '启动自动布线失败' };
   }
-  // 2) 轮询作业状态（最多 20 分钟）
+  // 2) 轮询作业状态（最多 30 分钟）
   const jobId = started.jobId;
   const statusCode = PRELUDE + `
 const s = await eda.pcb_Document.getAutoJobStatus(${JSON.stringify(jobId)});
@@ -350,8 +429,8 @@ return { state: s && s.state, progress: s && s.progress };
 `;
   const t0 = Date.now();
   let st = { state: 'running', progress: 0 };
-  while (Date.now() - t0 < 1200000) {
-    await sleep(4000);
+  while (Date.now() - t0 < 1800000) {
+    await sleep(5000);
     try { st = invoke(session, statusCode, 30000); } catch (e) { /* 轮询瞬时失败不致命 */ }
     if (st && /completed|failed|cancelled|error/i.test(String(st.state))) break;
   }
@@ -366,6 +445,7 @@ try {
 try { out.saved = !!(await eda.pcb_Document.save()); } catch (e) { out.saveErr = String(e && e.message || e).slice(0, 150); }
 try {
   await eda.pcb_Drc.check();
+  await wait(2500);
   const d = await eda.pcb_Drc.getDrcResult();
   const byErr = {};
   for (const v of (d.violations || [])) { const k = String(v.errorType || v.ruleName || '?'); byErr[k] = (byErr[k] || 0) + 1; }

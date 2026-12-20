@@ -31,8 +31,8 @@ const TEMPLATES = [
   {
     id: '42-stepper-ctrl',
     name: '42 步进电机驱动控制板',
-    desc: '24V 供电 + TMC2209 驱动 42 步进 + STM32F103 主控 + 双 CAN 手拉手 + UART + 0.96 寸 OLED（42×42mm，参考成熟开源方案）',
-    keywords: ['步进', '步进电机', '电机', '电机驱动', '42步进', 'tmc2209', 'foc', 'can', 'uart', 'oled', '驱动板', '控制板', 'stm32'],
+    desc: '24V 供电 + TMC2209 驱动 42 步进 + STM32F103 主控 + 双 CAN 手拉手 + UART + 0.96 寸 OLED（正面居中）+ AS5600 磁编码器（背面中心）（42×42mm 双面，参考成熟开源方案）',
+    keywords: ['步进', '步进电机', '电机', '电机驱动', '42步进', 'tmc2209', 'foc', 'can', 'uart', 'oled', '磁编码器', '编码器', 'as5600', '驱动板', '控制板', 'stm32'],
     edaProject: null,
     projectName: '42步进电机驱动控制板',
     design: 'eda-bridge/designs/42-stepper.json',
@@ -325,8 +325,8 @@ function stageEdaCheck(state, stage) {
         ['net', '原理图连线（网表导入）', 240000],
         ['pcb-import', 'PCB 导入原理图变更', 240000],
         ['pcb-place', '42×42mm 板框 + 四层铜层', 180000],
-        ['pcb-spread', '器件按包围盒铺满板面', 240000],
-        ['pcb-route', '极速引擎自动布线 + DRC', 1320000],
+        ['pcb-spread', '双面功能分区布局（OLED正面居中 / AS5600背面中心 / 小器件底层）', 240000],
+        ['pcb-route', '四层自动布线（COMPLETION 引擎）+ DRC', 1980000],
       ];
       const stepLogs = [];
       let failedStep = null;
@@ -359,7 +359,7 @@ function stageEdaCheck(state, stage) {
       if (cr.status === 0) {
         stage.ok = true;
         stage.status = 'awaiting_review';
-        stage.summary = `自动设计完成（73 器件原理图+连线 → PCB 布局+四层布线）· PCB 校验通过：error ${mErr ? mErr[1] : '0'} / warn ${mErr ? mErr[2] : '?'}${mDrc ? ' · DRC ' + mDrc[1] : ''}${mBoard ? ' · 板框 ' + mBoard[1].replace(/\s+/g, '') : ''}`;
+        stage.summary = `自动设计完成（75 器件原理图+连线 → 42×42mm 双面 PCB 布局+四层布线）· PCB 校验通过：error ${mErr ? mErr[1] : '0'} / warn ${mErr ? mErr[2] : '?'}${mDrc ? ' · DRC ' + mDrc[1] : ''}${mBoard ? ' · 板框 ' + mBoard[1].replace(/\s+/g, '') : ''}`;
         stage.output = { project: res, stepLogs, check: ctext.slice(0, 3000) };
       } else {
         stage.ok = false;
