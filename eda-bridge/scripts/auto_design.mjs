@@ -408,10 +408,11 @@ await ensurePcbActive();
 // 先清掉旧走线，避免叠加
 try { await eda.pcb_Document.clearRouting(); await wait(500); } catch (e) {}
 let jobId = null, startErr = null;
-// 注意：极速引擎（optimization:2）实测会把底层 SMD 焊盘错接到内层导致 0 连接，
-// 这里改用常规引擎 COMPLETION（optimization:1），实测能正确从底层焊盘打孔换层。
+// 2026-12-22 实测结论：极速引擎（optimization:2）会把底层 SMD 焊盘错接到内层；
+// 常规引擎 COMPLETION（optimization:1）在 42 板上跑 29 分钟仍剩 49 个 No Connection；
+// 改用 FASTER（optimization:0）：实测 30 分钟级一次作业布通全部网络且 DRC 0 违规（前提：布局焊盘已做碰撞消解）。
 const props = {
-  optimization: 1,
+  optimization:  0,
   existingPrimitiveMode: 'remove',
 };
 try { const r = await eda.pcb_Document.startAutoRouting(props); jobId = r && r.jobId; if (!jobId) startErr = '未返回 jobId'; } catch (e) { startErr = String(e && e.message || e).slice(0, 400); }
