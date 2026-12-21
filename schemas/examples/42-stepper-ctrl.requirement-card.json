@@ -2,10 +2,10 @@
   "schema_version": 1,
   "project": {
     "name": "42 步进电机驱动控制板（UART + CAN×2 + OLED + AS5600 磁编码器）",
-    "date": "2026-12-20",
-    "version": "V1.1（双面布局：OLED 正面居中 / AS5600 背面中心）",
-    "one_line_desc": "24V 供电、TMC2209 驱动 42 两相步进电机，STM32F103 主控，双 CAN 手拉手接口 + UART + 0.96 寸 OLED（正面居中）+ AS5600 磁编码器（背面中心感应转子角度）",
-    "source": "用户 2026-12-20 口述需求 + 知识库参考项目 ref-stepper-ctrl-stm32f103-tmc2209"
+    "date": "2026-12-21",
+    "version": "V1.2（单面主器件改版：0.42 寸 OLED 插接 + 顶层集中 + 底层仅低矮阻容/编码器，参考张大头 Y42_V3.0 与开源 42 闭环板）",
+    "one_line_desc": "24V 供电、TMC2209 驱动 42 两相步进电机，STM32F103 主控，双 CAN 手拉手 + UART + SWD，0.42 寸 I2C OLED（4P 排母插接、居中偏下）与按键，AS5600 磁编码器（背面中心感应转子角度）",
+    "source": "用户 2026-12-20 口述需求 + 2026-12-21 改版指令（参考张大头 Y42_V3.0 实物图与立创开源广场 42 闭环板）+ 知识库 reference ref-stepper-ctrl-stm32f103-tmc2209 / ref-zhangdatou-y42-v3"
   },
   "target_cost": {
     "currency": "CNY",
@@ -31,42 +31,49 @@
     "width_mm": 42,
     "height_mm": 42,
     "mounting_holes": [
-      { "count": 4, "diameter_mm": 3.2, "positions_mm": [[5.5, 5.5], [36.5, 5.5], [36.5, 36.5], [5.5, 36.5]], "note": "四角 M3 安装孔，孔距 31×31mm，兼容 42 步进电机背面安装孔；坐标原点=板左下角，单位 mm" }
+      { "count": 4, "diameter_mm": 3.2, "positions_mm": [[5.5, 5.5], [36.5, 5.5], [36.5, 36.5], [5.5, 36.5]], "note": "四角 M3 安装孔，孔距 31×31mm（NEMA17 标准安装孔距）；张大头 Y42_V3.0 实物截图为约 0.93 宽高比瘦高形且右下带切角、孔环较大，官方尺寸页为图片未能取得数值——替换安装前须用卡尺实测原板外框/孔位再回填，本卡尺寸为暂定假设" }
     ],
     "height_limit": { "enabled": true, "max_height_mm": 15, "regions": ["全板"] },
     "connectors": [
-      { "ref": "J_PWR", "edge": "left", "offset_mm": 10, "align_shell_opening": false },
-      { "ref": "J_MOTOR", "edge": "right", "offset_mm": 10, "align_shell_opening": false },
-      { "ref": "J_CAN1/J_CAN2", "edge": "top", "offset_mm": 8, "align_shell_opening": false },
-      { "ref": "J_UART/J_SWD", "edge": "bottom", "offset_mm": 8, "align_shell_opening": false }
+      { "ref": "J_MOTOR", "edge": "top", "offset_mm": 21, "align_shell_opening": false },
+      { "ref": "J_PWR", "edge": "left", "offset_mm": 29.3, "align_shell_opening": false },
+      { "ref": "J_SWD", "edge": "left", "offset_mm": 20.6, "align_shell_opening": false },
+      { "ref": "J_LIM1", "edge": "left", "offset_mm": 12.7, "align_shell_opening": false },
+      { "ref": "J_UART", "edge": "right", "offset_mm": 27.7, "align_shell_opening": false },
+      { "ref": "J_CAN1", "edge": "right", "offset_mm": 19.3, "align_shell_opening": false },
+      { "ref": "J_CAN2", "edge": "right", "offset_mm": 13.8, "align_shell_opening": false },
+      { "ref": "J_LIM2", "edge": "bottom", "offset_mm": 12.6, "align_shell_opening": false },
+      { "ref": "SW1", "edge": "bottom", "offset_mm": 18.6, "align_shell_opening": false },
+      { "ref": "SW2", "edge": "bottom", "offset_mm": 23.8, "align_shell_opening": false },
+      { "ref": "SW3", "edge": "bottom", "offset_mm": 29, "align_shell_opening": false }
     ],
     "board_spec": {
       "thickness_mm": 1.6,
       "layers": 4,
       "stackup": [
-        { "layer": "L1", "role": "signal", "note": "顶层信号层：元件与信号走线 + 空白处 GND 铺铜" },
+        { "layer": "L1", "role": "signal", "note": "顶层信号层：全部接口/功率/驱动/主控/0.42 寸 OLED 插座/光耦/按键/指示灯 + 少量顶层阻容 + 空白处 GND 铺铜" },
         { "layer": "L2", "role": "gnd", "note": "完整 GND 地平面，不分割，全程连通" },
         { "layer": "L3", "role": "power-signal", "note": "电源层：电源走线/分配，可走信号（不做分割电源平面）" },
-        { "layer": "L4", "role": "signal", "note": "底层信号层：交叉信号走线 + 空白处 GND 铺铜" }
+        { "layer": "L4", "role": "signal", "note": "底层信号层：AS5600 磁编码器（中心）+ 0603/0805 低矮阻容去耦（就近打孔），交叉信号走线 + 空白处 GND 铺铜" }
       ],
-      "source": "用户 2026-12-20 指定四层板：L1/L4 信号、L2 完整 GND（明确要求）、L3 电源走线层可走信号；全程 GND 铺铜 + 缝合过孔"
+      "source": "用户 2026-12-20 指定四层板：L1/L4 信号、L2 完整 GND（明确要求）、L3 电源走线层可走信号；全程 GND 铺铜 + 缝合过孔。V1.2 改版：参考张大头 Y42_V3.0 单面可见布局与开源 42 闭环板，高件/接插件全部在顶层，底层只留 AS5600 与低矮阻容（≤1.3mm）；OLED 改 0.42 寸模块经 4P 2.54 排母插接（屏底净空约 8mm，可跨低矮器件），替换原 27.8×27.2mm 0.96 寸整板模组"
     }
   },
   "power_tree": {
     "rails": [
-      { "rail": "VIN", "voltage": 24, "from": "DC 9-28V 电源输入", "max_current_ma": 3000, "consumers": ["TMC2209 VS", "5V 降压"], "source": "用户口述 24V 供电 + 参考硬创社 9-24V 方案" },
-      { "rail": "5V", "voltage": 5, "from": "MP1584EN/LM2596S-5.0 降压", "topology": "DCDC-buck", "max_current_ma": 1500, "consumers": ["OLED", "CAN 收发器", "限位光耦", "按键上拉"], "source": "参考硬创社步进电机控制器 5V 电源与官方典型电路" },
-      { "rail": "3V3", "voltage": 3.3, "from": "AMS1117-3.3 LDO", "topology": "LDO", "max_current_ma": 500, "consumers": ["STM32F103", "TMC2209 VCC_IO", "OLED 逻辑"], "source": "STM32F103 与 TMC2209 逻辑供电要求" }
+      { "rail": "VIN", "voltage": 24, "from": "DC 9-28V 电源输入（J_PWR 3.5mm 端子 → 自恢复保险 F1 → TVS D1 → P-MOS 防反接 Q1）", "max_current_ma": 3000, "consumers": ["TMC2209 VS（VM）", "5V 降压 MP1584EN", "限位输入光耦原边（24V 侧，J_LIM1/2 pin1）"], "source": "用户口述 24V 供电 + 参考硬创社 9-24V 方案" },
+      { "rail": "5V", "voltage": 5, "from": "MP1584EN 降压（L1 10uH/3A，D2 SS34 续流）", "topology": "DCDC-buck", "max_current_ma": 1500, "consumers": ["AMS1117-3.3（3V3 LDO）", "降压反馈分压 R16/R17（FB 取自 5V）"], "source": "参考硬创社步进电机控制器 5V 电源与官方典型电路；5V 仅给 LDO 与反馈，外设均在 3V3/24V 域" },
+      { "rail": "3V3", "voltage": 3.3, "from": "AMS1117-3.3 LDO（U3）", "topology": "LDO", "max_current_ma": 500, "consumers": ["STM32F103", "TMC2209 VCC_IO", "0.42 寸 OLED 逻辑", "AS5600 磁编码器", "SN65HVD230 CAN 收发器", "限位光耦副边上拉（R8/R9）", "按键/LED"], "source": "STM32F103 与 TMC2209 逻辑供电要求；3.3V 供 OLED/AS5600/CAN" }
     ]
   },
   "interface_levels": {
     "interfaces": [
       { "name": "UART TTL（J_UART）", "level_v": 3.3, "mcu_level_v": 3.3, "level_shift_required": false, "source": "STM32F103 USART1 3.3V TTL；串 1k 保护电阻" },
-      { "name": "CAN×2（J_CAN1/J_CAN2 手拉手）", "level_v": 3.3, "mcu_level_v": 3.3, "level_shift_required": false, "source": "SN65HVD230 3.3V CAN 收发器；CAN_H/CAN_L 差分，120Ω 跳线可选" },
-      { "name": "TMC2209 UART 配置", "level_v": 3.3, "mcu_level_v": 3.3, "level_shift_required": false, "source": "TMC2209 datasheet：VCC_IO=3.3V，PDN_UART 单线经 1k 接 MCU" },
-      { "name": "OLED SSD1306 I2C", "level_v": 3.3, "mcu_level_v": 3.3, "level_shift_required": false, "source": "SSD1306 模块 4 针 I2C，3.3V 逻辑，4.7k 上拉" },
-      { "name": "AS5600 磁编码器 I2C", "level_v": 3.3, "mcu_level_v": 3.3, "level_shift_required": false, "source": "AS5600-ASOM（SOIC-8）VDD5V/VDD3V3 接 3.3V，SCL/SDA 与 OLED 共用 I2C（地址不冲突），PGO/DIR 接地" },
-      { "name": "限位/原点输入×2", "level_v": 5, "mcu_level_v": 3.3, "level_shift_required": true, "shift_device": "PC817 光耦隔离", "source": "参考硬创社步进电机控制器 5V 信号输入；PC817 隔离后接 3.3V GPIO" }
+      { "name": "CAN×2（J_CAN1/J_CAN2 手拉手）", "level_v": 3.3, "mcu_level_v": 3.3, "level_shift_required": false, "source": "SN65HVD230 3.3V CAN 收发器；CAN_H/CAN_L 差分，120Ω（R13）固定接入，PESD1CAN（D3）防护" },
+      { "name": "TMC2209 UART 配置", "level_v": 3.3, "mcu_level_v": 3.3, "level_shift_required": false, "source": "TMC2209 datasheet：VCC_IO=3.3V，PDN_UART 单线经 1k（R14）接 MCU" },
+      { "name": "OLED 0.42 寸 I2C（4P 2.54 排母插接）", "level_v": 3.3, "mcu_level_v": 3.3, "level_shift_required": false, "source": "0.42 寸 72×40 OLED 模块（约 12×17mm，4 针 GND/VCC/SCL/SDA 2.54 排针，SSD1306/SSD1315 兼容），插在顶层 OLED1 4P 2.54 排母上，引脚序 1=GND 2=3V3 3=SCL 4=SDA；I2C 4.7k 上拉 R1/R2。依据：张大头 Y42_V3.0 实物图屏占位约 13×8mm 与 0.42 寸吻合（官方未标尺寸，推断）" },
+      { "name": "AS5600 磁编码器 I2C", "level_v": 3.3, "mcu_level_v": 3.3, "level_shift_required": false, "source": "AS5600-ASOM（SOIC-8）VDD5V/VDD3V3 接 3.3V，SCL/SDA 与 OLED 共用 I2C（地址不冲突），PGO/DIR 接地；贴背面中心对准电机轴径向磁铁" },
+      { "name": "限位/原点输入×2", "level_v": 24, "mcu_level_v": 3.3, "level_shift_required": true, "shift_device": "PC817 光耦隔离（U6/U7，原边 24V 侧经 J_LIM1/2）", "source": "参考硬创社步进电机控制器 5V 信号输入；PC817 隔离后经 R8/R9 上拉接 3.3V GPIO" }
     ]
   }
 }

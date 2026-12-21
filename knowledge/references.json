@@ -20,7 +20,7 @@
     "protocol": "帧头 AA55 + 地址 + 寄存器指令 + 读写位 + 4 数据字节 + CRC（默认关闭）；CAN 与 485 可同时使用；寄存器覆盖 TMC2209 寄存器与板级控制寄存器 0x30~0x36。",
     "why_use": "与本项目最接近：同为主控+集成步进驱动+双总线+小尺寸+开源固件；可复用其主控/电源/CAN/TMC2209 电路与协议框架。",
     "reuse_modules": ["mcu-stm32f103c8t6", "driver-tmc2209", "power-24v-buck-5v-ldo-3v3", "comm-can-2port", "io-protect-limit-optocoupler"],
-    "gaps_vs_our_need": ["只有 1 路 CAN 接口，需要增加第二路 CAN 接口做手拉手", "没有 OLED，需要新增 0.96 寸 I2C OLED 与按键菜单", "尺寸 45×35，需要改成约 42×42 与 31×31 安装孔"],
+    "gaps_vs_our_need": ["只有 1 路 CAN 接口，需要增加第二路 CAN 接口做手拉手", "没有 OLED，需要新增 0.42 寸 I2C OLED 与按键菜单", "尺寸 45×35，需要改成约 42×42 与 31×31 安装孔"],
     "verified": false
   },
   {
@@ -53,18 +53,117 @@
     "hardware": {
       "mcu": "32 位 ARM Cortex-M4F 120MHz",
       "driver": "8 MOS 双 H 桥 + FOC 矢量闭环",
-      "sensor": "16384 线磁编码器 + 精密电流传感器",
+      "sensor": "16384 线磁编码器（MT6816）+ 精密电流传感器",
       "voltage": "7-32V",
       "current": "0-3000mA 可调",
       "microstep": "1-256 任意细分",
       "comm": ["UART", "RS232", "RS485", "CAN", "脉冲/方向/使能"],
-      "display": "板载 OLED + 按键",
+      "display": "板载小 OLED + 按键（实物为极小屏，非 0.96 寸模组）",
       "size_mm": "约 42×42（42 电机一体安装，孔距 31×31mm；手册尺寸页为图片，具体以实物/官方图为准）"
     },
     "protocol": "Modbus-RTU 与自定义协议；最多 255 地址多机同步；速度/位置模式、回零、堵转保护。",
     "why_use": "产品定义与接口布局的标杆：驱动+控制+OLED+通信一体化、板载按键、多总线与多机控制。",
-    "reuse_modules": ["structure-42-board", "display-oled-096-i2c", "comm-can-2port", "comm-uart-ttl"],
+    "reuse_modules": ["structure-42-board", "display-oled-042-i2c", "comm-can-2port", "comm-uart-ttl"],
     "gaps_vs_our_need": ["闭源，无开源电路文件", "闭环 FOC 需要磁编码器安装、电流采样与 FOC 固件，首版不做"],
+    "verified": false
+  },
+  {
+    "id": "ref-zhangdatou-y42-v3",
+    "title": "张大头 ZDT_Y42_V3.0 第二代闭环驱动（拔插通讯款，实物截图逆向参考）",
+    "source_url": "用户 2026-12-21 提供的商品截图（clipboard-2026-12-21T15-09-29-245Z-f3ebe9f6.jpg，1152×1089）",
+    "platform": "张大头智控 淘宝/官网商品图（官方尺寸页为图片未取得数值）",
+    "author": "张大头智控",
+    "license": "闭源商业产品（仅作布局/规格参考，不复制设计文件）",
+    "metrics": { "views": "未知" },
+    "hardware": {
+      "sensor": "MT6816 14 位磁编码器（SPI）",
+      "driver": "8× JRS300N10D MOS 双 H 桥（丝印 JRS300N10D 34A1，2×4 排列在电机插座下方；电压电流规格以官方 datasheet 为准）",
+      "voltage": "9-28V（V+/Gnd）",
+      "display": "0.42 寸级极小 OLED（实物屏开窗约 13×8mm，居中偏上；官方未标尺寸，按与 0.42 寸 72×40 面板 12×11mm 吻合推断），丝印 Next/Enter 两按键",
+      "comm": ["拔插通讯小模块（485/TTL/CAN 跳线或 3 颗 SOT-23 选通，丝印 485/TTL/CAN）", "脉冲接口 V+/Gnd/Com/En/Stp/Dir/R|A/H/T|B/L（右侧 8P 白色卧贴母座）"],
+      "extras": ["多圈绝对值电池座 BAT（左下 2P）", "四角大环形镀金安装孔", "板形实物约瘦高（截图实测宽高比≈0.93，右下带切角，非正方形）", "主控 QFP（LQFP-48 级）位于屏右下方", "屏下一排 2×5 插针（调试/烧录）", "电机座 A+ A- B+ B- 在顶边"],
+      "size_mm": "未知（截图比例估算：若孔距 31mm 则板约 36×38.5mm；若行高按 2.54 推算则更大——两种推算矛盾，需卡尺实测）"
+    },
+    "protocol": "Modbus-RTU / 自定义协议；多机地址；速度/位置模式。",
+    "why_use": "布局标杆：单面可见（顶部功率 MOS 阵列 + 中央小屏 + 四周接口），小屏只占很小面积、按键贴底边、通讯接口在右侧边——本次 V1.2 改版按此分区。",
+    "reuse_modules": ["structure-42-board", "display-oled-042-i2c", "comm-can-2port"],
+    "gaps_vs_our_need": ["闭源，无电路文件", "板框尺寸/孔位未公布，替换安装前必须实测", "其 8 MOS FOC 架构与我们的 TMC2209 方案不同，只借鉴布局不借鉴电路"],
+    "verified": false
+  },
+  {
+    "id": "ref-dummy-robot-motor-driver-42",
+    "title": "稚晖君 Dummy-Robot 42 步进电机驱动板（Motor Driver 42）",
+    "source_url": "https://github.com/peng-zhihui/Dummy-Robot（Hardware/Motor Driver 42）",
+    "platform": "GitHub 开源（GPL/开源硬件）",
+    "author": "稚晖君（peng-zhihui）",
+    "license": "开源（落地前核对仓库 LICENSE）",
+    "metrics": { "views": "万级 star 项目", "likes": "未知" },
+    "hardware": {
+      "mcu": "STM32F103CBT6",
+      "driver": "TB67H450FNG（单路 H 桥，双片或配合电流采样）",
+      "sensor": "MT6816 磁编码器（SPI，贴板中心对应电机轴磁铁）",
+      "size_mm": "42×42 级（装于 42 电机尾部，四角螺钉固定）",
+      "comm": ["CAN", "UART", "SWD"],
+      "extras": ["板载小 OLED + 按键", "板边电源/电机焊盘或端子"]
+    },
+    "why_use": "42 方形步进闭环板最知名开源案例：主控 + 驱动 + 磁编码器（中心）+ 显示屏集成在 42 板内；可借鉴其磁编码器中心开窗/居中布局与单面主器件思路。",
+    "reuse_modules": ["structure-42-board", "sensor-mt6816", "mcu-stm32f103"],
+    "gaps_vs_our_need": ["其编码器为 MT6816 SPI，本项目为 AS5600 I2C", "驱动芯片不同（TB67H450 vs TMC2209）", "尺寸/孔位需以本卡 42×42/31×31 为准"],
+    "verified": false
+  },
+  {
+    "id": "ref-oshwhub-42-closedloop-lilaoba",
+    "title": "42 步进闭环驱动板（STM32F103CBT6 + MT6816 + CAN + 0.42 寸 I2C OLED）",
+    "source_url": "https://oshwhub.com/lilaoba_888（立创开源广场，具体工程号待补）",
+    "platform": "立创开源硬件平台（oshwhub）",
+    "author": "lilaoba_888 等",
+    "license": "GPL3.0（落地前核对具体工程许可）",
+    "metrics": { "views": "未知" },
+    "hardware": {
+      "mcu": "STM32F103CBT6",
+      "sensor": "MT6816 磁编码器",
+      "size_mm": "42×42 级",
+      "comm": ["CAN", "UART", "STLINK/SWD"],
+      "display": "0.42 寸 I2C OLED（4 针）"
+    },
+    "why_use": "与本项目最接近的开源 42 闭环板形态：直接采用 0.42 寸 4 针 I2C OLED，可作为小屏选型与 4P 焊盘/排针位序（GND/VCC/SCL/SDA）的依据。",
+    "reuse_modules": ["display-oled-042-i2c", "structure-42-board"],
+    "gaps_vs_our_need": ["MT6816 SPI 而非 AS5600 I2C", "未见 TMC2209 + 双 CAN + 光耦限位组合"],
+    "verified": false
+  },
+  {
+    "id": "ref-oshwhub-42-refactor-hhtssr",
+    "title": "42 步进闭环驱动板重构版（立创 EDA 重画、¥50 成本、M4×3mm 螺柱垫高、编码器距磁铁≈2mm）",
+    "source_url": "https://oshwhub.com/（hhtssr，具体工程号待补）",
+    "platform": "立创开源硬件平台（oshwhub）",
+    "author": "hhtssr",
+    "license": "未核实",
+    "metrics": { "views": "未知" },
+    "hardware": {
+      "sensor": "磁编码器（中心，距磁铁约 2mm）",
+      "mechanical": "M4×3mm 螺柱垫高 42 板，使编码器与电机尾部磁铁间隙 ≈2mm",
+      "display": "小 OLED（0.42 寸级）"
+    },
+    "why_use": "给出 42 板与电机尾部机械配合的关键经验：螺柱垫高控制编码器-磁铁气隙 ≈2mm——本板 AS5600 贴背面中心的设计需标注该装配要求。",
+    "reuse_modules": ["mech-42-standoff-encoder-gap"],
+    "gaps_vs_our_need": ["仅作机械/装配参考，电气方案不同"],
+    "verified": false
+  },
+  {
+    "id": "ref-jlc-42-boards-tmc2225-esp32",
+    "title": "硬创社 / 立创开源 42 方形步进驱动板合集（TMC2225 四层板、ESP32 41×41 板、STC32 42×42 板）",
+    "source_url": "https://x.jlc.com / https://oshwhub.com（多个工程，检索关键词：42 步进 驱动）",
+    "platform": "硬创社 / 立创开源硬件平台",
+    "author": "多位作者",
+    "license": "各异，落地前逐个核对",
+    "metrics": { "views": "未知" },
+    "hardware": {
+      "size_mm": "42×42（TMC2225 板 42×42 四层；ESP32 板 41×41、四角 Ø3mm 孔距 31×31；STC32 板 42×42、5-24V）",
+      "extras": ["TMC2225 板：F103C8 + CAN + 双光耦，售价约 ¥30 级别成品", "ESP32 板：板边接插件居多，单面高件"]
+    },
+    "why_use": "旁证 42 步进驱动板的通用外形 42×42 + 四角 31×31 孔距是社区通用做法（NEMA17 标准），也说明四层板 + 单面高件是主流。用于回应‘42×42 / 31×31 是否合理’的疑问：作为暂定假设合理，但张大头自家板形仍需实测。",
+    "reuse_modules": ["structure-42-board"],
+    "gaps_vs_our_need": ["均为不同芯片方案，只作板形/布局参考"],
     "verified": false
   }
 ]

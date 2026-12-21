@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": {
     "name": "42 步进电机驱动控制板（UART + CAN×2 + OLED + AS5600 磁编码器）",
-    "date": "2026-12-20",
-    "version": "V1（已与 EDA 设计同步）",
+    "date": "2026-12-21",
+    "version": "V1.2（与 eda-bridge/designs/42-stepper.json 单面主器件改版同步；EDA 重新导入验证待做）",
     "requirement_card": "examples/42-stepper-ctrl.requirement-card.json",
     "source": "eda-bridge/designs/42-stepper.json（立创商城器件库实测选型；价格为示例区间，待下单核价）"
   },
@@ -247,7 +247,7 @@
       "qty": 1,
       "value": "100uF/35V",
       "footprint": "CAP-SMD_L7.3-W4.3-FD",
-      "package": "0603",
+      "package": "SMD",
       "hand_solderable": true,
       "supplier_part": "C9900110116",
       "supplier": "LCSC",
@@ -563,7 +563,7 @@
       "qty": 1,
       "value": "PTC 3A/30V",
       "footprint": "FUSE-TH_L12.0-W3.0-P5.10-D0.8-S2.2",
-      "package": "SMD",
+      "package": "THT",
       "hand_solderable": true,
       "supplier_part": "C9900016272",
       "supplier": "LCSC",
@@ -605,7 +605,7 @@
       "qty": 1,
       "value": "24V IN",
       "footprint": "CONN-TH_2P-P3.50_15EDGK-3.5-02P",
-      "package": "SMD",
+      "package": "THT",
       "hand_solderable": true,
       "supplier_part": "C9900094659",
       "supplier": "LCSC",
@@ -625,7 +625,7 @@
       "qty": 1,
       "value": "MOTOR",
       "footprint": "CONN-TH_15EGTRC-3.81-04P-11-00AH",
-      "package": "SMD",
+      "package": "THT",
       "hand_solderable": true,
       "supplier_part": "C9900132811",
       "supplier": "LCSC",
@@ -645,7 +645,7 @@
       "qty": 1,
       "value": "CAN1",
       "footprint": "HDR-TH_2P-P2.54-V-M-1",
-      "package": "SMD",
+      "package": "THT",
       "hand_solderable": true,
       "supplier_part": "C124375",
       "supplier": "LCSC",
@@ -665,7 +665,7 @@
       "qty": 1,
       "value": "CAN2",
       "footprint": "HDR-TH_2P-P2.54-V-M-1",
-      "package": "SMD",
+      "package": "THT",
       "hand_solderable": true,
       "supplier_part": "C124375",
       "supplier": "LCSC",
@@ -685,7 +685,7 @@
       "qty": 1,
       "value": "LIMIT1",
       "footprint": "HDR-TH_2P-P2.54-V-M-1",
-      "package": "SMD",
+      "package": "THT",
       "hand_solderable": true,
       "supplier_part": "C124375",
       "supplier": "LCSC",
@@ -705,7 +705,7 @@
       "qty": 1,
       "value": "LIMIT2",
       "footprint": "HDR-TH_2P-P2.54-V-M-1",
-      "package": "SMD",
+      "package": "THT",
       "hand_solderable": true,
       "supplier_part": "C124375",
       "supplier": "LCSC",
@@ -725,7 +725,7 @@
       "qty": 1,
       "value": "UART",
       "footprint": "HDR-TH_4P-P2.54-V-M",
-      "package": "SMD",
+      "package": "THT",
       "hand_solderable": true,
       "supplier_part": "C124378",
       "supplier": "LCSC",
@@ -745,7 +745,7 @@
       "qty": 1,
       "value": "SWD",
       "footprint": "HDR-TH_4P-P2.54-V-M",
-      "package": "SMD",
+      "package": "THT",
       "hand_solderable": true,
       "supplier_part": "C124378",
       "supplier": "LCSC",
@@ -763,20 +763,20 @@
         "OLED1"
       ],
       "qty": 1,
-      "value": "0.96 OLED I2C",
-      "footprint": "OLED-TH_L27.8-W27.2-P2.54_C9900033791",
-      "package": "SMD",
+      "value": "0.42 寸 OLED I2C 模块（4 针 2.54）+ 4P 2.54 排母",
+      "footprint": "HDR-TH_4P-P2.54-V-M",
+      "package": "THT",
       "hand_solderable": true,
-      "supplier_part": "C5248080",
+      "supplier_part": "C124378",
       "supplier": "LCSC",
       "unit_price_range": {
         "min": 8,
-        "max": 12,
+        "max": 14,
         "moq": 1,
-        "source": "示例估算，待商城核价"
+        "source": "排母 C124378 约 0.2~0.5 元 + 0.42 寸 4 针 I2C OLED 模块约 8~13 元（示例估算，待商城核价）"
       },
       "alternates": [],
-      "source": "一键许愿 42 模板 · 与 eda-bridge/designs/42-stepper.json 同步（立创商城器件库实测选型）"
+      "source": "一键许愿 42 模板 · V1.2 改版：27.8×27.2mm 0.96 寸整板模组（占半板）→ 4P 2.54 排母（C124378）+ 插接 0.42 寸 72×40 I2C OLED 模块（约 12×17mm，SSD1306/SSD1315 兼容），与 eda-bridge/designs/42-stepper.json 同步"
     },
     {
       "designators": [
@@ -800,13 +800,13 @@
     }
   ],
   "generated_by": "一键许愿 42-stepper-ctrl 模板 + 立创器件库选型（与自动绘图 design 同步）",
-  "notes": "PCB 实际器件 75 个（含正面居中 OLED 模块、背面中心 AS5600 磁编码器）；OLED 通过 4P 排针安装于正面，AS5600 贴背面中心对准电机轴磁铁。价格为示例估算，下单前用立创商城实时价复核。",
+  "notes": "PCB 实际器件 75 个。V1.2 布局：顶层 36 个（全部接插件/端子/功率/驱动/主控/0.42 寸 OLED 插接排母/光耦/按键/LED 及少量顶层阻容），底层 39 个（中心 AS5600 磁编码器 + 0603/0805 低矮阻容，高≤1.3mm）；OLED 为 4P 2.54 排母插接 0.42 寸模块，非整板贴装 0.96 寸模组；F1 仍为径向直插自恢复保险（12×4mm 占位，下一版建议换 1812 贴片 PTC，需在 EDA 库新建器件后再替换）。价格为示例估算，下单前用立创商城实时价复核。",
   "totals": {
     "line_count": 37,
     "component_count": 75,
     "estimated_cost": {
       "min": 32.06,
-      "max": 58.39,
+      "max": 60.39,
       "currency": "CNY"
     }
   },
@@ -814,6 +814,6 @@
     "schema_ok": true,
     "cost_ok": true,
     "package_ok": true,
-    "checked_at": "2026-12-20"
+    "checked_at": "2026-12-21"
   }
 }
