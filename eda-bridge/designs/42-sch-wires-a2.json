@@ -5,5137 +5,3984 @@
   "width": 2338,
   "height": 1652
  },
- "note": "离线A*模块内实线布线规划：wires[primary]=带网名折线，branch 不带 net 由落点继承；stubs=25 单位短引线+网名（跨模块/单脚）。由 .workbuddy/tmp/a2_router.mjs 生成。",
- "clusters": [
+ "version": "v3-engineer",
+ "note": "v3 工程师画法（图标式 GND/电源符号+短引线、模块内实线、去耦竖排、跨模块 stub+网名）：数据由真实 EDA 工程导出。wires=合并后的导线（segments=[x1,y1,x2,y2]）；flags=90 个 netflag（rot 为 createNetFlag 入参；dir 为符号伸出方向）。",
+ "blocks": [
   {
-   "block": "mcu",
-   "net": "GND",
-   "pins": [
-    "U1.8",
-    "U1.23",
-    "C6.2",
-    "C7.2",
-    "C16.2",
-    "C17.2",
-    "C18.2",
-    "Y1.2",
-    "Y1.4"
-   ]
+   "id": "pwr-in",
+   "title": "1. 24V 电源输入与保护",
+   "x": 30,
+   "y": 1220,
+   "w": 1120,
+   "h": 400
   },
   {
-   "block": "tmc",
-   "net": "GND",
-   "pins": [
-    "U2.3",
-    "U2.7",
-    "U2.9",
-    "U2.10",
-    "U2.13",
-    "U2.18",
-    "U2.20",
-    "U2.29"
-   ]
+   "id": "pwr-conv",
+   "title": "2. 5V 降压 (MP1584) + 3.3V LDO (AMS1117)",
+   "x": 30,
+   "y": 720,
+   "w": 1120,
+   "h": 480
   },
   {
-   "block": "mcu",
+   "id": "mcu",
+   "title": "3. STM32F103C8T6 主控 + 晶振/复位/去耦",
+   "x": 30,
+   "y": 280,
+   "w": 1120,
+   "h": 420
+  },
+  {
+   "id": "hmi",
+   "title": "4. 按键 / LED 指示",
+   "x": 30,
+   "y": 25,
+   "w": 1120,
+   "h": 235
+  },
+  {
+   "id": "tmc",
+   "title": "5. TMC2209 步进驱动 + 电机接口",
+   "x": 1190,
+   "y": 1195,
+   "w": 1120,
+   "h": 425
+  },
+  {
+   "id": "can",
+   "title": "6. CAN 收发 (SN65HVD230) + 双 CAN 接口",
+   "x": 1190,
+   "y": 890,
+   "w": 1120,
+   "h": 285
+  },
+  {
+   "id": "oled",
+   "title": "7. I2C 外设：OLED + AS5600 磁编码器",
+   "x": 1190,
+   "y": 620,
+   "w": 1120,
+   "h": 250
+  },
+  {
+   "id": "dbg",
+   "title": "8. UART / SWD 调试接口",
+   "x": 1190,
+   "y": 445,
+   "w": 1120,
+   "h": 155
+  },
+  {
+   "id": "limit",
+   "title": "9. 限位开关输入（光耦隔离）",
+   "x": 1190,
+   "y": 205,
+   "w": 1120,
+   "h": 220
+  }
+ ],
+ "flags": [
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 260,
+   "y": 120,
+   "dir": "down",
+   "rot": 0,
+   "block": "hmi"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 480,
+   "y": 120,
+   "dir": "down",
+   "rot": 0,
+   "block": "hmi"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 700,
+   "y": 120,
+   "dir": "down",
+   "rot": 0,
+   "block": "hmi"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 390,
+   "y": 70,
+   "dir": "down",
+   "rot": 0,
+   "block": "hmi"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 730,
+   "y": 70,
+   "dir": "down",
+   "rot": 0,
+   "block": "hmi"
+  },
+  {
+   "kind": "Power",
    "net": "3V3",
-   "pins": [
-    "U1.1",
-    "U1.9",
-    "U1.24",
-    "C6.1",
-    "C7.1",
-    "R5.1"
-   ]
+   "x": 1335,
+   "y": 750,
+   "dir": "up",
+   "rot": 0,
+   "block": "oled"
   },
   {
-   "block": "pwr-in",
-   "net": "VIN_F",
-   "pins": [
-    "Q1.8",
-    "Q1.7",
-    "Q1.6",
-    "Q1.5",
-    "D1.2",
-    "F1.2"
-   ]
-  },
-  {
-   "block": "mcu",
+   "kind": "Ground",
    "net": "GND",
-   "pins": [
-    "U1.35",
-    "U1.47",
-    "C8.2",
-    "C9.2",
-    "R6.2"
-   ]
+   "x": 1335,
+   "y": 720,
+   "dir": "down",
+   "rot": 0,
+   "block": "oled"
   },
   {
-   "block": "can",
-   "net": "CAN_H",
-   "pins": [
-    "U4.7",
-    "D3.1",
-    "R13.1",
-    "J_CAN1.1",
-    "J_CAN2.1"
-   ]
-  },
-  {
-   "block": "can",
-   "net": "CAN_L",
-   "pins": [
-    "U4.6",
-    "D3.2",
-    "R13.2",
-    "J_CAN1.2",
-    "J_CAN2.2"
-   ]
-  },
-  {
-   "block": "oled",
+   "kind": "Ground",
    "net": "GND",
-   "pins": [
-    "C23.2",
-    "U8.4",
-    "U8.5",
-    "U8.8"
-   ]
+   "x": 1465,
+   "y": 720,
+   "dir": "down",
+   "rot": 0,
+   "block": "oled"
   },
   {
-   "block": "mcu",
+   "kind": "Ground",
+   "net": "GND",
+   "x": 1465,
+   "y": 750,
+   "dir": "up",
+   "rot": 180,
+   "block": "oled"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 1880,
+   "y": 775,
+   "dir": "up",
+   "rot": 180,
+   "block": "oled"
+  },
+  {
+   "kind": "Power",
    "net": "3V3",
-   "pins": [
-    "U1.36",
-    "U1.48",
-    "C8.1",
-    "C9.1"
-   ]
+   "x": 1860,
+   "y": 750,
+   "dir": "up",
+   "rot": 0,
+   "block": "oled"
   },
   {
-   "block": "pwr-conv",
-   "net": "SW",
-   "pins": [
-    "U5.1",
-    "D2.1",
-    "L1.1",
-    "C22.1"
-   ]
+   "kind": "Ground",
+   "net": "GND",
+   "x": 1335,
+   "y": 1025,
+   "dir": "down",
+   "rot": 0,
+   "block": "can"
   },
   {
-   "block": "pwr-in",
+   "kind": "Power",
+   "net": "3V3",
+   "x": 1350,
+   "y": 975,
+   "dir": "left",
+   "rot": 270,
+   "block": "can"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 1545,
+   "y": 1055,
+   "dir": "right",
+   "rot": 270,
+   "block": "can"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 170,
+   "y": 1415,
+   "dir": "down",
+   "rot": 0,
+   "block": "pwr-in"
+  },
+  {
+   "kind": "Power",
    "net": "24V",
-   "pins": [
-    "Q1.3",
-    "Q1.2",
-    "Q1.1"
-   ]
+   "x": 1090,
+   "y": 1360,
+   "dir": "up",
+   "rot": 0,
+   "block": "pwr-in"
   },
   {
-   "block": "hmi",
-   "net": "GND",
-   "pins": [
-    "LED1.2",
-    "SW1.4",
-    "SW1.3"
-   ]
-  },
-  {
-   "block": "hmi",
-   "net": "GND",
-   "pins": [
-    "LED2.2",
-    "SW3.4",
-    "SW3.3"
-   ]
-  },
-  {
-   "block": "oled",
-   "net": "3V3",
-   "pins": [
-    "C23.1",
-    "U8.1",
-    "U8.2"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "OSC_IN",
-   "pins": [
-    "U1.5",
-    "C16.1",
-    "Y1.1"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "NRST",
-   "pins": [
-    "U1.7",
-    "C18.1",
-    "R5.2"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "OSC_OUT",
-   "pins": [
-    "U1.6",
-    "C17.1",
-    "Y1.3"
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "GND",
-   "pins": [
-    "D2.2",
-    "C15.2",
-    "C20.2"
-   ]
-  },
-  {
-   "block": "oled",
-   "net": "I2C_SDA",
-   "pins": [
-    "R2.2",
-    "OLED1.4",
-    "U8.6"
-   ]
-  },
-  {
-   "block": "oled",
-   "net": "I2C_SCL",
-   "pins": [
-    "R1.2",
-    "OLED1.3",
-    "U8.7"
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "Q1_G",
-   "pins": [
-    "Q1.4",
-    "R21.2",
-    "R22.1"
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "FB",
-   "pins": [
-    "U5.4",
-    "R17.1",
-    "R16.2"
-   ]
-  },
-  {
-   "block": "hmi",
-   "net": "LED1_R",
-   "pins": [
-    "R15.2",
-    "LED1.1"
-   ]
-  },
-  {
-   "block": "hmi",
-   "net": "LED2_R",
-   "pins": [
-    "R20.2",
-    "LED2.1"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "BOOT0",
-   "pins": [
-    "U1.44",
-    "R6.1"
-   ]
-  },
-  {
-   "block": "hmi",
-   "net": "GND",
-   "pins": [
-    "SW2.4",
-    "SW2.3"
-   ]
-  },
-  {
-   "block": "hmi",
-   "net": "KEY1",
-   "pins": [
-    "SW1.2",
-    "SW1.1"
-   ]
-  },
-  {
-   "block": "hmi",
-   "net": "KEY2",
-   "pins": [
-    "SW2.2",
-    "SW2.1"
-   ]
-  },
-  {
-   "block": "hmi",
-   "net": "KEY3",
-   "pins": [
-    "SW3.2",
-    "SW3.1"
-   ]
-  },
-  {
-   "block": "tmc",
+   "kind": "Power",
    "net": "24V",
-   "pins": [
-    "U2.22",
-    "U2.28"
-   ]
+   "x": 300,
+   "y": 945,
+   "dir": "down",
+   "rot": 180,
+   "block": "pwr-conv"
   },
   {
-   "block": "tmc",
+   "kind": "Ground",
    "net": "GND",
-   "pins": [
-    "C10.2",
-    "R11.2"
-   ]
+   "x": 300,
+   "y": 1040,
+   "dir": "down",
+   "rot": 0,
+   "block": "pwr-conv"
   },
   {
-   "block": "tmc",
-   "net": "GND",
-   "pins": [
-    "C11.2",
-    "R12.2"
-   ]
-  },
-  {
-   "block": "limit",
-   "net": "GND",
-   "pins": [
-    "U6.3",
-    "U7.3"
-   ]
-  },
-  {
-   "block": "limit",
-   "net": "GND",
-   "pins": [
-    "R3.2",
-    "R4.2"
-   ]
-  },
-  {
-   "block": "limit",
+   "kind": "Power",
    "net": "3V3",
-   "pins": [
-    "R8.1",
-    "R9.1"
-   ]
+   "x": 1040,
+   "y": 880,
+   "dir": "up",
+   "rot": 0,
+   "block": "pwr-conv"
   },
   {
-   "block": "limit",
+   "kind": "Power",
+   "net": "3V3",
+   "x": 510,
+   "y": 595,
+   "dir": "up",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Power",
+   "net": "3V3",
+   "x": 430,
+   "y": 490,
+   "dir": "up",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 410,
+   "y": 480,
+   "dir": "down",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Power",
+   "net": "3V3",
+   "x": 510,
+   "y": 340,
+   "dir": "up",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 480,
+   "y": 350,
+   "dir": "down",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Power",
+   "net": "3V3",
+   "x": 800,
+   "y": 475,
+   "dir": "up",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 795,
+   "y": 445,
+   "dir": "down",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Power",
+   "net": "3V3",
+   "x": 750,
+   "y": 595,
+   "dir": "up",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 760,
+   "y": 585,
+   "dir": "down",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Power",
    "net": "24V",
-   "pins": [
-    "J_LIM1.1",
-    "J_LIM2.1"
-   ]
+   "x": 1420,
+   "y": 1420,
+   "dir": "up",
+   "rot": 0,
+   "block": "tmc"
   },
   {
-   "block": "pwr-conv",
+   "kind": "Ground",
    "net": "GND",
-   "pins": [
-    "U5.5",
-    "U5.9"
-   ]
+   "x": 1380,
+   "y": 1330,
+   "dir": "down",
+   "rot": 0,
+   "block": "tmc"
   },
   {
-   "block": "oled",
+   "kind": "Power",
    "net": "3V3",
-   "pins": [
-    "R1.1",
-    "R2.1"
-   ]
+   "x": 1520,
+   "y": 1330,
+   "dir": "down",
+   "rot": 180,
+   "block": "tmc"
   },
   {
-   "block": "pwr-conv",
+   "kind": "Power",
    "net": "3V3",
-   "pins": [
-    "U3.2",
-    "U3.4"
-   ]
+   "x": 1705,
+   "y": 1310,
+   "dir": "down",
+   "rot": 180,
+   "block": "tmc"
   },
   {
-   "block": "pwr-conv",
+   "kind": "Ground",
    "net": "GND",
-   "pins": [
-    "U3.1",
-    "R19.2"
-   ]
+   "x": 1720,
+   "y": 1290,
+   "dir": "down",
+   "rot": 0,
+   "block": "tmc"
   },
   {
-   "block": "pwr-in",
+   "kind": "Ground",
+   "net": "GND",
+   "x": 1750,
+   "y": 1280,
+   "dir": "down",
+   "rot": 0,
+   "block": "tmc"
+  },
+  {
+   "kind": "Power",
    "net": "24V",
-   "pins": [
-    "C1.1",
-    "R21.1"
-   ]
+   "x": 1860,
+   "y": 1375,
+   "dir": "down",
+   "rot": 180,
+   "block": "tmc"
   },
   {
-   "block": "pwr-in",
-   "net": "GND",
-   "pins": [
-    "C2.2",
-    "R22.2"
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_BRA",
-   "pins": [
-    "U2.23",
-    "R11.1"
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "3V3",
-   "pins": [
-    "U2.15",
-    "U2.17"
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "BUCK_EN",
-   "pins": [
-    "U5.2",
-    "R18.2"
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "GND",
-   "pins": [
-    "C21.2",
-    "R17.2"
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "GND",
-   "pins": [
-    "D1.1",
-    "C5.2"
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "GND",
-   "pins": [
-    "C1.2",
-    "J_PWR.2"
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "COMP_RC",
-   "pins": [
-    "C15.1",
-    "R23.2"
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "VIN_RAW",
-   "pins": [
-    "F1.1",
-    "J_PWR.1"
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "FREQ",
-   "pins": [
-    "U5.6",
-    "R19.1"
-   ]
-  },
-  {
-   "block": "limit",
-   "net": "LIM1_IN",
-   "pins": [
-    "U6.1",
-    "J_LIM1.2"
-   ]
-  },
-  {
-   "block": "limit",
-   "net": "LIM2_IN",
-   "pins": [
-    "U7.1",
-    "J_LIM2.2"
-   ]
-  },
-  {
-   "block": "can",
-   "net": "CAN_RS",
-   "pins": [
-    "U4.8",
-    "R7.1"
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "BST",
-   "pins": [
-    "U5.8",
-    "C22.2"
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_CPO",
-   "pins": [
-    "U2.4",
-    "C12.1"
-   ]
-  },
-  {
-   "block": "limit",
-   "net": "LIM1_R",
-   "pins": [
-    "U6.2",
-    "R3.1"
-   ]
-  },
-  {
-   "block": "limit",
-   "net": "LIM2_R",
-   "pins": [
-    "U7.2",
-    "R4.1"
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_CPI",
-   "pins": [
-    "U2.5",
-    "C12.2"
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_BRB",
-   "pins": [
-    "U2.27",
-    "R12.1"
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "COMP",
-   "pins": [
-    "U5.3",
-    "R23.1"
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_5VOUT",
-   "pins": [
-    "U2.8",
-    "C11.1"
-   ]
-  },
-  {
-   "block": "limit",
-   "net": "LIM1_OUT",
-   "pins": [
-    "U6.4",
-    "R8.2"
-   ]
-  },
-  {
-   "block": "limit",
-   "net": "LIM2_OUT",
-   "pins": [
-    "U7.4",
-    "R9.2"
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_VCP",
-   "pins": [
-    "U2.6",
-    "C13.1"
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_OA1",
-   "pins": [
-    "U2.24",
-    "J_MOTOR.1"
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_OA2",
-   "pins": [
-    "U2.21",
-    "J_MOTOR.2"
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_OB1",
-   "pins": [
-    "U2.26",
-    "J_MOTOR.3"
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_ENN",
-   "pins": [
-    "U2.2",
-    "R10.1"
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_UART",
-   "pins": [
-    "U2.14",
-    "R14.2"
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_OB2",
-   "pins": [
-    "U2.1",
-    "J_MOTOR.4"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "TMC_STEP",
-   "pins": [
-    "U1.10"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "TMC_DIR",
-   "pins": [
-    "U1.11"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "TMC_ENN",
-   "pins": [
-    "U1.12"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "TMC_UART",
-   "pins": [
-    "U1.13"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "TMC_TX",
-   "pins": [
-    "U1.14"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "KEY1",
-   "pins": [
-    "U1.15"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "KEY2",
-   "pins": [
-    "U1.16"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "KEY3",
-   "pins": [
-    "U1.17"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "LED1_DRV",
-   "pins": [
-    "U1.18"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "LED2_DRV",
-   "pins": [
-    "U1.19"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "LIM1_OUT",
-   "pins": [
-    "U1.25"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "LIM2_OUT",
-   "pins": [
-    "U1.26"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "MCU_TX",
-   "pins": [
-    "U1.30"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "MCU_RX",
-   "pins": [
-    "U1.31"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "CAN_RX",
-   "pins": [
-    "U1.32"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "CAN_TX",
-   "pins": [
-    "U1.33"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "SWDIO",
-   "pins": [
-    "U1.34"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "SWCLK",
-   "pins": [
-    "U1.37"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "I2C_SCL",
-   "pins": [
-    "U1.42"
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "I2C_SDA",
-   "pins": [
-    "U1.43"
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "GND",
-   "pins": [
-    "R10.2"
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "3V3",
-   "pins": [
-    "C10.1"
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_STEP",
-   "pins": [
-    "U2.16"
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_DIR",
-   "pins": [
-    "U2.19"
-   ]
-  },
-  {
-   "block": "tmc",
+   "kind": "Power",
    "net": "24V",
-   "pins": [
-    "C13.2"
-   ]
+   "x": 1720,
+   "y": 1455,
+   "dir": "up",
+   "rot": 0,
+   "block": "tmc"
   },
   {
-   "block": "pwr-conv",
+   "kind": "Ground",
    "net": "GND",
-   "pins": [
-    "C3.2"
-   ]
+   "x": 1700,
+   "y": 1490,
+   "dir": "up",
+   "rot": 180,
+   "block": "tmc"
   },
   {
-   "block": "pwr-conv",
-   "net": "GND",
-   "pins": [
-    "C4.2"
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "GND",
-   "pins": [
-    "C19.2"
-   ]
-  },
-  {
-   "block": "pwr-conv",
+   "kind": "Power",
    "net": "3V3",
-   "pins": [
-    "C4.1"
-   ]
+   "x": 1480,
+   "y": 545,
+   "dir": "up",
+   "rot": 0,
+   "block": "dbg"
   },
   {
-   "block": "pwr-conv",
+   "kind": "Ground",
+   "net": "GND",
+   "x": 1480,
+   "y": 485,
+   "dir": "down",
+   "rot": 0,
+   "block": "dbg"
+  },
+  {
+   "kind": "Power",
    "net": "3V3",
-   "pins": [
-    "C20.1"
-   ]
+   "x": 1880,
+   "y": 545,
+   "dir": "up",
+   "rot": 0,
+   "block": "dbg"
   },
   {
-   "block": "pwr-conv",
-   "net": "5V",
-   "pins": [
-    "U3.3"
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "5V",
-   "pins": [
-    "L1.2"
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "5V",
-   "pins": [
-    "C3.1"
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "5V",
-   "pins": [
-    "C19.1"
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "5V",
-   "pins": [
-    "C21.1"
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "5V",
-   "pins": [
-    "R16.1"
-   ]
-  },
-  {
-   "block": "can",
-   "net": "CAN_TX",
-   "pins": [
-    "U4.1"
-   ]
-  },
-  {
-   "block": "can",
+   "kind": "Ground",
    "net": "GND",
-   "pins": [
-    "U4.2"
-   ]
+   "x": 1880,
+   "y": 485,
+   "dir": "down",
+   "rot": 0,
+   "block": "dbg"
   },
   {
-   "block": "can",
-   "net": "GND",
-   "pins": [
-    "D3.3"
-   ]
-  },
-  {
-   "block": "can",
-   "net": "GND",
-   "pins": [
-    "R7.2"
-   ]
-  },
-  {
-   "block": "can",
-   "net": "3V3",
-   "pins": [
-    "U4.3"
-   ]
-  },
-  {
-   "block": "can",
-   "net": "CAN_RX",
-   "pins": [
-    "U4.4"
-   ]
-  },
-  {
-   "block": "pwr-conv",
+   "kind": "Power",
    "net": "24V",
-   "pins": [
-    "U5.7"
-   ]
+   "x": 1275,
+   "y": 300,
+   "dir": "down",
+   "rot": 180,
+   "block": "limit"
   },
   {
-   "block": "pwr-conv",
-   "net": "24V",
-   "pins": [
-    "R18.1"
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "24V",
-   "pins": [
-    "C2.1"
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "24V",
-   "pins": [
-    "C5.1"
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "24V",
-   "pins": [
-    "C14.1"
-   ]
-  },
-  {
-   "block": "pwr-in",
+   "kind": "Ground",
    "net": "GND",
-   "pins": [
-    "C14.2"
-   ]
+   "x": 1420,
+   "y": 305,
+   "dir": "left",
+   "rot": 90,
+   "block": "limit"
   },
   {
-   "block": "oled",
+   "kind": "Power",
    "net": "3V3",
-   "pins": [
-    "OLED1.2"
-   ]
+   "x": 1700,
+   "y": 375,
+   "dir": "up",
+   "rot": 0,
+   "block": "limit"
   },
   {
-   "block": "oled",
+   "kind": "Ground",
    "net": "GND",
-   "pins": [
-    "OLED1.1"
-   ]
+   "x": 1595,
+   "y": 305,
+   "dir": "right",
+   "rot": 270,
+   "block": "limit"
   },
   {
-   "block": "tmc",
-   "net": "TMC_TX",
-   "pins": [
-    "R14.1"
-   ]
+   "kind": "Power",
+   "net": "24V",
+   "x": 1275,
+   "y": 230,
+   "dir": "down",
+   "rot": 180,
+   "block": "limit"
   },
   {
-   "block": "hmi",
-   "net": "LED1_DRV",
-   "pins": [
-    "R15.1"
-   ]
+   "kind": "Ground",
+   "net": "GND",
+   "x": 1420,
+   "y": 235,
+   "dir": "left",
+   "rot": 90,
+   "block": "limit"
   },
   {
-   "block": "hmi",
-   "net": "LED2_DRV",
-   "pins": [
-    "R20.1"
-   ]
-  },
-  {
-   "block": "dbg",
+   "kind": "Power",
    "net": "3V3",
-   "pins": [
-    "J_UART.1"
-   ]
+   "x": 1690,
+   "y": 295,
+   "dir": "left",
+   "rot": 270,
+   "block": "limit"
   },
   {
-   "block": "dbg",
+   "kind": "Ground",
+   "net": "GND",
+   "x": 1595,
+   "y": 235,
+   "dir": "right",
+   "rot": 270,
+   "block": "limit"
+  },
+  {
+   "kind": "Power",
    "net": "3V3",
-   "pins": [
-    "J_SWD.1"
-   ]
+   "x": 1620,
+   "y": 790,
+   "dir": "up",
+   "rot": 0,
+   "block": "oled"
   },
   {
-   "block": "dbg",
-   "net": "MCU_TX",
-   "pins": [
-    "J_UART.2"
-   ]
+   "kind": "Power",
+   "net": "3V3",
+   "x": 1670,
+   "y": 715,
+   "dir": "left",
+   "rot": 270,
+   "block": "oled"
   },
   {
-   "block": "dbg",
-   "net": "MCU_RX",
-   "pins": [
-    "J_UART.3"
-   ]
+   "kind": "Power",
+   "net": "3V3",
+   "x": 1270,
+   "y": 720,
+   "dir": "up",
+   "rot": 0,
+   "block": "oled"
   },
   {
-   "block": "dbg",
+   "kind": "Ground",
    "net": "GND",
-   "pins": [
-    "J_UART.4"
-   ]
+   "x": 1270,
+   "y": 660,
+   "dir": "down",
+   "rot": 0,
+   "block": "oled"
   },
   {
-   "block": "dbg",
+   "kind": "Ground",
    "net": "GND",
-   "pins": [
-    "J_SWD.4"
-   ]
+   "x": 2235,
+   "y": 1020,
+   "dir": "right",
+   "rot": 270,
+   "block": "can"
   },
   {
-   "block": "dbg",
-   "net": "SWDIO",
-   "pins": [
-    "J_SWD.2"
-   ]
+   "kind": "Ground",
+   "net": "GND",
+   "x": 400,
+   "y": 1325,
+   "dir": "down",
+   "rot": 0,
+   "block": "pwr-in"
   },
   {
-   "block": "dbg",
-   "net": "SWCLK",
-   "pins": [
-    "J_SWD.3"
-   ]
+   "kind": "Power",
+   "net": "24V",
+   "x": 740,
+   "y": 1495,
+   "dir": "up",
+   "rot": 0,
+   "block": "pwr-in"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 740,
+   "y": 1395,
+   "dir": "down",
+   "rot": 0,
+   "block": "pwr-in"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 780,
+   "y": 1310,
+   "dir": "down",
+   "rot": 0,
+   "block": "pwr-in"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 860,
+   "y": 1310,
+   "dir": "down",
+   "rot": 0,
+   "block": "pwr-in"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 940,
+   "y": 1310,
+   "dir": "down",
+   "rot": 0,
+   "block": "pwr-in"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 1020,
+   "y": 1310,
+   "dir": "down",
+   "rot": 0,
+   "block": "pwr-in"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 260,
+   "y": 955,
+   "dir": "down",
+   "rot": 0,
+   "block": "pwr-conv"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 380,
+   "y": 955,
+   "dir": "down",
+   "rot": 0,
+   "block": "pwr-conv"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 445,
+   "y": 870,
+   "dir": "down",
+   "rot": 0,
+   "block": "pwr-conv"
+  },
+  {
+   "kind": "Power",
+   "net": "24V",
+   "x": 490,
+   "y": 1065,
+   "dir": "up",
+   "rot": 0,
+   "block": "pwr-conv"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 630,
+   "y": 1045,
+   "dir": "down",
+   "rot": 0,
+   "block": "pwr-conv"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 1090,
+   "y": 1005,
+   "dir": "down",
+   "rot": 0,
+   "block": "pwr-conv"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 615,
+   "y": 935,
+   "dir": "down",
+   "rot": 0,
+   "block": "pwr-conv"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 660,
+   "y": 935,
+   "dir": "down",
+   "rot": 0,
+   "block": "pwr-conv"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 705,
+   "y": 935,
+   "dir": "down",
+   "rot": 0,
+   "block": "pwr-conv"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 1055,
+   "y": 910,
+   "dir": "right",
+   "rot": 270,
+   "block": "pwr-conv"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 920,
+   "y": 830,
+   "dir": "down",
+   "rot": 0,
+   "block": "pwr-conv"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 990,
+   "y": 830,
+   "dir": "down",
+   "rot": 0,
+   "block": "pwr-conv"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 360,
+   "y": 580,
+   "dir": "left",
+   "rot": 90,
+   "block": "mcu"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 330,
+   "y": 575,
+   "dir": "down",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 300,
+   "y": 605,
+   "dir": "up",
+   "rot": 180,
+   "block": "mcu"
+  },
+  {
+   "kind": "Power",
+   "net": "3V3",
+   "x": 330,
+   "y": 515,
+   "dir": "up",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 320,
+   "y": 480,
+   "dir": "left",
+   "rot": 90,
+   "block": "mcu"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 850,
+   "y": 545,
+   "dir": "down",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Power",
+   "net": "3V3",
+   "x": 810,
+   "y": 355,
+   "dir": "up",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 810,
+   "y": 295,
+   "dir": "down",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Power",
+   "net": "3V3",
+   "x": 890,
+   "y": 355,
+   "dir": "up",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 890,
+   "y": 295,
+   "dir": "down",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Power",
+   "net": "3V3",
+   "x": 970,
+   "y": 355,
+   "dir": "up",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 970,
+   "y": 295,
+   "dir": "down",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Power",
+   "net": "3V3",
+   "x": 1050,
+   "y": 355,
+   "dir": "up",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 1050,
+   "y": 295,
+   "dir": "down",
+   "rot": 0,
+   "block": "mcu"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 1830,
+   "y": 1415,
+   "dir": "right",
+   "rot": 270,
+   "block": "tmc"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 1820,
+   "y": 1455,
+   "dir": "up",
+   "rot": 180,
+   "block": "tmc"
+  },
+  {
+   "kind": "Ground",
+   "net": "GND",
+   "x": 435,
+   "y": 560,
+   "dir": "right",
+   "rot": 270,
+   "block": "mcu"
   }
  ],
  "wires": [
   {
-   "block": "mcu",
-   "net": "GND",
-   "primary": true,
-   "kind": "cluster",
-   "key": "mcu|GND|61|0",
-   "pts": [
-    {
-     "x": 160,
-     "y": 515
-    },
-    {
-     "x": 145,
-     "y": 515
-    },
-    {
-     "x": 145,
-     "y": 490
-    },
-    {
-     "x": 170,
-     "y": 490
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "mcu|GND|61|1",
-   "pts": [
-    {
-     "x": 160,
-     "y": 580
-    },
-    {
-     "x": 145,
-     "y": 580
-    },
-    {
-     "x": 145,
-     "y": 515
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "mcu|GND|61|2",
-   "pts": [
-    {
-     "x": 255,
-     "y": 585
-    },
-    {
-     "x": 215,
-     "y": 585
-    },
-    {
-     "x": 215,
-     "y": 570
-    },
-    {
-     "x": 145,
-     "y": 570
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "mcu|GND|61|3",
-   "pts": [
-    {
-     "x": 280,
-     "y": 610
-    },
-    {
-     "x": 250,
-     "y": 610
-    },
-    {
-     "x": 250,
-     "y": 585
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "mcu|GND|61|4",
-   "pts": [
-    {
-     "x": 280,
-     "y": 530
-    },
-    {
-     "x": 145,
-     "y": 530
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "mcu|GND|61|5",
-   "pts": [
-    {
-     "x": 315,
-     "y": 565
-    },
-    {
-     "x": 330,
-     "y": 565
-    },
-    {
-     "x": 330,
-     "y": 600
-    },
-    {
-     "x": 250,
-     "y": 600
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "mcu|GND|61|6",
-   "pts": [
-    {
-     "x": 365,
-     "y": 540
-    },
-    {
-     "x": 330,
-     "y": 540
-    },
-    {
-     "x": 330,
-     "y": 565
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "mcu|GND|61|7",
-   "pts": [
-    {
-     "x": 365,
-     "y": 390
-    },
-    {
-     "x": 275,
-     "y": 390
-    },
-    {
-     "x": 275,
-     "y": 530
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "GND",
-   "primary": true,
-   "kind": "cluster",
-   "key": "tmc|GND|62|0",
-   "pts": [
-    {
-     "x": 1410,
-     "y": 1400
-    },
-    {
-     "x": 1395,
-     "y": 1400
-    },
-    {
-     "x": 1395,
-     "y": 1390
-    },
-    {
-     "x": 1410,
-     "y": 1390
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "tmc|GND|62|1",
-   "pts": [
-    {
-     "x": 1410,
-     "y": 1420
-    },
-    {
-     "x": 1395,
-     "y": 1420
-    },
-    {
-     "x": 1395,
-     "y": 1400
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "tmc|GND|62|2",
-   "pts": [
-    {
-     "x": 1410,
-     "y": 1360
-    },
-    {
-     "x": 1395,
-     "y": 1360
-    },
-    {
-     "x": 1395,
-     "y": 1390
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "tmc|GND|62|3",
-   "pts": [
-    {
-     "x": 1410,
-     "y": 1460
-    },
-    {
-     "x": 1395,
-     "y": 1460
-    },
-    {
-     "x": 1395,
-     "y": 1420
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "tmc|GND|62|4",
-   "pts": [
-    {
-     "x": 1530,
-     "y": 1365
-    },
-    {
-     "x": 1565,
-     "y": 1365
-    },
-    {
-     "x": 1565,
-     "y": 1325
-    },
-    {
-     "x": 1395,
-     "y": 1325
-    },
-    {
-     "x": 1395,
-     "y": 1360
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "tmc|GND|62|5",
-   "pts": [
-    {
-     "x": 1530,
-     "y": 1385
-    },
-    {
-     "x": 1565,
-     "y": 1385
-    },
-    {
-     "x": 1565,
-     "y": 1365
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "tmc|GND|62|6",
-   "pts": [
-    {
-     "x": 1530,
-     "y": 1475
-    },
-    {
-     "x": 1545,
-     "y": 1475
-    },
-    {
-     "x": 1545,
-     "y": 1385
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "3V3",
-   "primary": true,
-   "kind": "cluster",
-   "key": "mcu|3V3|63|0",
-   "pts": [
-    {
-     "x": 365,
-     "y": 610
-    },
-    {
-     "x": 320,
-     "y": 610
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "3V3",
-   "primary": false,
-   "kind": "cluster",
-   "key": "mcu|3V3|63|1",
-   "pts": [
-    {
-     "x": 365,
-     "y": 530
-    },
-    {
-     "x": 350,
-     "y": 530
-    },
-    {
-     "x": 350,
-     "y": 610
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "3V3",
-   "primary": false,
-   "kind": "cluster",
-   "key": "mcu|3V3|63|2",
-   "pts": [
-    {
-     "x": 320,
-     "y": 530
-    },
-    {
-     "x": 350,
-     "y": 530
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "3V3",
-   "primary": false,
-   "kind": "cluster",
-   "key": "mcu|3V3|63|3",
-   "pts": [
-    {
-     "x": 250,
-     "y": 550
-    },
-    {
-     "x": 235,
-     "y": 550
-    },
-    {
-     "x": 235,
-     "y": 540
-    },
-    {
-     "x": 325,
-     "y": 540
-    },
-    {
-     "x": 325,
-     "y": 530
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "3V3",
-   "primary": false,
-   "kind": "cluster",
-   "key": "mcu|3V3|63|4",
-   "pts": [
-    {
-     "x": 365,
-     "y": 380
-    },
-    {
-     "x": 330,
-     "y": 380
-    },
-    {
-     "x": 330,
-     "y": 530
-    }
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "VIN_F",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-in|VIN_F|64|0",
-   "pts": [
-    {
-     "x": 1035,
-     "y": 1555
-    },
-    {
-     "x": 1050,
-     "y": 1555
-    },
-    {
-     "x": 1050,
-     "y": 1545
-    },
-    {
-     "x": 1035,
-     "y": 1545
-    }
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "VIN_F",
-   "primary": false,
-   "kind": "cluster",
-   "key": "pwr-in|VIN_F|64|1",
-   "pts": [
-    {
-     "x": 1035,
-     "y": 1535
-    },
-    {
-     "x": 1050,
-     "y": 1535
-    },
-    {
-     "x": 1050,
-     "y": 1545
-    }
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "VIN_F",
-   "primary": false,
-   "kind": "cluster",
-   "key": "pwr-in|VIN_F|64|2",
-   "pts": [
-    {
-     "x": 1035,
-     "y": 1525
-    },
-    {
-     "x": 1050,
-     "y": 1525
-    },
-    {
-     "x": 1050,
-     "y": 1535
-    }
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "VIN_F",
-   "primary": false,
-   "kind": "cluster",
-   "key": "pwr-in|VIN_F|64|3",
-   "pts": [
-    {
-     "x": 770,
-     "y": 1540
-    },
-    {
-     "x": 965,
-     "y": 1540
-    },
-    {
-     "x": 965,
-     "y": 1510
-    },
-    {
-     "x": 1040,
-     "y": 1510
-    },
-    {
-     "x": 1040,
-     "y": 1525
-    }
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "VIN_F",
-   "primary": false,
-   "kind": "cluster",
-   "key": "pwr-in|VIN_F|64|4",
-   "pts": [
-    {
-     "x": 470,
-     "y": 1540
-    },
-    {
-     "x": 705,
-     "y": 1540
-    },
-    {
-     "x": 705,
-     "y": 1550
-    },
-    {
-     "x": 775,
-     "y": 1550
-    },
-    {
-     "x": 775,
-     "y": 1540
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "GND",
-   "primary": true,
-   "kind": "cluster",
-   "key": "mcu|GND|65|0",
-   "pts": [
-    {
-     "x": 535,
-     "y": 600
-    },
-    {
-     "x": 625,
-     "y": 600
-    },
-    {
-     "x": 625,
-     "y": 570
-    },
-    {
-     "x": 610,
-     "y": 570
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "mcu|GND|65|1",
-   "pts": [
-    {
-     "x": 690,
-     "y": 600
-    },
-    {
-     "x": 705,
-     "y": 600
-    },
-    {
-     "x": 705,
-     "y": 590
-    },
-    {
-     "x": 625,
-     "y": 590
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "mcu|GND|65|2",
-   "pts": [
-    {
-     "x": 690,
-     "y": 490
-    },
-    {
-     "x": 705,
-     "y": 490
-    },
-    {
-     "x": 705,
-     "y": 590
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "mcu|GND|65|3",
-   "pts": [
-    {
-     "x": 535,
-     "y": 480
-    },
-    {
-     "x": 695,
-     "y": 480
-    },
-    {
-     "x": 695,
-     "y": 490
-    }
-   ]
-  },
-  {
-   "block": "can",
-   "net": "CAN_H",
-   "primary": true,
-   "kind": "cluster",
-   "key": "can|CAN_H|66|0",
-   "pts": [
-    {
-     "x": 1910,
-     "y": 1075
-    },
-    {
-     "x": 1895,
-     "y": 1075
-    },
-    {
-     "x": 1895,
-     "y": 995
-    },
-    {
-     "x": 1910,
-     "y": 995
-    }
-   ]
-  },
-  {
-   "block": "can",
-   "net": "CAN_H",
-   "primary": false,
-   "kind": "cluster",
-   "key": "can|CAN_H|66|1",
-   "pts": [
-    {
-     "x": 1635,
-     "y": 995
-    },
-    {
-     "x": 1620,
-     "y": 995
-    },
-    {
-     "x": 1620,
-     "y": 1010
-    },
-    {
-     "x": 1895,
-     "y": 1010
-    }
-   ]
-  },
-  {
-   "block": "can",
-   "net": "CAN_H",
-   "primary": false,
-   "kind": "cluster",
-   "key": "can|CAN_H|66|2",
-   "pts": [
-    {
-     "x": 2195,
-     "y": 1010
-    },
-    {
-     "x": 2195,
-     "y": 970
-    },
-    {
-     "x": 1895,
-     "y": 970
-    },
-    {
-     "x": 1895,
-     "y": 995
-    }
-   ]
-  },
-  {
-   "block": "can",
-   "net": "CAN_H",
-   "primary": false,
-   "kind": "cluster",
-   "key": "can|CAN_H|66|3",
-   "pts": [
-    {
-     "x": 1325,
-     "y": 1080
-    },
-    {
-     "x": 1620,
-     "y": 1080
-    },
-    {
-     "x": 1620,
-     "y": 1010
-    }
-   ]
-  },
-  {
-   "block": "can",
-   "net": "CAN_L",
-   "primary": true,
-   "kind": "cluster",
-   "key": "can|CAN_L|67|0",
-   "pts": [
-    {
-     "x": 1950,
-     "y": 1075
-    },
-    {
-     "x": 1965,
-     "y": 1075
-    },
-    {
-     "x": 1965,
-     "y": 1085
-    },
-    {
-     "x": 1885,
-     "y": 1085
-    },
-    {
-     "x": 1885,
-     "y": 985
-    },
-    {
-     "x": 1910,
-     "y": 985
-    }
-   ]
-  },
-  {
-   "block": "can",
-   "net": "CAN_L",
-   "primary": false,
-   "kind": "cluster",
-   "key": "can|CAN_L|67|1",
-   "pts": [
-    {
-     "x": 1635,
-     "y": 985
-    },
-    {
-     "x": 1620,
-     "y": 985
-    },
-    {
-     "x": 1620,
-     "y": 970
-    },
-    {
-     "x": 1885,
-     "y": 970
-    },
-    {
-     "x": 1885,
-     "y": 985
-    }
-   ]
-  },
-  {
-   "block": "can",
-   "net": "CAN_L",
-   "primary": false,
-   "kind": "cluster",
-   "key": "can|CAN_L|67|2",
-   "pts": [
-    {
-     "x": 2235,
-     "y": 1010
-    },
-    {
-     "x": 2235,
-     "y": 960
-    },
-    {
-     "x": 1885,
-     "y": 960
-    },
-    {
-     "x": 1885,
-     "y": 970
-    }
-   ]
-  },
-  {
-   "block": "can",
-   "net": "CAN_L",
-   "primary": false,
-   "kind": "cluster",
-   "key": "can|CAN_L|67|3",
-   "pts": [
-    {
-     "x": 1325,
-     "y": 1070
-    },
-    {
-     "x": 1610,
-     "y": 1070
-    },
-    {
-     "x": 1610,
-     "y": 985
-    },
-    {
-     "x": 1620,
-     "y": 985
-    }
-   ]
-  },
-  {
-   "block": "oled",
-   "net": "GND",
-   "primary": true,
-   "kind": "cluster",
-   "key": "oled|GND|68|0",
-   "pts": [
-    {
-     "x": 1470,
-     "y": 725
-    },
-    {
-     "x": 1485,
-     "y": 725
-    },
-    {
-     "x": 1485,
-     "y": 755
-    },
-    {
-     "x": 1470,
-     "y": 755
-    }
-   ]
-  },
-  {
-   "block": "oled",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "oled|GND|68|1",
-   "pts": [
-    {
-     "x": 1370,
-     "y": 725
-    },
-    {
-     "x": 1355,
-     "y": 725
-    },
-    {
-     "x": 1355,
-     "y": 710
-    },
-    {
-     "x": 1475,
-     "y": 710
-    },
-    {
-     "x": 1475,
-     "y": 725
-    }
-   ]
-  },
-  {
-   "block": "oled",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "oled|GND|68|2",
-   "pts": [
-    {
-     "x": 1370,
-     "y": 660
-    },
-    {
-     "x": 1385,
-     "y": 660
-    },
-    {
-     "x": 1385,
-     "y": 710
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "3V3",
-   "primary": true,
-   "kind": "cluster",
-   "key": "mcu|3V3|69|0",
-   "pts": [
-    {
-     "x": 650,
-     "y": 490
-    },
-    {
-     "x": 635,
-     "y": 490
-    },
-    {
-     "x": 635,
-     "y": 600
-    },
-    {
-     "x": 650,
-     "y": 600
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "3V3",
-   "primary": false,
-   "kind": "cluster",
-   "key": "mcu|3V3|69|1",
-   "pts": [
-    {
-     "x": 535,
-     "y": 490
-    },
-    {
-     "x": 635,
-     "y": 490
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "3V3",
-   "primary": false,
-   "kind": "cluster",
-   "key": "mcu|3V3|69|2",
-   "pts": [
-    {
-     "x": 535,
-     "y": 610
-    },
-    {
-     "x": 635,
-     "y": 610
-    },
-    {
-     "x": 635,
-     "y": 600
-    }
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "SW",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-conv|SW|70|0",
-   "pts": [
-    {
-     "x": 505,
-     "y": 1110
-    },
-    {
-     "x": 390,
-     "y": 1110
-    },
-    {
-     "x": 390,
-     "y": 1000
-    },
-    {
-     "x": 405,
-     "y": 1000
-    }
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "SW",
-   "primary": false,
-   "kind": "cluster",
-   "key": "pwr-conv|SW|70|1",
-   "pts": [
-    {
-     "x": 140,
-     "y": 1125
-    },
-    {
-     "x": 125,
-     "y": 1125
-    },
-    {
-     "x": 125,
-     "y": 1080
-    },
-    {
-     "x": 390,
-     "y": 1080
-    }
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "SW",
-   "primary": false,
-   "kind": "cluster",
-   "key": "pwr-conv|SW|70|2",
-   "pts": [
-    {
-     "x": 685,
-     "y": 1000
-    },
-    {
-     "x": 500,
-     "y": 1000
-    },
-    {
-     "x": 500,
-     "y": 1110
-    }
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "24V",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-in|24V|71|0",
-   "pts": [
-    {
-     "x": 980,
-     "y": 1535
-    },
-    {
-     "x": 960,
-     "y": 1535
-    },
-    {
-     "x": 960,
-     "y": 1545
-    },
-    {
-     "x": 980,
-     "y": 1545
-    }
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "24V",
-   "primary": false,
-   "kind": "cluster",
-   "key": "pwr-in|24V|71|1",
-   "pts": [
-    {
-     "x": 980,
-     "y": 1555
-    },
-    {
-     "x": 965,
-     "y": 1555
-    },
-    {
-     "x": 965,
-     "y": 1545
-    }
-   ]
-  },
-  {
-   "block": "hmi",
-   "net": "GND",
-   "primary": true,
-   "kind": "cluster",
-   "key": "hmi|GND|72|0",
-   "pts": [
-    {
-     "x": 270,
-     "y": 165
-    },
-    {
-     "x": 285,
-     "y": 165
-    },
-    {
-     "x": 285,
-     "y": 160
-    },
-    {
-     "x": 215,
-     "y": 160
-    },
-    {
-     "x": 215,
-     "y": 165
-    },
-    {
-     "x": 230,
-     "y": 165
-    }
-   ]
-  },
-  {
-   "block": "hmi",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "hmi|GND|72|1",
-   "pts": [
-    {
-     "x": 270,
-     "y": 90
-    },
-    {
-     "x": 285,
-     "y": 90
-    },
-    {
-     "x": 285,
-     "y": 160
-    }
-   ]
-  },
-  {
-   "block": "hmi",
-   "net": "GND",
-   "primary": true,
-   "kind": "cluster",
-   "key": "hmi|GND|73|0",
-   "pts": [
-    {
-     "x": 910,
-     "y": 165
-    },
-    {
-     "x": 925,
-     "y": 165
-    },
-    {
-     "x": 925,
-     "y": 160
-    },
-    {
-     "x": 855,
-     "y": 160
-    },
-    {
-     "x": 855,
-     "y": 165
-    },
-    {
-     "x": 870,
-     "y": 165
-    }
-   ]
-  },
-  {
-   "block": "hmi",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "hmi|GND|73|1",
-   "pts": [
-    {
-     "x": 870,
-     "y": 90
-    },
-    {
-     "x": 885,
-     "y": 90
-    },
-    {
-     "x": 885,
-     "y": 160
-    }
-   ]
-  },
-  {
-   "block": "oled",
-   "net": "3V3",
-   "primary": true,
-   "kind": "cluster",
-   "key": "oled|3V3|74|0",
-   "pts": [
-    {
-     "x": 1370,
-     "y": 755
-    },
-    {
-     "x": 1355,
-     "y": 755
-    },
-    {
-     "x": 1355,
-     "y": 745
-    },
-    {
-     "x": 1370,
-     "y": 745
-    }
-   ]
-  },
-  {
-   "block": "oled",
-   "net": "3V3",
-   "primary": false,
-   "kind": "cluster",
-   "key": "oled|3V3|74|1",
-   "pts": [
-    {
-     "x": 1330,
-     "y": 660
-    },
-    {
-     "x": 1315,
-     "y": 660
-    },
-    {
-     "x": 1315,
-     "y": 745
-    },
-    {
-     "x": 1355,
-     "y": 745
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "OSC_IN",
-   "primary": true,
-   "kind": "cluster",
-   "key": "mcu|OSC_IN|75|0",
-   "pts": [
-    {
-     "x": 200,
-     "y": 580
-    },
-    {
-     "x": 225,
-     "y": 580
-    },
-    {
-     "x": 225,
-     "y": 565
-    },
-    {
-     "x": 255,
-     "y": 565
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "OSC_IN",
-   "primary": false,
-   "kind": "cluster",
-   "key": "mcu|OSC_IN|75|1",
-   "pts": [
-    {
-     "x": 365,
-     "y": 570
-    },
-    {
-     "x": 340,
-     "y": 570
-    },
-    {
-     "x": 340,
-     "y": 620
-    },
-    {
-     "x": 205,
-     "y": 620
-    },
-    {
-     "x": 205,
-     "y": 580
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "NRST",
-   "primary": true,
-   "kind": "cluster",
-   "key": "mcu|NRST|76|0",
-   "pts": [
-    {
-     "x": 365,
-     "y": 550
-    },
-    {
-     "x": 290,
-     "y": 550
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "NRST",
-   "primary": false,
-   "kind": "cluster",
-   "key": "mcu|NRST|76|1",
-   "pts": [
-    {
-     "x": 210,
-     "y": 490
-    },
-    {
-     "x": 265,
-     "y": 490
-    },
-    {
-     "x": 265,
-     "y": 545
-    },
-    {
-     "x": 295,
-     "y": 545
-    },
-    {
-     "x": 295,
-     "y": 550
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "OSC_OUT",
-   "primary": true,
-   "kind": "cluster",
-   "key": "mcu|OSC_OUT|77|0",
-   "pts": [
-    {
-     "x": 365,
-     "y": 560
-    },
-    {
-     "x": 335,
-     "y": 560
-    },
-    {
-     "x": 335,
-     "y": 585
-    },
-    {
-     "x": 315,
-     "y": 585
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "OSC_OUT",
-   "primary": false,
-   "kind": "cluster",
-   "key": "mcu|OSC_OUT|77|1",
-   "pts": [
-    {
-     "x": 200,
-     "y": 515
-    },
-    {
-     "x": 215,
-     "y": 515
-    },
-    {
-     "x": 215,
-     "y": 505
-    },
-    {
-     "x": 135,
-     "y": 505
-    },
-    {
-     "x": 135,
-     "y": 630
-    },
-    {
-     "x": 335,
-     "y": 630
-    },
-    {
-     "x": 335,
-     "y": 585
-    }
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "GND",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-conv|GND|78|0",
-   "pts": [
-    {
-     "x": 725,
-     "y": 1000
-    },
-    {
-     "x": 740,
-     "y": 1000
-    },
-    {
-     "x": 740,
-     "y": 890
-    },
-    {
-     "x": 725,
-     "y": 890
-    }
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "GND",
-   "primary": false,
-   "kind": "cluster",
-   "key": "pwr-conv|GND|78|1",
-   "pts": [
-    {
-     "x": 800,
-     "y": 800
-    },
-    {
-     "x": 815,
-     "y": 800
-    },
-    {
-     "x": 815,
-     "y": 890
-    },
-    {
-     "x": 740,
-     "y": 890
-    }
-   ]
-  },
-  {
-   "block": "oled",
-   "net": "I2C_SDA",
-   "primary": true,
-   "kind": "cluster",
-   "key": "oled|I2C_SDA|79|0",
-   "pts": [
-    {
-     "x": 1650,
-     "y": 715
-    },
-    {
-     "x": 1795,
-     "y": 715
-    },
-    {
-     "x": 1795,
-     "y": 735
-    },
-    {
-     "x": 1810,
-     "y": 735
-    }
-   ]
-  },
-  {
-   "block": "oled",
-   "net": "I2C_SDA",
-   "primary": false,
-   "kind": "cluster",
-   "key": "oled|I2C_SDA|79|1",
-   "pts": [
-    {
-     "x": 1470,
-     "y": 735
-    },
-    {
-     "x": 1655,
-     "y": 735
-    },
-    {
-     "x": 1655,
-     "y": 715
-    }
-   ]
-  },
-  {
-   "block": "oled",
-   "net": "I2C_SCL",
-   "primary": true,
-   "kind": "cluster",
-   "key": "oled|I2C_SCL|80|0",
-   "pts": [
-    {
-     "x": 1650,
-     "y": 810
-    },
-    {
-     "x": 1775,
-     "y": 810
-    },
-    {
-     "x": 1775,
-     "y": 745
-    },
-    {
-     "x": 1810,
-     "y": 745
-    }
-   ]
-  },
-  {
-   "block": "oled",
-   "net": "I2C_SCL",
-   "primary": false,
-   "kind": "cluster",
-   "key": "oled|I2C_SCL|80|1",
-   "pts": [
-    {
-     "x": 1470,
-     "y": 745
-    },
-    {
-     "x": 1655,
-     "y": 745
-    },
-    {
-     "x": 1655,
-     "y": 810
-    }
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "Q1_G",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-in|Q1_G|81|0",
-   "pts": [
-    {
-     "x": 145,
-     "y": 1300
-    },
-    {
-     "x": 420,
-     "y": 1300
-    }
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "Q1_G",
-   "primary": false,
-   "kind": "cluster",
-   "key": "pwr-in|Q1_G|81|1",
-   "pts": [
-    {
-     "x": 980,
-     "y": 1525
-    },
-    {
-     "x": 385,
-     "y": 1525
-    },
-    {
-     "x": 385,
-     "y": 1300
-    }
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "FB",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-conv|FB|82|0",
-   "pts": [
-    {
-     "x": 965,
-     "y": 890
-    },
-    {
-     "x": 950,
-     "y": 890
-    },
-    {
-     "x": 950,
-     "y": 990
-    },
-    {
-     "x": 1020,
-     "y": 990
-    },
-    {
-     "x": 1020,
-     "y": 1000
-    },
-    {
-     "x": 1005,
-     "y": 1000
-    }
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "FB",
-   "primary": false,
-   "kind": "cluster",
-   "key": "pwr-conv|FB|82|1",
-   "pts": [
-    {
-     "x": 140,
-     "y": 1095
-    },
-    {
-     "x": 115,
-     "y": 1095
-    },
-    {
-     "x": 115,
-     "y": 1160
-    },
-    {
-     "x": 930,
-     "y": 1160
-    },
-    {
-     "x": 930,
-     "y": 990
-    },
-    {
-     "x": 950,
-     "y": 990
-    }
-   ]
-  },
-  {
-   "block": "hmi",
-   "net": "LED1_R",
-   "primary": true,
-   "kind": "cluster",
-   "key": "hmi|LED1_R|83|0",
-   "pts": [
-    {
-     "x": 210,
-     "y": 90
-    },
-    {
-     "x": 230,
-     "y": 90
-    }
-   ]
-  },
-  {
-   "block": "hmi",
-   "net": "LED2_R",
-   "primary": true,
-   "kind": "cluster",
-   "key": "hmi|LED2_R|84|0",
-   "pts": [
-    {
-     "x": 810,
-     "y": 90
-    },
-    {
-     "x": 830,
-     "y": 90
-    }
-   ]
-  },
-  {
-   "block": "mcu",
-   "net": "BOOT0",
-   "primary": true,
-   "kind": "cluster",
-   "key": "mcu|BOOT0|85|0",
-   "pts": [
-    {
-     "x": 535,
-     "y": 570
-    },
-    {
-     "x": 570,
-     "y": 570
-    }
-   ]
-  },
-  {
-   "block": "hmi",
-   "net": "GND",
-   "primary": true,
-   "kind": "cluster",
-   "key": "hmi|GND|86|0",
-   "pts": [
-    {
-     "x": 590,
-     "y": 165
-    },
-    {
-     "x": 605,
-     "y": 165
-    },
-    {
-     "x": 605,
-     "y": 160
-    },
-    {
-     "x": 535,
-     "y": 160
-    },
-    {
-     "x": 535,
-     "y": 165
-    },
-    {
-     "x": 550,
-     "y": 165
-    }
-   ]
-  },
-  {
-   "block": "hmi",
-   "net": "KEY1",
-   "primary": true,
-   "kind": "cluster",
-   "key": "hmi|KEY1|87|0",
-   "pts": [
-    {
-     "x": 270,
-     "y": 195
-    },
-    {
-     "x": 285,
-     "y": 195
-    },
-    {
-     "x": 285,
-     "y": 200
-    },
-    {
-     "x": 215,
-     "y": 200
-    },
-    {
-     "x": 215,
-     "y": 195
-    },
-    {
-     "x": 230,
-     "y": 195
-    }
-   ]
-  },
-  {
-   "block": "hmi",
-   "net": "KEY2",
-   "primary": true,
-   "kind": "cluster",
-   "key": "hmi|KEY2|88|0",
-   "pts": [
-    {
-     "x": 590,
-     "y": 195
-    },
-    {
-     "x": 605,
-     "y": 195
-    },
-    {
-     "x": 605,
-     "y": 200
-    },
-    {
-     "x": 535,
-     "y": 200
-    },
-    {
-     "x": 535,
-     "y": 195
-    },
-    {
-     "x": 550,
-     "y": 195
-    }
-   ]
-  },
-  {
-   "block": "hmi",
-   "net": "KEY3",
-   "primary": true,
-   "kind": "cluster",
-   "key": "hmi|KEY3|89|0",
-   "pts": [
-    {
-     "x": 910,
-     "y": 195
-    },
-    {
-     "x": 925,
-     "y": 195
-    },
-    {
-     "x": 925,
-     "y": 200
-    },
-    {
-     "x": 855,
-     "y": 200
-    },
-    {
-     "x": 855,
-     "y": 195
-    },
-    {
-     "x": 870,
-     "y": 195
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "24V",
-   "primary": true,
-   "kind": "cluster",
-   "key": "tmc|24V|90|0",
-   "pts": [
-    {
-     "x": 1530,
-     "y": 1405
-    },
-    {
-     "x": 1555,
-     "y": 1405
-    },
-    {
-     "x": 1555,
-     "y": 1465
-    },
-    {
-     "x": 1530,
-     "y": 1465
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "GND",
-   "primary": true,
-   "kind": "cluster",
-   "key": "tmc|GND|91|0",
-   "pts": [
-    {
-     "x": 1690,
-     "y": 1485
-    },
-    {
-     "x": 1705,
-     "y": 1485
-    },
-    {
-     "x": 1705,
-     "y": 1410
-    },
-    {
-     "x": 1690,
-     "y": 1410
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "GND",
-   "primary": true,
-   "kind": "cluster",
-   "key": "tmc|GND|92|0",
-   "pts": [
-    {
-     "x": 1950,
-     "y": 1485
-    },
-    {
-     "x": 1965,
-     "y": 1485
-    },
-    {
-     "x": 1965,
-     "y": 1410
-    },
-    {
-     "x": 1950,
-     "y": 1410
-    }
-   ]
-  },
-  {
-   "block": "limit",
-   "net": "GND",
-   "primary": true,
-   "kind": "cluster",
-   "key": "limit|GND|93|0",
-   "pts": [
-    {
-     "x": 1665,
-     "y": 345
-    },
-    {
-     "x": 1680,
-     "y": 345
-    },
-    {
-     "x": 1680,
-     "y": 265
-    },
-    {
-     "x": 1665,
-     "y": 265
-    }
-   ]
-  },
-  {
-   "block": "limit",
-   "net": "GND",
-   "primary": true,
-   "kind": "cluster",
-   "key": "limit|GND|94|0",
-   "pts": [
-    {
-     "x": 1965,
-     "y": 355
-    },
-    {
-     "x": 1980,
-     "y": 355
-    },
-    {
-     "x": 1980,
-     "y": 275
-    },
-    {
-     "x": 1965,
-     "y": 275
-    }
-   ]
-  },
-  {
-   "block": "limit",
-   "net": "3V3",
-   "primary": true,
-   "kind": "cluster",
-   "key": "limit|3V3|95|0",
-   "pts": [
-    {
-     "x": 2190,
-     "y": 355
-    },
-    {
-     "x": 2175,
-     "y": 355
-    },
-    {
-     "x": 2175,
-     "y": 275
-    },
-    {
-     "x": 2190,
-     "y": 275
-    }
-   ]
-  },
-  {
-   "block": "limit",
-   "net": "24V",
-   "primary": true,
-   "kind": "cluster",
-   "key": "limit|24V|96|0",
-   "pts": [
-    {
-     "x": 1270,
-     "y": 360
-    },
-    {
-     "x": 1255,
-     "y": 360
-    },
-    {
-     "x": 1255,
-     "y": 280
-    },
-    {
-     "x": 1270,
-     "y": 280
-    }
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "GND",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-conv|GND|97|0",
-   "pts": [
-    {
-     "x": 230,
-     "y": 1095
-    },
-    {
-     "x": 265,
-     "y": 1095
-    },
-    {
-     "x": 265,
-     "y": 1170
-    },
-    {
-     "x": 185,
-     "y": 1170
-    },
-    {
-     "x": 185,
-     "y": 1145
-    }
-   ]
-  },
-  {
-   "block": "oled",
-   "net": "3V3",
-   "primary": true,
-   "kind": "cluster",
-   "key": "oled|3V3|98|0",
-   "pts": [
-    {
-     "x": 1610,
-     "y": 810
-    },
-    {
-     "x": 1595,
-     "y": 810
-    },
-    {
-     "x": 1595,
-     "y": 715
-    },
-    {
-     "x": 1610,
-     "y": 715
-    }
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "3V3",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-conv|3V3|99|0",
-   "pts": [
-    {
-     "x": 125,
-     "y": 800
-    },
-    {
-     "x": 110,
-     "y": 800
-    },
-    {
-     "x": 110,
-     "y": 825
-    },
-    {
-     "x": 250,
-     "y": 825
-    },
-    {
-     "x": 250,
-     "y": 800
-    },
-    {
-     "x": 235,
-     "y": 800
-    }
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "GND",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-conv|GND|100|0",
-   "pts": [
-    {
-     "x": 125,
-     "y": 810
-    },
-    {
-     "x": 100,
-     "y": 810
-    },
-    {
-     "x": 100,
-     "y": 885
-    },
-    {
-     "x": 180,
-     "y": 885
-    },
-    {
-     "x": 180,
-     "y": 890
-    },
-    {
-     "x": 165,
-     "y": 890
-    }
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "24V",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-in|24V|101|0",
-   "pts": [
-    {
-     "x": 105,
-     "y": 1420
-    },
-    {
-     "x": 90,
-     "y": 1420
-    },
-    {
-     "x": 90,
-     "y": 1300
-    },
-    {
-     "x": 105,
-     "y": 1300
-    }
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "GND",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-in|GND|102|0",
-   "pts": [
-    {
-     "x": 460,
-     "y": 1420
-    },
-    {
-     "x": 475,
-     "y": 1420
-    },
-    {
-     "x": 475,
-     "y": 1300
-    },
-    {
-     "x": 460,
-     "y": 1300
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_BRA",
-   "primary": true,
-   "kind": "cluster",
-   "key": "tmc|TMC_BRA|103|0",
-   "pts": [
-    {
-     "x": 1530,
-     "y": 1415
-    },
-    {
-     "x": 1635,
-     "y": 1415
-    },
-    {
-     "x": 1635,
-     "y": 1410
-    },
-    {
-     "x": 1650,
-     "y": 1410
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "3V3",
-   "primary": true,
-   "kind": "cluster",
-   "key": "tmc|3V3|104|0",
-   "pts": [
-    {
-     "x": 1410,
-     "y": 1340
-    },
-    {
-     "x": 1385,
-     "y": 1340
-    },
-    {
-     "x": 1385,
-     "y": 1315
-    },
-    {
-     "x": 1575,
-     "y": 1315
-    },
-    {
-     "x": 1575,
-     "y": 1355
-    },
-    {
-     "x": 1530,
-     "y": 1355
-    }
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "BUCK_EN",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-conv|BUCK_EN|105|0",
-   "pts": [
-    {
-     "x": 140,
-     "y": 1115
-    },
-    {
-     "x": 105,
-     "y": 1115
-    },
-    {
-     "x": 105,
-     "y": 1010
-    },
-    {
-     "x": 180,
-     "y": 1010
-    },
-    {
-     "x": 180,
-     "y": 1000
-    },
-    {
-     "x": 165,
-     "y": 1000
-    }
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "GND",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-conv|GND|106|0",
-   "pts": [
-    {
-     "x": 1065,
-     "y": 800
-    },
-    {
-     "x": 1080,
-     "y": 800
-    },
-    {
-     "x": 1080,
-     "y": 890
-    },
-    {
-     "x": 1005,
-     "y": 890
-    }
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "GND",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-in|GND|107|0",
-   "pts": [
-    {
-     "x": 730,
-     "y": 1540
-    },
-    {
-     "x": 715,
-     "y": 1540
-    },
-    {
-     "x": 715,
-     "y": 1430
-    },
-    {
-     "x": 785,
-     "y": 1430
-    },
-    {
-     "x": 785,
-     "y": 1420
-    },
-    {
-     "x": 770,
-     "y": 1420
-    }
-   ]
-  },
-  {
-   "block": "pwr-in",
-   "net": "GND",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-in|GND|108|0",
-   "pts": [
-    {
-     "x": 145,
-     "y": 1420
-    },
-    {
-     "x": 160,
-     "y": 1420
-    },
-    {
-     "x": 160,
-     "y": 1575
-    },
-    {
-     "x": 135,
-     "y": 1575
-    }
-   ]
-  },
-  {
-   "block": "pwr-conv",
-   "net": "COMP_RC",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-conv|COMP_RC|109|0",
-   "pts": [
-    {
-     "x": 685,
-     "y": 890
-    },
-    {
-     "x": 445,
-     "y": 890
-    }
-   ]
-  },
-  {
-   "block": "pwr-in",
    "net": "VIN_RAW",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-in|VIN_RAW|110|0",
-   "pts": [
-    {
-     "x": 400,
-     "y": 1540
-    },
-    {
-     "x": 150,
-     "y": 1540
-    },
-    {
-     "x": 150,
-     "y": 1565
-    },
-    {
-     "x": 135,
-     "y": 1565
-    }
+   "block": "pwr-in",
+   "segments": [
+    [
+     155,
+     1405,
+     140,
+     1405
+    ],
+    [
+     155,
+     1385,
+     155,
+     1405
+    ],
+    [
+     265,
+     1385,
+     155,
+     1385
+    ]
    ]
   },
   {
-   "block": "pwr-conv",
+   "net": "GND",
+   "block": "pwr-in",
+   "segments": [
+    [
+     170,
+     1415,
+     140,
+     1415
+    ]
+   ]
+  },
+  {
+   "net": "VIN_F",
+   "block": "pwr-in",
+   "segments": [
+    [
+     575,
+     1435,
+     595,
+     1435
+    ],
+    [
+     575,
+     1435,
+     575,
+     1425
+    ],
+    [
+     575,
+     1425,
+     595,
+     1425
+    ],
+    [
+     575,
+     1425,
+     575,
+     1415
+    ],
+    [
+     575,
+     1415,
+     595,
+     1415
+    ],
+    [
+     575,
+     1415,
+     575,
+     1405
+    ],
+    [
+     575,
+     1405,
+     595,
+     1405
+    ],
+    [
+     575,
+     1385,
+     575,
+     1405
+    ],
+    [
+     575,
+     1385,
+     400,
+     1385
+    ],
+    [
+     400,
+     1385,
+     400,
+     1375
+    ],
+    [
+     335,
+     1385,
+     400,
+     1385
+    ]
+   ]
+  },
+  {
+   "net": "Q1_G",
+   "block": "pwr-in",
+   "segments": [
+    [
+     700,
+     1435,
+     650,
+     1435
+    ],
+    [
+     700,
+     1445,
+     700,
+     1435
+    ],
+    [
+     740,
+     1445,
+     700,
+     1445
+    ]
+   ]
+  },
+  {
+   "net": "24V",
+   "block": "pwr-in",
+   "segments": [
+    [
+     670,
+     1360,
+     670,
+     1405
+    ],
+    [
+     670,
+     1405,
+     650,
+     1405
+    ],
+    [
+     670,
+     1360,
+     780,
+     1360
+    ],
+    [
+     780,
+     1360,
+     860,
+     1360
+    ],
+    [
+     860,
+     1360,
+     940,
+     1360
+    ],
+    [
+     940,
+     1360,
+     1020,
+     1360
+    ],
+    [
+     1090,
+     1360,
+     1020,
+     1360
+    ]
+   ]
+  },
+  {
+   "net": "24V",
+   "block": "pwr-in",
+   "segments": [
+    [
+     670,
+     1415,
+     650,
+     1415
+    ]
+   ]
+  },
+  {
+   "net": "24V",
+   "block": "pwr-in",
+   "segments": [
+    [
+     670,
+     1425,
+     650,
+     1425
+    ]
+   ]
+  },
+  {
    "net": "FREQ",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-conv|FREQ|111|0",
-   "pts": [
-    {
-     "x": 230,
-     "y": 1105
-    },
-    {
-     "x": 245,
-     "y": 1105
-    },
-    {
-     "x": 245,
-     "y": 900
-    },
-    {
-     "x": 110,
-     "y": 900
-    },
-    {
-     "x": 110,
-     "y": 890
-    },
-    {
-     "x": 125,
-     "y": 890
-    }
-   ]
-  },
-  {
-   "block": "limit",
-   "net": "LIM1_IN",
-   "primary": true,
-   "kind": "cluster",
-   "key": "limit|LIM1_IN|112|0",
-   "pts": [
-    {
-     "x": 1575,
-     "y": 365
-    },
-    {
-     "x": 1315,
-     "y": 365
-    },
-    {
-     "x": 1315,
-     "y": 375
-    },
-    {
-     "x": 1245,
-     "y": 375
-    },
-    {
-     "x": 1245,
-     "y": 350
-    },
-    {
-     "x": 1270,
-     "y": 350
-    }
-   ]
-  },
-  {
-   "block": "limit",
-   "net": "LIM2_IN",
-   "primary": true,
-   "kind": "cluster",
-   "key": "limit|LIM2_IN|113|0",
-   "pts": [
-    {
-     "x": 1575,
-     "y": 285
-    },
-    {
-     "x": 1315,
-     "y": 285
-    },
-    {
-     "x": 1315,
-     "y": 255
-    },
-    {
-     "x": 1255,
-     "y": 255
-    },
-    {
-     "x": 1255,
-     "y": 270
-    },
-    {
-     "x": 1270,
-     "y": 270
-    }
-   ]
-  },
-  {
-   "block": "can",
-   "net": "CAN_RS",
-   "primary": true,
-   "kind": "cluster",
-   "key": "can|CAN_RS|114|0",
-   "pts": [
-    {
-     "x": 1325,
-     "y": 1090
-    },
-    {
-     "x": 1615,
-     "y": 1090
-    },
-    {
-     "x": 1615,
-     "y": 1075
-    },
-    {
-     "x": 1635,
-     "y": 1075
-    }
-   ]
-  },
-  {
    "block": "pwr-conv",
+   "segments": [
+    [
+     260,
+     1005,
+     335,
+     1005
+    ]
+   ]
+  },
+  {
+   "net": "24V",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     300,
+     995,
+     335,
+     995
+    ],
+    [
+     300,
+     945,
+     300,
+     995
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     300,
+     1015,
+     335,
+     1015
+    ],
+    [
+     300,
+     1040,
+     300,
+     1015
+    ]
+   ]
+  },
+  {
    "net": "BST",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-conv|BST|115|0",
-   "pts": [
-    {
-     "x": 230,
-     "y": 1125
-    },
-    {
-     "x": 460,
-     "y": 1125
-    },
-    {
-     "x": 460,
-     "y": 1000
-    },
-    {
-     "x": 445,
-     "y": 1000
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_CPO",
-   "primary": true,
-   "kind": "cluster",
-   "key": "tmc|TMC_CPO|116|0",
-   "pts": [
-    {
-     "x": 1410,
-     "y": 1450
-    },
-    {
-     "x": 1375,
-     "y": 1450
-    },
-    {
-     "x": 1375,
-     "y": 1305
-    },
-    {
-     "x": 1635,
-     "y": 1305
-    },
-    {
-     "x": 1635,
-     "y": 1330
-    },
-    {
-     "x": 1650,
-     "y": 1330
-    }
-   ]
-  },
-  {
-   "block": "limit",
-   "net": "LIM1_R",
-   "primary": true,
-   "kind": "cluster",
-   "key": "limit|LIM1_R|117|0",
-   "pts": [
-    {
-     "x": 1575,
-     "y": 345
-    },
-    {
-     "x": 1560,
-     "y": 345
-    },
-    {
-     "x": 1560,
-     "y": 335
-    },
-    {
-     "x": 1655,
-     "y": 335
-    },
-    {
-     "x": 1655,
-     "y": 355
-    },
-    {
-     "x": 1925,
-     "y": 355
-    }
-   ]
-  },
-  {
-   "block": "limit",
-   "net": "LIM2_R",
-   "primary": true,
-   "kind": "cluster",
-   "key": "limit|LIM2_R|118|0",
-   "pts": [
-    {
-     "x": 1575,
-     "y": 265
-    },
-    {
-     "x": 1560,
-     "y": 265
-    },
-    {
-     "x": 1560,
-     "y": 255
-    },
-    {
-     "x": 1910,
-     "y": 255
-    },
-    {
-     "x": 1910,
-     "y": 275
-    },
-    {
-     "x": 1925,
-     "y": 275
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_CPI",
-   "primary": true,
-   "kind": "cluster",
-   "key": "tmc|TMC_CPI|119|0",
-   "pts": [
-    {
-     "x": 1410,
-     "y": 1440
-    },
-    {
-     "x": 1365,
-     "y": 1440
-    },
-    {
-     "x": 1365,
-     "y": 1295
-    },
-    {
-     "x": 1705,
-     "y": 1295
-    },
-    {
-     "x": 1705,
-     "y": 1330
-    },
-    {
-     "x": 1690,
-     "y": 1330
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_BRB",
-   "primary": true,
-   "kind": "cluster",
-   "key": "tmc|TMC_BRB|120|0",
-   "pts": [
-    {
-     "x": 1530,
-     "y": 1455
-    },
-    {
-     "x": 1615,
-     "y": 1455
-    },
-    {
-     "x": 1615,
-     "y": 1495
-    },
-    {
-     "x": 1895,
-     "y": 1495
-    },
-    {
-     "x": 1895,
-     "y": 1410
-    },
-    {
-     "x": 1910,
-     "y": 1410
-    }
-   ]
-  },
-  {
    "block": "pwr-conv",
+   "segments": [
+    [
+     320,
+     985,
+     335,
+     985
+    ],
+    [
+     320,
+     920,
+     320,
+     985
+    ],
+    [
+     390,
+     920,
+     320,
+     920
+    ]
+   ]
+  },
+  {
+   "net": "SW",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     530,
+     985,
+     445,
+     985
+    ],
+    [
+     445,
+     985,
+     445,
+     920
+    ],
+    [
+     445,
+     920,
+     430,
+     920
+    ],
+    [
+     425,
+     985,
+     445,
+     985
+    ]
+   ]
+  },
+  {
+   "net": "BUCK_EN",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     490,
+     995,
+     425,
+     995
+    ],
+    [
+     490,
+     1015,
+     490,
+     995
+    ]
+   ]
+  },
+  {
    "net": "COMP",
-   "primary": true,
-   "kind": "cluster",
-   "key": "pwr-conv|COMP|121|0",
-   "pts": [
-    {
-     "x": 140,
-     "y": 1105
-    },
-    {
-     "x": 120,
-     "y": 1105
-    },
-    {
-     "x": 120,
-     "y": 1020
-    },
-    {
-     "x": 380,
-     "y": 1020
-    },
-    {
-     "x": 380,
-     "y": 890
-    },
-    {
-     "x": 405,
-     "y": 890
-    }
+   "block": "pwr-conv",
+   "segments": [
+    [
+     460,
+     1005,
+     425,
+     1005
+    ],
+    [
+     460,
+     1095,
+     460,
+     1005
+    ],
+    [
+     555,
+     1095,
+     460,
+     1095
+    ]
    ]
   },
   {
-   "block": "tmc",
-   "net": "TMC_5VOUT",
-   "primary": true,
-   "kind": "cluster",
-   "key": "tmc|TMC_5VOUT|122|0",
-   "pts": [
-    {
-     "x": 1410,
-     "y": 1410
-    },
-    {
-     "x": 1385,
-     "y": 1410
-    },
-    {
-     "x": 1385,
-     "y": 1505
-    },
-    {
-     "x": 1890,
-     "y": 1505
-    },
-    {
-     "x": 1890,
-     "y": 1485
-    },
-    {
-     "x": 1910,
-     "y": 1485
-    }
+   "net": "COMP_RC",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     630,
+     1095,
+     595,
+     1095
+    ]
    ]
   },
   {
-   "block": "limit",
-   "net": "LIM1_OUT",
-   "primary": true,
-   "kind": "cluster",
-   "key": "limit|LIM1_OUT|123|0",
-   "pts": [
-    {
-     "x": 1665,
-     "y": 365
-    },
-    {
-     "x": 2245,
-     "y": 365
-    },
-    {
-     "x": 2245,
-     "y": 355
-    },
-    {
-     "x": 2230,
-     "y": 355
-    }
+   "net": "FB",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     440,
+     1015,
+     425,
+     1015
+    ],
+    [
+     440,
+     1130,
+     440,
+     1015
+    ],
+    [
+     1080,
+     1130,
+     440,
+     1130
+    ],
+    [
+     1080,
+     1065,
+     1080,
+     1130
+    ],
+    [
+     1090,
+     1065,
+     1080,
+     1065
+    ],
+    [
+     1090,
+     1070,
+     1090,
+     1065
+    ],
+    [
+     1090,
+     1055,
+     1090,
+     1065
+    ]
    ]
   },
   {
-   "block": "limit",
-   "net": "LIM2_OUT",
-   "primary": true,
-   "kind": "cluster",
-   "key": "limit|LIM2_OUT|124|0",
-   "pts": [
-    {
-     "x": 1665,
-     "y": 285
-    },
-    {
-     "x": 2165,
-     "y": 285
-    },
-    {
-     "x": 2165,
-     "y": 265
-    },
-    {
-     "x": 2245,
-     "y": 265
-    },
-    {
-     "x": 2245,
-     "y": 275
-    },
-    {
-     "x": 2230,
-     "y": 275
-    }
+   "net": "5V",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     1120,
+     1140,
+     1120,
+     985
+    ],
+    [
+     1120,
+     985,
+     730,
+     985
+    ],
+    [
+     730,
+     955,
+     730,
+     985
+    ],
+    [
+     1020,
+     955,
+     730,
+     955
+    ],
+    [
+     1020,
+     930,
+     1020,
+     955
+    ],
+    [
+     1010,
+     930,
+     1020,
+     930
+    ],
+    [
+     705,
+     985,
+     730,
+     985
+    ],
+    [
+     660,
+     985,
+     705,
+     985
+    ],
+    [
+     615,
+     985,
+     660,
+     985
+    ],
+    [
+     570,
+     985,
+     615,
+     985
+    ],
+    [
+     1090,
+     1140,
+     1120,
+     1140
+    ],
+    [
+     1090,
+     1110,
+     1090,
+     1140
+    ]
    ]
   },
   {
-   "block": "tmc",
-   "net": "TMC_VCP",
-   "primary": true,
-   "kind": "cluster",
-   "key": "tmc|TMC_VCP|125|0",
-   "pts": [
-    {
-     "x": 1410,
-     "y": 1430
-    },
-    {
-     "x": 1355,
-     "y": 1430
-    },
-    {
-     "x": 1355,
-     "y": 1285
-    },
-    {
-     "x": 1895,
-     "y": 1285
-    },
-    {
-     "x": 1895,
-     "y": 1330
-    },
-    {
-     "x": 1910,
-     "y": 1330
-    }
+   "net": "3V3",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     880,
+     920,
+     900,
+     920
+    ],
+    [
+     880,
+     880,
+     880,
+     920
+    ],
+    [
+     880,
+     880,
+     920,
+     880
+    ],
+    [
+     920,
+     880,
+     990,
+     880
+    ],
+    [
+     990,
+     880,
+     1030,
+     880
+    ],
+    [
+     1030,
+     880,
+     1030,
+     920
+    ],
+    [
+     1030,
+     920,
+     1010,
+     920
+    ],
+    [
+     1040,
+     880,
+     1030,
+     880
+    ]
    ]
   },
   {
-   "block": "tmc",
-   "net": "TMC_OA1",
-   "primary": true,
-   "kind": "cluster",
-   "key": "tmc|TMC_OA1|126|0",
-   "pts": [
-    {
-     "x": 1530,
-     "y": 1425
-    },
-    {
-     "x": 1885,
-     "y": 1425
-    },
-    {
-     "x": 1885,
-     "y": 1400
-    },
-    {
-     "x": 2160,
-     "y": 1400
-    },
-    {
-     "x": 2160,
-     "y": 1425
-    },
-    {
-     "x": 2175,
-     "y": 1425
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_OA2",
-   "primary": true,
-   "kind": "cluster",
-   "key": "tmc|TMC_OA2|127|0",
-   "pts": [
-    {
-     "x": 1530,
-     "y": 1395
-    },
-    {
-     "x": 1880,
-     "y": 1395
-    },
-    {
-     "x": 1880,
-     "y": 1390
-    },
-    {
-     "x": 2150,
-     "y": 1390
-    },
-    {
-     "x": 2150,
-     "y": 1415
-    },
-    {
-     "x": 2175,
-     "y": 1415
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_OB1",
-   "primary": true,
-   "kind": "cluster",
-   "key": "tmc|TMC_OB1|128|0",
-   "pts": [
-    {
-     "x": 1530,
-     "y": 1445
-    },
-    {
-     "x": 1605,
-     "y": 1445
-    },
-    {
-     "x": 1605,
-     "y": 1515
-    },
-    {
-     "x": 2140,
-     "y": 1515
-    },
-    {
-     "x": 2140,
-     "y": 1405
-    },
-    {
-     "x": 2175,
-     "y": 1405
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_ENN",
-   "primary": true,
-   "kind": "cluster",
-   "key": "tmc|TMC_ENN|129|0",
-   "pts": [
-    {
-     "x": 1410,
-     "y": 1470
-    },
-    {
-     "x": 1395,
-     "y": 1470
-    },
-    {
-     "x": 1395,
-     "y": 1525
-    },
-    {
-     "x": 2150,
-     "y": 1525
-    },
-    {
-     "x": 2150,
-     "y": 1485
-    },
-    {
-     "x": 2165,
-     "y": 1485
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_UART",
-   "primary": true,
-   "kind": "cluster",
-   "key": "tmc|TMC_UART|130|0",
-   "pts": [
-    {
-     "x": 1410,
-     "y": 1350
-    },
-    {
-     "x": 1345,
-     "y": 1350
-    },
-    {
-     "x": 1345,
-     "y": 1275
-    },
-    {
-     "x": 2220,
-     "y": 1275
-    },
-    {
-     "x": 2220,
-     "y": 1330
-    },
-    {
-     "x": 2205,
-     "y": 1330
-    }
-   ]
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_OB2",
-   "primary": true,
-   "kind": "cluster",
-   "key": "tmc|TMC_OB2|131|0",
-   "pts": [
-    {
-     "x": 1410,
-     "y": 1480
-    },
-    {
-     "x": 1375,
-     "y": 1480
-    },
-    {
-     "x": 1375,
-     "y": 1535
-    },
-    {
-     "x": 2240,
-     "y": 1535
-    },
-    {
-     "x": 2240,
-     "y": 1380
-    },
-    {
-     "x": 2160,
-     "y": 1380
-    },
-    {
-     "x": 2160,
-     "y": 1395
-    },
-    {
-     "x": 2175,
-     "y": 1395
-    }
-   ]
-  }
- ],
- "stubs": [
-  {
-   "block": "mcu",
    "net": "TMC_STEP",
-   "pts": [
-    {
-     "x": 365,
-     "y": 520
-    },
-    {
-     "x": 340,
-     "y": 520
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.10"
+   "block": "mcu",
+   "segments": [
+    [
+     500,
+     505,
+     535,
+     505
+    ]
+   ]
   },
   {
-   "block": "mcu",
    "net": "TMC_DIR",
-   "pts": [
-    {
-     "x": 365,
-     "y": 510
-    },
-    {
-     "x": 340,
-     "y": 510
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.11"
+   "block": "mcu",
+   "segments": [
+    [
+     500,
+     495,
+     535,
+     495
+    ]
+   ]
   },
   {
-   "block": "mcu",
    "net": "TMC_ENN",
-   "pts": [
-    {
-     "x": 365,
-     "y": 500
-    },
-    {
-     "x": 340,
-     "y": 500
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.12"
+   "block": "mcu",
+   "segments": [
+    [
+     500,
+     485,
+     535,
+     485
+    ]
+   ]
   },
   {
-   "block": "mcu",
    "net": "TMC_UART",
-   "pts": [
-    {
-     "x": 365,
-     "y": 490
-    },
-    {
-     "x": 340,
-     "y": 490
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.13"
+   "block": "mcu",
+   "segments": [
+    [
+     500,
+     475,
+     535,
+     475
+    ]
+   ]
   },
   {
-   "block": "mcu",
    "net": "TMC_TX",
-   "pts": [
-    {
-     "x": 365,
-     "y": 480
-    },
-    {
-     "x": 340,
-     "y": 480
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.14"
+   "block": "mcu",
+   "segments": [
+    [
+     500,
+     465,
+     535,
+     465
+    ]
+   ]
   },
   {
-   "block": "mcu",
    "net": "KEY1",
-   "pts": [
-    {
-     "x": 365,
-     "y": 470
-    },
-    {
-     "x": 340,
-     "y": 470
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.15"
+   "block": "mcu",
+   "segments": [
+    [
+     500,
+     455,
+     535,
+     455
+    ]
+   ]
   },
   {
-   "block": "mcu",
    "net": "KEY2",
-   "pts": [
-    {
-     "x": 365,
-     "y": 460
-    },
-    {
-     "x": 340,
-     "y": 460
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.16"
+   "block": "mcu",
+   "segments": [
+    [
+     500,
+     445,
+     535,
+     445
+    ]
+   ]
   },
   {
-   "block": "mcu",
    "net": "KEY3",
-   "pts": [
-    {
-     "x": 365,
-     "y": 450
-    },
-    {
-     "x": 340,
-     "y": 450
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.17"
+   "block": "mcu",
+   "segments": [
+    [
+     500,
+     435,
+     535,
+     435
+    ]
+   ]
   },
   {
-   "block": "mcu",
    "net": "LED1_DRV",
-   "pts": [
-    {
-     "x": 365,
-     "y": 440
-    },
-    {
-     "x": 340,
-     "y": 440
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.18"
+   "block": "mcu",
+   "segments": [
+    [
+     500,
+     425,
+     535,
+     425
+    ]
+   ]
   },
   {
-   "block": "mcu",
    "net": "LED2_DRV",
-   "pts": [
-    {
-     "x": 365,
-     "y": 430
-    },
-    {
-     "x": 340,
-     "y": 430
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.19"
+   "block": "mcu",
+   "segments": [
+    [
+     500,
+     415,
+     535,
+     415
+    ]
+   ]
   },
   {
-   "block": "mcu",
    "net": "LIM1_OUT",
-   "pts": [
-    {
-     "x": 535,
-     "y": 380
-    },
-    {
-     "x": 560,
-     "y": 380
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.25"
+   "block": "mcu",
+   "segments": [
+    [
+     740,
+     365,
+     705,
+     365
+    ]
+   ]
   },
   {
-   "block": "mcu",
    "net": "LIM2_OUT",
-   "pts": [
-    {
-     "x": 535,
-     "y": 390
-    },
-    {
-     "x": 560,
-     "y": 390
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.26"
+   "block": "mcu",
+   "segments": [
+    [
+     740,
+     375,
+     705,
+     375
+    ]
+   ]
   },
   {
-   "block": "mcu",
    "net": "MCU_TX",
-   "pts": [
-    {
-     "x": 535,
-     "y": 430
-    },
-    {
-     "x": 560,
-     "y": 430
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.30"
+   "block": "mcu",
+   "segments": [
+    [
+     740,
+     415,
+     705,
+     415
+    ]
+   ]
   },
   {
-   "block": "mcu",
    "net": "MCU_RX",
-   "pts": [
-    {
-     "x": 535,
-     "y": 440
-    },
-    {
-     "x": 560,
-     "y": 440
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.31"
+   "block": "mcu",
+   "segments": [
+    [
+     740,
+     425,
+     705,
+     425
+    ]
+   ]
   },
   {
-   "block": "mcu",
    "net": "CAN_RX",
-   "pts": [
-    {
-     "x": 535,
-     "y": 450
-    },
-    {
-     "x": 560,
-     "y": 450
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.32"
+   "block": "mcu",
+   "segments": [
+    [
+     740,
+     435,
+     705,
+     435
+    ]
+   ]
   },
   {
-   "block": "mcu",
    "net": "CAN_TX",
-   "pts": [
-    {
-     "x": 535,
-     "y": 460
-    },
-    {
-     "x": 560,
-     "y": 460
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.33"
+   "block": "mcu",
+   "segments": [
+    [
+     740,
+     445,
+     705,
+     445
+    ]
+   ]
   },
   {
-   "block": "mcu",
    "net": "SWDIO",
-   "pts": [
-    {
-     "x": 535,
-     "y": 470
-    },
-    {
-     "x": 560,
-     "y": 470
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.34"
+   "block": "mcu",
+   "segments": [
+    [
+     740,
+     455,
+     705,
+     455
+    ]
+   ]
   },
   {
-   "block": "mcu",
    "net": "SWCLK",
-   "pts": [
-    {
-     "x": 535,
-     "y": 500
-    },
-    {
-     "x": 560,
-     "y": 500
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.37"
+   "block": "mcu",
+   "segments": [
+    [
+     740,
+     485,
+     705,
+     485
+    ]
+   ]
   },
   {
-   "block": "mcu",
    "net": "I2C_SCL",
-   "pts": [
-    {
-     "x": 535,
-     "y": 550
-    },
-    {
-     "x": 560,
-     "y": 550
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.42"
-  },
-  {
    "block": "mcu",
+   "segments": [
+    [
+     740,
+     535,
+     705,
+     535
+    ]
+   ]
+  },
+  {
    "net": "I2C_SDA",
-   "pts": [
-    {
-     "x": 535,
-     "y": 560
-    },
-    {
-     "x": 560,
-     "y": 560
-    }
-   ],
-   "kind": "stub",
-   "pin": "U1.43"
+   "block": "mcu",
+   "segments": [
+    [
+     740,
+     545,
+     705,
+     545
+    ]
+   ]
   },
   {
-   "block": "tmc",
-   "net": "GND",
-   "pts": [
-    {
-     "x": 2205,
-     "y": 1485
-    },
-    {
-     "x": 2230,
-     "y": 1485
-    }
-   ],
-   "kind": "stub",
-   "pin": "R10.2"
+   "net": "OSC_IN",
+   "block": "mcu",
+   "segments": [
+    [
+     460,
+     555,
+     535,
+     555
+    ],
+    [
+     460,
+     555,
+     460,
+     580
+    ],
+    [
+     430,
+     580,
+     460,
+     580
+    ],
+    [
+     460,
+     625,
+     460,
+     580
+    ],
+    [
+     330,
+     625,
+     460,
+     625
+    ]
+   ]
   },
   {
-   "block": "tmc",
+   "net": "OSC_OUT",
+   "block": "mcu",
+   "segments": [
+    [
+     350,
+     545,
+     535,
+     545
+    ],
+    [
+     350,
+     545,
+     350,
+     555
+    ],
+    [
+     300,
+     555,
+     350,
+     555
+    ],
+    [
+     350,
+     560,
+     350,
+     555
+    ],
+    [
+     370,
+     560,
+     350,
+     560
+    ]
+   ]
+  },
+  {
+   "net": "NRST",
+   "block": "mcu",
+   "segments": [
+    [
+     395,
+     535,
+     535,
+     535
+    ],
+    [
+     395,
+     535,
+     395,
+     505
+    ],
+    [
+     370,
+     505,
+     395,
+     505
+    ],
+    [
+     395,
+     480,
+     395,
+     505
+    ],
+    [
+     370,
+     480,
+     395,
+     480
+    ]
+   ]
+  },
+  {
    "net": "3V3",
-   "pts": [
-    {
-     "x": 1650,
-     "y": 1485
-    },
-    {
-     "x": 1625,
-     "y": 1485
-    }
-   ],
-   "kind": "stub",
-   "pin": "C10.1"
+   "block": "mcu",
+   "segments": [
+    [
+     510,
+     595,
+     535,
+     595
+    ]
+   ]
   },
   {
-   "block": "tmc",
-   "net": "TMC_STEP",
-   "pts": [
-    {
-     "x": 1530,
-     "y": 1345
-    },
-    {
-     "x": 1555,
-     "y": 1345
-    }
-   ],
-   "kind": "stub",
-   "pin": "U2.16"
-  },
-  {
-   "block": "tmc",
-   "net": "TMC_DIR",
-   "pts": [
-    {
-     "x": 1530,
-     "y": 1375
-    },
-    {
-     "x": 1555,
-     "y": 1375
-    }
-   ],
-   "kind": "stub",
-   "pin": "U2.19"
-  },
-  {
-   "block": "tmc",
-   "net": "24V",
-   "pts": [
-    {
-     "x": 1950,
-     "y": 1330
-    },
-    {
-     "x": 1975,
-     "y": 1330
-    }
-   ],
-   "kind": "stub",
-   "pin": "C13.2"
-  },
-  {
-   "block": "pwr-conv",
-   "net": "GND",
-   "pts": [
-    {
-     "x": 800,
-     "y": 1110
-    },
-    {
-     "x": 825,
-     "y": 1110
-    }
-   ],
-   "kind": "stub",
-   "pin": "C3.2"
-  },
-  {
-   "block": "pwr-conv",
-   "net": "GND",
-   "pts": [
-    {
-     "x": 545,
-     "y": 800
-    },
-    {
-     "x": 570,
-     "y": 800
-    }
-   ],
-   "kind": "stub",
-   "pin": "C4.2"
-  },
-  {
-   "block": "pwr-conv",
-   "net": "GND",
-   "pts": [
-    {
-     "x": 1065,
-     "y": 1110
-    },
-    {
-     "x": 1090,
-     "y": 1110
-    }
-   ],
-   "kind": "stub",
-   "pin": "C19.2"
-  },
-  {
-   "block": "pwr-conv",
    "net": "3V3",
-   "pts": [
-    {
-     "x": 505,
-     "y": 800
-    },
-    {
-     "x": 480,
-     "y": 800
-    }
-   ],
-   "kind": "stub",
-   "pin": "C4.1"
+   "block": "mcu",
+   "segments": [
+    [
+     430,
+     515,
+     535,
+     515
+    ],
+    [
+     430,
+     490,
+     430,
+     515
+    ]
+   ]
   },
   {
-   "block": "pwr-conv",
+   "net": "GND",
+   "block": "mcu",
+   "segments": [
+    [
+     410,
+     525,
+     535,
+     525
+    ],
+    [
+     410,
+     480,
+     410,
+     525
+    ]
+   ]
+  },
+  {
    "net": "3V3",
-   "pts": [
-    {
-     "x": 760,
-     "y": 800
-    },
-    {
-     "x": 735,
-     "y": 800
-    }
-   ],
-   "kind": "stub",
-   "pin": "C20.1"
+   "block": "mcu",
+   "segments": [
+    [
+     510,
+     365,
+     535,
+     365
+    ],
+    [
+     510,
+     340,
+     510,
+     365
+    ]
+   ]
   },
   {
-   "block": "pwr-conv",
-   "net": "5V",
-   "pts": [
-    {
-     "x": 125,
-     "y": 790
-    },
-    {
-     "x": 100,
-     "y": 790
-    }
-   ],
-   "kind": "stub",
-   "pin": "U3.3"
-  },
-  {
-   "block": "pwr-conv",
-   "net": "5V",
-   "pts": [
-    {
-     "x": 545,
-     "y": 1110
-    },
-    {
-     "x": 570,
-     "y": 1110
-    }
-   ],
-   "kind": "stub",
-   "pin": "L1.2"
-  },
-  {
-   "block": "pwr-conv",
-   "net": "5V",
-   "pts": [
-    {
-     "x": 760,
-     "y": 1110
-    },
-    {
-     "x": 735,
-     "y": 1110
-    }
-   ],
-   "kind": "stub",
-   "pin": "C3.1"
-  },
-  {
-   "block": "pwr-conv",
-   "net": "5V",
-   "pts": [
-    {
-     "x": 1025,
-     "y": 1110
-    },
-    {
-     "x": 1000,
-     "y": 1110
-    }
-   ],
-   "kind": "stub",
-   "pin": "C19.1"
-  },
-  {
-   "block": "pwr-conv",
-   "net": "5V",
-   "pts": [
-    {
-     "x": 1025,
-     "y": 800
-    },
-    {
-     "x": 1000,
-     "y": 800
-    }
-   ],
-   "kind": "stub",
-   "pin": "C21.1"
-  },
-  {
-   "block": "pwr-conv",
-   "net": "5V",
-   "pts": [
-    {
-     "x": 965,
-     "y": 1000
-    },
-    {
-     "x": 940,
-     "y": 1000
-    }
-   ],
-   "kind": "stub",
-   "pin": "R16.1"
-  },
-  {
-   "block": "can",
-   "net": "CAN_TX",
-   "pts": [
-    {
-     "x": 1245,
-     "y": 1090
-    },
-    {
-     "x": 1220,
-     "y": 1090
-    }
-   ],
-   "kind": "stub",
-   "pin": "U4.1"
-  },
-  {
-   "block": "can",
    "net": "GND",
-   "pts": [
-    {
-     "x": 1245,
-     "y": 1080
-    },
-    {
-     "x": 1220,
-     "y": 1080
-    }
-   ],
-   "kind": "stub",
-   "pin": "U4.2"
+   "block": "mcu",
+   "segments": [
+    [
+     480,
+     375,
+     535,
+     375
+    ],
+    [
+     480,
+     350,
+     480,
+     375
+    ]
+   ]
   },
   {
-   "block": "can",
-   "net": "GND",
-   "pts": [
-    {
-     "x": 2215,
-     "y": 1100
-    },
-    {
-     "x": 2215,
-     "y": 1125
-    }
-   ],
-   "kind": "stub",
-   "pin": "D3.3"
-  },
-  {
-   "block": "can",
-   "net": "GND",
-   "pts": [
-    {
-     "x": 1675,
-     "y": 1075
-    },
-    {
-     "x": 1700,
-     "y": 1075
-    }
-   ],
-   "kind": "stub",
-   "pin": "R7.2"
-  },
-  {
-   "block": "can",
    "net": "3V3",
-   "pts": [
-    {
-     "x": 1245,
-     "y": 1070
-    },
-    {
-     "x": 1220,
-     "y": 1070
-    }
-   ],
-   "kind": "stub",
-   "pin": "U4.3"
+   "block": "mcu",
+   "segments": [
+    [
+     800,
+     475,
+     705,
+     475
+    ]
+   ]
   },
   {
-   "block": "can",
-   "net": "CAN_RX",
-   "pts": [
-    {
-     "x": 1245,
-     "y": 1060
-    },
-    {
-     "x": 1220,
-     "y": 1060
-    }
-   ],
-   "kind": "stub",
-   "pin": "U4.4"
-  },
-  {
-   "block": "pwr-conv",
-   "net": "24V",
-   "pts": [
-    {
-     "x": 230,
-     "y": 1115
-    },
-    {
-     "x": 255,
-     "y": 1115
-    }
-   ],
-   "kind": "stub",
-   "pin": "U5.7"
-  },
-  {
-   "block": "pwr-conv",
-   "net": "24V",
-   "pts": [
-    {
-     "x": 125,
-     "y": 1000
-    },
-    {
-     "x": 100,
-     "y": 1000
-    }
-   ],
-   "kind": "stub",
-   "pin": "R18.1"
-  },
-  {
-   "block": "pwr-in",
-   "net": "24V",
-   "pts": [
-    {
-     "x": 420,
-     "y": 1420
-    },
-    {
-     "x": 395,
-     "y": 1420
-    }
-   ],
-   "kind": "stub",
-   "pin": "C2.1"
-  },
-  {
-   "block": "pwr-in",
-   "net": "24V",
-   "pts": [
-    {
-     "x": 730,
-     "y": 1420
-    },
-    {
-     "x": 705,
-     "y": 1420
-    }
-   ],
-   "kind": "stub",
-   "pin": "C5.1"
-  },
-  {
-   "block": "pwr-in",
-   "net": "24V",
-   "pts": [
-    {
-     "x": 1045,
-     "y": 1420
-    },
-    {
-     "x": 1020,
-     "y": 1420
-    }
-   ],
-   "kind": "stub",
-   "pin": "C14.1"
-  },
-  {
-   "block": "pwr-in",
    "net": "GND",
-   "pts": [
-    {
-     "x": 1085,
-     "y": 1420
-    },
-    {
-     "x": 1110,
-     "y": 1420
-    }
-   ],
-   "kind": "stub",
-   "pin": "C14.2"
+   "block": "mcu",
+   "segments": [
+    [
+     795,
+     465,
+     705,
+     465
+    ],
+    [
+     795,
+     445,
+     795,
+     465
+    ]
+   ]
   },
   {
-   "block": "oled",
    "net": "3V3",
-   "pts": [
-    {
-     "x": 1810,
-     "y": 755
-    },
-    {
-     "x": 1785,
-     "y": 755
-    }
-   ],
-   "kind": "stub",
-   "pin": "OLED1.2"
+   "block": "mcu",
+   "segments": [
+    [
+     750,
+     595,
+     705,
+     595
+    ]
+   ]
   },
   {
-   "block": "oled",
    "net": "GND",
-   "pts": [
-    {
-     "x": 1810,
-     "y": 765
-    },
-    {
-     "x": 1785,
-     "y": 765
-    }
-   ],
-   "kind": "stub",
-   "pin": "OLED1.1"
+   "block": "mcu",
+   "segments": [
+    [
+     760,
+     585,
+     705,
+     585
+    ]
+   ]
   },
   {
-   "block": "tmc",
-   "net": "TMC_TX",
-   "pts": [
-    {
-     "x": 2165,
-     "y": 1330
-    },
-    {
-     "x": 2140,
-     "y": 1330
-    }
-   ],
-   "kind": "stub",
-   "pin": "R14.1"
+   "net": "BOOT0",
+   "block": "mcu",
+   "segments": [
+    [
+     810,
+     555,
+     705,
+     555
+    ]
+   ]
   },
   {
+   "net": "KEY1",
    "block": "hmi",
+   "segments": [
+    [
+     260,
+     215,
+     260,
+     195
+    ],
+    [
+     280,
+     195,
+     260,
+     195
+    ],
+    [
+     280,
+     180,
+     280,
+     195
+    ],
+    [
+     240,
+     195,
+     260,
+     195
+    ],
+    [
+     240,
+     195,
+     240,
+     180
+    ]
+   ]
+  },
+  {
+   "net": "KEY2",
+   "block": "hmi",
+   "segments": [
+    [
+     480,
+     215,
+     480,
+     195
+    ],
+    [
+     500,
+     195,
+     480,
+     195
+    ],
+    [
+     500,
+     180,
+     500,
+     195
+    ],
+    [
+     460,
+     195,
+     480,
+     195
+    ],
+    [
+     460,
+     195,
+     460,
+     180
+    ]
+   ]
+  },
+  {
+   "net": "KEY3",
+   "block": "hmi",
+   "segments": [
+    [
+     700,
+     215,
+     700,
+     195
+    ],
+    [
+     720,
+     195,
+     700,
+     195
+    ],
+    [
+     720,
+     180,
+     720,
+     195
+    ],
+    [
+     680,
+     195,
+     700,
+     195
+    ],
+    [
+     680,
+     195,
+     680,
+     180
+    ]
+   ]
+  },
+  {
    "net": "LED1_DRV",
-   "pts": [
-    {
-     "x": 170,
-     "y": 90
-    },
-    {
-     "x": 145,
-     "y": 90
-    }
-   ],
-   "kind": "stub",
-   "pin": "R15.1"
-  },
-  {
    "block": "hmi",
+   "segments": [
+    [
+     230,
+     85,
+     255,
+     85
+    ]
+   ]
+  },
+  {
    "net": "LED2_DRV",
-   "pts": [
-    {
-     "x": 770,
-     "y": 90
-    },
-    {
-     "x": 745,
-     "y": 90
-    }
-   ],
-   "kind": "stub",
-   "pin": "R20.1"
+   "block": "hmi",
+   "segments": [
+    [
+     570,
+     85,
+     595,
+     85
+    ]
+   ]
   },
   {
-   "block": "dbg",
+   "net": "GND",
+   "block": "hmi",
+   "segments": [
+    [
+     240,
+     135,
+     240,
+     150
+    ],
+    [
+     240,
+     135,
+     260,
+     135
+    ],
+    [
+     260,
+     120,
+     260,
+     135
+    ],
+    [
+     280,
+     135,
+     260,
+     135
+    ],
+    [
+     280,
+     150,
+     280,
+     135
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "hmi",
+   "segments": [
+    [
+     460,
+     135,
+     460,
+     150
+    ],
+    [
+     460,
+     135,
+     480,
+     135
+    ],
+    [
+     480,
+     120,
+     480,
+     135
+    ],
+    [
+     500,
+     135,
+     480,
+     135
+    ],
+    [
+     500,
+     150,
+     500,
+     135
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "hmi",
+   "segments": [
+    [
+     680,
+     135,
+     680,
+     150
+    ],
+    [
+     680,
+     135,
+     700,
+     135
+    ],
+    [
+     700,
+     120,
+     700,
+     135
+    ],
+    [
+     720,
+     135,
+     700,
+     135
+    ],
+    [
+     720,
+     150,
+     720,
+     135
+    ]
+   ]
+  },
+  {
+   "net": "LED1_R",
+   "block": "hmi",
+   "segments": [
+    [
+     335,
+     85,
+     295,
+     85
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "hmi",
+   "segments": [
+    [
+     390,
+     85,
+     375,
+     85
+    ],
+    [
+     390,
+     70,
+     390,
+     85
+    ]
+   ]
+  },
+  {
+   "net": "LED2_R",
+   "block": "hmi",
+   "segments": [
+    [
+     675,
+     85,
+     635,
+     85
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "hmi",
+   "segments": [
+    [
+     730,
+     85,
+     715,
+     85
+    ],
+    [
+     730,
+     70,
+     730,
+     85
+    ]
+   ]
+  },
+  {
+   "net": "TMC_ENN",
+   "block": "tmc",
+   "segments": [
+    [
+     1530,
+     1495,
+     1530,
+     1460
+    ],
+    [
+     1520,
+     1460,
+     1530,
+     1460
+    ],
+    [
+     1520,
+     1475,
+     1520,
+     1460
+    ],
+    [
+     1560,
+     1460,
+     1530,
+     1460
+    ]
+   ]
+  },
+  {
+   "net": "TMC_TX",
+   "block": "tmc",
+   "segments": [
+    [
+     1395,
+     1340,
+     1420,
+     1340
+    ]
+   ]
+  },
+  {
+   "net": "TMC_UART",
+   "block": "tmc",
+   "segments": [
+    [
+     1465,
+     1310,
+     1465,
+     1340
+    ],
+    [
+     1460,
+     1340,
+     1465,
+     1340
+    ],
+    [
+     1560,
+     1340,
+     1465,
+     1340
+    ]
+   ]
+  },
+  {
+   "net": "TMC_STEP",
+   "block": "tmc",
+   "segments": [
+    [
+     1690,
+     1335,
+     1680,
+     1335
+    ],
+    [
+     1690,
+     1300,
+     1690,
+     1335
+    ]
+   ]
+  },
+  {
+   "net": "TMC_DIR",
+   "block": "tmc",
+   "segments": [
+    [
+     1735,
+     1365,
+     1680,
+     1365
+    ],
+    [
+     1735,
+     1320,
+     1735,
+     1365
+    ]
+   ]
+  },
+  {
+   "net": "TMC_OB2",
+   "block": "tmc",
+   "segments": [
+    [
+     1540,
+     1470,
+     1560,
+     1470
+    ],
+    [
+     1540,
+     1545,
+     1540,
+     1470
+    ],
+    [
+     2200,
+     1545,
+     1540,
+     1545
+    ],
+    [
+     2200,
+     1350,
+     2200,
+     1545
+    ],
+    [
+     2130,
+     1350,
+     2200,
+     1350
+    ],
+    [
+     2130,
+     1390,
+     2130,
+     1350
+    ],
+    [
+     2150,
+     1390,
+     2130,
+     1390
+    ]
+   ]
+  },
+  {
+   "net": "TMC_CPO",
+   "block": "tmc",
+   "segments": [
+    [
+     1520,
+     1440,
+     1560,
+     1440
+    ]
+   ]
+  },
+  {
+   "net": "TMC_CPI",
+   "block": "tmc",
+   "segments": [
+    [
+     1480,
+     1430,
+     1560,
+     1430
+    ],
+    [
+     1480,
+     1440,
+     1480,
+     1430
+    ]
+   ]
+  },
+  {
+   "net": "TMC_VCP",
+   "block": "tmc",
+   "segments": [
+    [
+     1520,
+     1420,
+     1560,
+     1420
+    ]
+   ]
+  },
+  {
+   "net": "24V",
+   "block": "tmc",
+   "segments": [
+    [
+     1420,
+     1420,
+     1480,
+     1420
+    ]
+   ]
+  },
+  {
+   "net": "TMC_5VOUT",
+   "block": "tmc",
+   "segments": [
+    [
+     1520,
+     1400,
+     1560,
+     1400
+    ]
+   ]
+  },
+  {
    "net": "3V3",
-   "pts": [
-    {
-     "x": 1410,
-     "y": 540
-    },
-    {
-     "x": 1385,
-     "y": 540
-    }
-   ],
-   "kind": "stub",
-   "pin": "J_UART.1"
+   "block": "tmc",
+   "segments": [
+    [
+     1500,
+     1330,
+     1520,
+     1330
+    ],
+    [
+     1560,
+     1330,
+     1520,
+     1330
+    ]
+   ]
   },
   {
-   "block": "dbg",
    "net": "3V3",
-   "pts": [
-    {
-     "x": 1770,
-     "y": 540
-    },
-    {
-     "x": 1745,
-     "y": 540
-    }
-   ],
-   "kind": "stub",
-   "pin": "J_SWD.1"
+   "block": "tmc",
+   "segments": [
+    [
+     1705,
+     1345,
+     1680,
+     1345
+    ],
+    [
+     1705,
+     1310,
+     1705,
+     1345
+    ]
+   ]
   },
   {
-   "block": "dbg",
+   "net": "GND",
+   "block": "tmc",
+   "segments": [
+    [
+     1720,
+     1355,
+     1680,
+     1355
+    ],
+    [
+     1720,
+     1290,
+     1720,
+     1355
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "tmc",
+   "segments": [
+    [
+     1750,
+     1375,
+     1680,
+     1375
+    ],
+    [
+     1750,
+     1280,
+     1750,
+     1375
+    ]
+   ]
+  },
+  {
+   "net": "TMC_OA2",
+   "block": "tmc",
+   "segments": [
+    [
+     1875,
+     1385,
+     1680,
+     1385
+    ],
+    [
+     1875,
+     1410,
+     1875,
+     1385
+    ],
+    [
+     2150,
+     1410,
+     1875,
+     1410
+    ]
+   ]
+  },
+  {
+   "net": "24V",
+   "block": "tmc",
+   "segments": [
+    [
+     1860,
+     1395,
+     1680,
+     1395
+    ],
+    [
+     1860,
+     1375,
+     1860,
+     1395
+    ]
+   ]
+  },
+  {
+   "net": "TMC_BRA",
+   "block": "tmc",
+   "segments": [
+    [
+     1780,
+     1405,
+     1680,
+     1405
+    ]
+   ]
+  },
+  {
+   "net": "TMC_OA1",
+   "block": "tmc",
+   "segments": [
+    [
+     1690,
+     1415,
+     1680,
+     1415
+    ],
+    [
+     1690,
+     1430,
+     1690,
+     1415
+    ],
+    [
+     2100,
+     1430,
+     1690,
+     1430
+    ],
+    [
+     2100,
+     1420,
+     2100,
+     1430
+    ],
+    [
+     2150,
+     1420,
+     2100,
+     1420
+    ]
+   ]
+  },
+  {
+   "net": "TMC_OB1",
+   "block": "tmc",
+   "segments": [
+    [
+     1900,
+     1435,
+     1680,
+     1435
+    ],
+    [
+     1900,
+     1345,
+     1900,
+     1435
+    ],
+    [
+     2110,
+     1345,
+     1900,
+     1345
+    ],
+    [
+     2110,
+     1400,
+     2110,
+     1345
+    ],
+    [
+     2150,
+     1400,
+     2110,
+     1400
+    ]
+   ]
+  },
+  {
+   "net": "TMC_BRB",
+   "block": "tmc",
+   "segments": [
+    [
+     1780,
+     1445,
+     1680,
+     1445
+    ]
+   ]
+  },
+  {
+   "net": "24V",
+   "block": "tmc",
+   "segments": [
+    [
+     1720,
+     1455,
+     1680,
+     1455
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "tmc",
+   "segments": [
+    [
+     1700,
+     1465,
+     1680,
+     1465
+    ],
+    [
+     1700,
+     1490,
+     1700,
+     1465
+    ]
+   ]
+  },
+  {
+   "net": "CAN_TX",
+   "block": "can",
+   "segments": [
+    [
+     1355,
+     1035,
+     1380,
+     1035
+    ]
+   ]
+  },
+  {
+   "net": "CAN_RX",
+   "block": "can",
+   "segments": [
+    [
+     1355,
+     1005,
+     1380,
+     1005
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "can",
+   "segments": [
+    [
+     1335,
+     1025,
+     1380,
+     1025
+    ]
+   ]
+  },
+  {
+   "net": "3V3",
+   "block": "can",
+   "segments": [
+    [
+     1350,
+     1015,
+     1380,
+     1015
+    ],
+    [
+     1350,
+     975,
+     1350,
+     1015
+    ]
+   ]
+  },
+  {
+   "net": "CAN_RS",
+   "block": "can",
+   "segments": [
+    [
+     1475,
+     1035,
+     1460,
+     1035
+    ],
+    [
+     1475,
+     1055,
+     1475,
+     1035
+    ],
+    [
+     1490,
+     1055,
+     1475,
+     1055
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "can",
+   "segments": [
+    [
+     1545,
+     1055,
+     1530,
+     1055
+    ]
+   ]
+  },
+  {
+   "net": "CAN_H",
+   "block": "can",
+   "segments": [
+    [
+     1660,
+     1025,
+     1460,
+     1025
+    ],
+    [
+     1660,
+     1040,
+     1660,
+     1025
+    ],
+    [
+     1720,
+     1040,
+     1660,
+     1040
+    ],
+    [
+     1750,
+     1040,
+     1720,
+     1040
+    ],
+    [
+     1750,
+     1025,
+     1750,
+     1040
+    ],
+    [
+     1880,
+     1025,
+     1750,
+     1025
+    ],
+    [
+     1880,
+     1045,
+     1880,
+     1025
+    ],
+    [
+     2020,
+     1045,
+     1880,
+     1045
+    ],
+    [
+     2020,
+     1025,
+     2020,
+     1045
+    ],
+    [
+     2020,
+     1065,
+     2020,
+     1045
+    ],
+    [
+     2090,
+     1065,
+     2020,
+     1065
+    ],
+    [
+     2090,
+     1040,
+     2090,
+     1065
+    ],
+    [
+     2135,
+     1040,
+     2090,
+     1040
+    ]
+   ]
+  },
+  {
+   "net": "CAN_L",
+   "block": "can",
+   "segments": [
+    [
+     1650,
+     1015,
+     1460,
+     1015
+    ],
+    [
+     1650,
+     1000,
+     1650,
+     1015
+    ],
+    [
+     1720,
+     1000,
+     1650,
+     1000
+    ],
+    [
+     1750,
+     1000,
+     1720,
+     1000
+    ],
+    [
+     1750,
+     1015,
+     1750,
+     1000
+    ],
+    [
+     1880,
+     1015,
+     1750,
+     1015
+    ],
+    [
+     1880,
+     995,
+     1880,
+     1015
+    ],
+    [
+     2020,
+     995,
+     1880,
+     995
+    ],
+    [
+     2020,
+     1015,
+     2020,
+     995
+    ],
+    [
+     2020,
+     975,
+     2020,
+     995
+    ],
+    [
+     2090,
+     975,
+     2020,
+     975
+    ],
+    [
+     2090,
+     1000,
+     2090,
+     975
+    ],
+    [
+     2135,
+     1000,
+     2090,
+     1000
+    ]
+   ]
+  },
+  {
+   "net": "3V3",
+   "block": "oled",
+   "segments": [
+    [
+     1335,
+     750,
+     1350,
+     750
+    ],
+    [
+     1335,
+     740,
+     1335,
+     750
+    ],
+    [
+     1350,
+     740,
+     1335,
+     740
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "oled",
+   "segments": [
+    [
+     1335,
+     720,
+     1350,
+     720
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "oled",
+   "segments": [
+    [
+     1465,
+     720,
+     1450,
+     720
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "oled",
+   "segments": [
+    [
+     1465,
+     750,
+     1450,
+     750
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "oled",
+   "segments": [
+    [
+     1880,
+     775,
+     1880,
+     760
+    ]
+   ]
+  },
+  {
+   "net": "3V3",
+   "block": "oled",
+   "segments": [
+    [
+     1860,
+     750,
+     1880,
+     750
+    ]
+   ]
+  },
+  {
+   "net": "I2C_SCL",
+   "block": "oled",
+   "segments": [
+    [
+     1880,
+     740,
+     1620,
+     740
+    ],
+    [
+     1450,
+     740,
+     1620,
+     740
+    ]
+   ]
+  },
+  {
+   "net": "I2C_SDA",
+   "block": "oled",
+   "segments": [
+    [
+     1500,
+     730,
+     1450,
+     730
+    ],
+    [
+     1500,
+     675,
+     1500,
+     730
+    ],
+    [
+     1500,
+     675,
+     1680,
+     675
+    ],
+    [
+     1855,
+     675,
+     1680,
+     675
+    ],
+    [
+     1855,
+     730,
+     1855,
+     675
+    ],
+    [
+     1880,
+     730,
+     1855,
+     730
+    ]
+   ]
+  },
+  {
    "net": "MCU_TX",
-   "pts": [
-    {
-     "x": 1410,
-     "y": 530
-    },
-    {
-     "x": 1385,
-     "y": 530
-    }
-   ],
-   "kind": "stub",
-   "pin": "J_UART.2"
+   "block": "dbg",
+   "segments": [
+    [
+     1455,
+     520,
+     1480,
+     520
+    ]
+   ]
   },
   {
-   "block": "dbg",
    "net": "MCU_RX",
-   "pts": [
-    {
-     "x": 1410,
-     "y": 520
-    },
-    {
-     "x": 1385,
-     "y": 520
-    }
-   ],
-   "kind": "stub",
-   "pin": "J_UART.3"
+   "block": "dbg",
+   "segments": [
+    [
+     1455,
+     510,
+     1480,
+     510
+    ]
+   ]
   },
   {
-   "block": "dbg",
-   "net": "GND",
-   "pts": [
-    {
-     "x": 1410,
-     "y": 510
-    },
-    {
-     "x": 1385,
-     "y": 510
-    }
-   ],
-   "kind": "stub",
-   "pin": "J_UART.4"
-  },
-  {
-   "block": "dbg",
-   "net": "GND",
-   "pts": [
-    {
-     "x": 1770,
-     "y": 510
-    },
-    {
-     "x": 1745,
-     "y": 510
-    }
-   ],
-   "kind": "stub",
-   "pin": "J_SWD.4"
-  },
-  {
-   "block": "dbg",
    "net": "SWDIO",
-   "pts": [
-    {
-     "x": 1770,
-     "y": 530
-    },
-    {
-     "x": 1745,
-     "y": 530
-    }
-   ],
-   "kind": "stub",
-   "pin": "J_SWD.2"
+   "block": "dbg",
+   "segments": [
+    [
+     1855,
+     520,
+     1880,
+     520
+    ]
+   ]
   },
   {
-   "block": "dbg",
    "net": "SWCLK",
-   "pts": [
-    {
-     "x": 1770,
-     "y": 520
-    },
-    {
-     "x": 1745,
-     "y": 520
-    }
-   ],
-   "kind": "stub",
-   "pin": "J_SWD.3"
+   "block": "dbg",
+   "segments": [
+    [
+     1855,
+     510,
+     1880,
+     510
+    ]
+   ]
+  },
+  {
+   "net": "LIM1_OUT",
+   "block": "limit",
+   "segments": [
+    [
+     1640,
+     300,
+     1640,
+     325
+    ],
+    [
+     1700,
+     325,
+     1640,
+     325
+    ],
+    [
+     1585,
+     325,
+     1640,
+     325
+    ]
+   ]
+  },
+  {
+   "net": "LIM2_OUT",
+   "block": "limit",
+   "segments": [
+    [
+     1640,
+     230,
+     1640,
+     255
+    ],
+    [
+     1700,
+     255,
+     1640,
+     255
+    ],
+    [
+     1585,
+     255,
+     1640,
+     255
+    ]
+   ]
+  },
+  {
+   "net": "LIM1_IN",
+   "block": "limit",
+   "segments": [
+    [
+     1495,
+     325,
+     1275,
+     325
+    ]
+   ]
+  },
+  {
+   "net": "LIM1_R",
+   "block": "limit",
+   "segments": [
+    [
+     1470,
+     305,
+     1495,
+     305
+    ]
+   ]
+  },
+  {
+   "net": "LIM2_IN",
+   "block": "limit",
+   "segments": [
+    [
+     1495,
+     255,
+     1275,
+     255
+    ]
+   ]
+  },
+  {
+   "net": "LIM2_R",
+   "block": "limit",
+   "segments": [
+    [
+     1470,
+     235,
+     1495,
+     235
+    ]
+   ]
+  },
+  {
+   "net": "3V3",
+   "block": "dbg",
+   "segments": [
+    [
+     1480,
+     545,
+     1480,
+     530
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "dbg",
+   "segments": [
+    [
+     1480,
+     485,
+     1480,
+     500
+    ]
+   ]
+  },
+  {
+   "net": "3V3",
+   "block": "dbg",
+   "segments": [
+    [
+     1880,
+     545,
+     1880,
+     530
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "dbg",
+   "segments": [
+    [
+     1880,
+     485,
+     1880,
+     500
+    ]
+   ]
+  },
+  {
+   "net": "24V",
+   "block": "limit",
+   "segments": [
+    [
+     1275,
+     300,
+     1275,
+     315
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "limit",
+   "segments": [
+    [
+     1420,
+     305,
+     1430,
+     305
+    ]
+   ]
+  },
+  {
+   "net": "3V3",
+   "block": "limit",
+   "segments": [
+    [
+     1700,
+     375,
+     1700,
+     365
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "limit",
+   "segments": [
+    [
+     1595,
+     305,
+     1585,
+     305
+    ]
+   ]
+  },
+  {
+   "net": "24V",
+   "block": "limit",
+   "segments": [
+    [
+     1275,
+     230,
+     1275,
+     245
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "limit",
+   "segments": [
+    [
+     1420,
+     235,
+     1430,
+     235
+    ]
+   ]
+  },
+  {
+   "net": "3V3",
+   "block": "limit",
+   "segments": [
+    [
+     1690,
+     295,
+     1700,
+     295
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "limit",
+   "segments": [
+    [
+     1595,
+     235,
+     1585,
+     235
+    ]
+   ]
+  },
+  {
+   "net": "3V3",
+   "block": "oled",
+   "segments": [
+    [
+     1620,
+     790,
+     1620,
+     780
+    ]
+   ]
+  },
+  {
+   "net": "3V3",
+   "block": "oled",
+   "segments": [
+    [
+     1670,
+     715,
+     1680,
+     715
+    ]
+   ]
+  },
+  {
+   "net": "3V3",
+   "block": "oled",
+   "segments": [
+    [
+     1270,
+     720,
+     1270,
+     710
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "oled",
+   "segments": [
+    [
+     1270,
+     660,
+     1270,
+     670
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "can",
+   "segments": [
+    [
+     2235,
+     1020,
+     2225,
+     1020
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "pwr-in",
+   "segments": [
+    [
+     400,
+     1325,
+     400,
+     1335
+    ]
+   ]
+  },
+  {
+   "net": "24V",
+   "block": "pwr-in",
+   "segments": [
+    [
+     740,
+     1495,
+     740,
+     1485
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "pwr-in",
+   "segments": [
+    [
+     740,
+     1395,
+     740,
+     1405
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "pwr-in",
+   "segments": [
+    [
+     780,
+     1310,
+     780,
+     1320
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "pwr-in",
+   "segments": [
+    [
+     860,
+     1310,
+     860,
+     1320
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "pwr-in",
+   "segments": [
+    [
+     940,
+     1310,
+     940,
+     1320
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "pwr-in",
+   "segments": [
+    [
+     1020,
+     1310,
+     1020,
+     1320
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     260,
+     955,
+     260,
+     965
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     380,
+     955,
+     380,
+     965
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     445,
+     870,
+     445,
+     880
+    ]
+   ]
+  },
+  {
+   "net": "24V",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     490,
+     1065,
+     490,
+     1055
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     630,
+     1045,
+     630,
+     1055
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     1090,
+     1005,
+     1090,
+     1015
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     615,
+     935,
+     615,
+     945
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     660,
+     935,
+     660,
+     945
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     705,
+     935,
+     705,
+     945
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     1055,
+     910,
+     1010,
+     910
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     920,
+     830,
+     920,
+     840
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "pwr-conv",
+   "segments": [
+    [
+     990,
+     830,
+     990,
+     840
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "mcu",
+   "segments": [
+    [
+     360,
+     580,
+     370,
+     580
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "mcu",
+   "segments": [
+    [
+     330,
+     575,
+     330,
+     585
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "mcu",
+   "segments": [
+    [
+     300,
+     605,
+     300,
+     595
+    ]
+   ]
+  },
+  {
+   "net": "3V3",
+   "block": "mcu",
+   "segments": [
+    [
+     330,
+     515,
+     330,
+     505
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "mcu",
+   "segments": [
+    [
+     320,
+     480,
+     330,
+     480
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "mcu",
+   "segments": [
+    [
+     850,
+     545,
+     850,
+     555
+    ]
+   ]
+  },
+  {
+   "net": "3V3",
+   "block": "mcu",
+   "segments": [
+    [
+     810,
+     355,
+     810,
+     345
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "mcu",
+   "segments": [
+    [
+     810,
+     295,
+     810,
+     305
+    ]
+   ]
+  },
+  {
+   "net": "3V3",
+   "block": "mcu",
+   "segments": [
+    [
+     890,
+     355,
+     890,
+     345
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "mcu",
+   "segments": [
+    [
+     890,
+     295,
+     890,
+     305
+    ]
+   ]
+  },
+  {
+   "net": "3V3",
+   "block": "mcu",
+   "segments": [
+    [
+     970,
+     355,
+     970,
+     345
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "mcu",
+   "segments": [
+    [
+     970,
+     295,
+     970,
+     305
+    ]
+   ]
+  },
+  {
+   "net": "3V3",
+   "block": "mcu",
+   "segments": [
+    [
+     1050,
+     355,
+     1050,
+     345
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "mcu",
+   "segments": [
+    [
+     1050,
+     295,
+     1050,
+     305
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "tmc",
+   "segments": [
+    [
+     1820,
+     1415,
+     1820,
+     1405
+    ],
+    [
+     1830,
+     1415,
+     1820,
+     1415
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "tmc",
+   "segments": [
+    [
+     1820,
+     1455,
+     1820,
+     1445
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "mcu",
+   "segments": [
+    [
+     435,
+     560,
+     430,
+     560
+    ]
+   ]
+  },
+  {
+   "net": "GND",
+   "block": "tmc",
+   "segments": [
+    [
+     1480,
+     1475,
+     1380,
+     1475
+    ],
+    [
+     1380,
+     1475,
+     1380,
+     1450
+    ],
+    [
+     1560,
+     1450,
+     1380,
+     1450
+    ],
+    [
+     1380,
+     1450,
+     1380,
+     1400
+    ],
+    [
+     1480,
+     1400,
+     1380,
+     1400
+    ],
+    [
+     1380,
+     1400,
+     1380,
+     1360
+    ],
+    [
+     1515,
+     1360,
+     1380,
+     1360
+    ],
+    [
+     1515,
+     1350,
+     1515,
+     1360
+    ],
+    [
+     1560,
+     1350,
+     1515,
+     1350
+    ],
+    [
+     1515,
+     1360,
+     1515,
+     1380
+    ],
+    [
+     1560,
+     1380,
+     1515,
+     1380
+    ],
+    [
+     1515,
+     1390,
+     1515,
+     1380
+    ],
+    [
+     1560,
+     1390,
+     1515,
+     1390
+    ],
+    [
+     1515,
+     1410,
+     1515,
+     1390
+    ],
+    [
+     1560,
+     1410,
+     1515,
+     1410
+    ],
+    [
+     1380,
+     1330,
+     1380,
+     1360
+    ],
+    [
+     1460,
+     1330,
+     1380,
+     1330
+    ]
+   ]
   }
  ]
 }
