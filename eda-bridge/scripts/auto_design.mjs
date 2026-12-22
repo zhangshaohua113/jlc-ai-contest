@@ -97,16 +97,17 @@ const parts = ${JSON.stringify(design.parts)};
 const layout = ${JSON.stringify(layout)};
 const blocks = ${JSON.stringify(blocks)};
 const sheetSize = ${JSON.stringify(design.sheet && design.sheet.size || 'A4')};
-// 0) 图幅检查：需要 A3 时替换图框（A4 放不下 74 个器件）
+// 0) 图幅检查：按 design.sheet.size 换图框（A4 放不下 → A3/A2/A1/A0；A2 实测页面 2338×1652）
 try {
   const cs = await eda.sch_PrimitiveComponent.getAll();
   const sh = cs.find(c => c.componentType === 'sheet');
   const symName = String(sh && sh.symbol && sh.symbol.name || '');
-  const curSize = (sh && sh.otherProperty && (sh.otherProperty.Size || sh.otherProperty['Page Size'])) || (/A3/.test(symName) ? 'A3' : (/A4/.test(symName) ? 'A4' : ''));
-  if (sh && sheetSize && curSize !== sheetSize) {
-    const sheetDev = sheetSize === 'A3' ? '0c5d0e47f9f04f14b0906112873b8a58' : 'bc676184ec9748d7b372ad543982403a';
-    const devS = await eda.lib_Device.get(sheetDev);
+  const curSize = (sh && sh.otherProperty && (sh.otherProperty.Size || sh.otherProperty['Page Size'])) || (symName.match(/A[0-4]/) || [''])[0];
+  const SHEET_DEV = { A4: 'bc676184ec9748d7b372ad543982403a', A3: '0c5d0e47f9f04f14b0906112873b8a58', A2: '6fd7efafc49e4f3896f12123eeccfba2', A1: '510b08ce35694f9b887aceb56517bf87', A0: '6aaeb97ca4e949158e60a75122de3535' };
+  if (sh && sheetSize && curSize !== sheetSize && SHEET_DEV[sheetSize]) {
+    const devS = await eda.lib_Device.get(SHEET_DEV[sheetSize]);
     const rS = await eda.sch_PrimitiveComponent.create(devS, 0, 0, undefined, 0, false, false, false);
+    // 注意：delete Promise 不 resolve，只能 fire-and-forget 再等待
     if (rS && rS.primitiveId) { try { eda.sch_PrimitiveComponent.delete([sh.primitiveId]); } catch (e) {} }
     await wait(900);
   }
