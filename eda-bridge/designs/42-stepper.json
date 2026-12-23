@@ -1,1735 +1,1735 @@
 {
-  "projectName": "42步进电机驱动控制板",
-  "board": {
-    "width_mm": 42,
-    "height_mm": 42,
-    "corner_mm": 2,
-    "layers": 4
+ "projectName": "42步进电机驱动控制板",
+ "board": {
+  "width_mm": 42,
+  "height_mm": 42,
+  "corner_mm": 2,
+  "layers": 4
+ },
+ "parts": [
+  {
+   "designator": "U1",
+   "deviceUuid": "accfc2f6010745268febab2459577079",
+   "value": "STM32F103C8T6",
+   "lcsc": "C8734"
   },
-  "parts": [
-    {
-      "designator": "U1",
-      "deviceUuid": "accfc2f6010745268febab2459577079",
-      "value": "STM32F103C8T6",
-      "lcsc": "C8734"
-    },
-    {
-      "designator": "U2",
-      "deviceUuid": "7a406fa5960d48a1936b2b186aba16b7",
-      "value": "TMC2209-LA",
-      "lcsc": "C465949"
-    },
-    {
-      "designator": "U3",
-      "deviceUuid": "710e85d0901e4548925bb3e21a646fdd",
-      "value": "AMS1117-3.3",
-      "lcsc": "C2891839"
-    },
-    {
-      "designator": "U4",
-      "deviceUuid": "397d168fe3af49c4a65d2791e22d52e2",
-      "value": "SN65HVD230QD",
-      "lcsc": "C2864310"
-    },
-    {
-      "designator": "U5",
-      "deviceUuid": "0f70de8269ea435b84f044f376c260f4",
-      "value": "MP1584EN",
-      "lcsc": "C454188"
-    },
-    {
-      "designator": "U6",
-      "deviceUuid": "2320118b40a64aed854c46aef8eefaed",
-      "value": "PC817",
-      "lcsc": "C130469"
-    },
-    {
-      "designator": "U7",
-      "deviceUuid": "2320118b40a64aed854c46aef8eefaed",
-      "value": "PC817",
-      "lcsc": "C130469"
-    },
-    {
-      "designator": "Q1",
-      "deviceUuid": "a8c4b1f1e9ac42c3bad64dc28a01c51f",
-      "value": "AO4407A",
-      "lcsc": "C3019374"
-    },
-    {
-      "designator": "D1",
-      "deviceUuid": "15556046d1184c928fa69d9212cd96cc",
-      "value": "SMBJ28A",
-      "lcsc": "C356769"
-    },
-    {
-      "designator": "D2",
-      "deviceUuid": "8f5432cbd8844407abbc4f3dfc4821ff",
-      "value": "SS34",
-      "lcsc": "C9900023345"
-    },
-    {
-      "designator": "D3",
-      "deviceUuid": "c1cdb0fb9f35445280bd2ff5dbae561e",
-      "value": "PESD1CAN",
-      "lcsc": "C2977575"
-    },
-    {
-      "designator": "L1",
-      "deviceUuid": "70064afff7a24b0ca09f576b54ed848e",
-      "value": "10uH/3A",
-      "lcsc": "C9900015114"
-    },
-    {
-      "designator": "C1",
-      "deviceUuid": "6cd9fde715c94d26991a6335eb7b13ae",
-      "value": "100uF/35V",
-      "lcsc": "C9900110116"
-    },
-    {
-      "designator": "C2",
-      "deviceUuid": "8c1f4a9e9d204b148b36ce719c891bd1",
-      "value": "10uF/25V",
-      "lcsc": "C15850"
-    },
-    {
-      "designator": "C3",
-      "deviceUuid": "8c1f4a9e9d204b148b36ce719c891bd1",
-      "value": "10uF/25V",
-      "lcsc": "C15850"
-    },
-    {
-      "designator": "C4",
-      "deviceUuid": "8c1f4a9e9d204b148b36ce719c891bd1",
-      "value": "10uF/25V",
-      "lcsc": "C15850"
-    },
-    {
-      "designator": "C5",
-      "deviceUuid": "8c1f4a9e9d204b148b36ce719c891bd1",
-      "value": "10uF/25V",
-      "lcsc": "C15850"
-    },
-    {
-      "designator": "C6",
-      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
-      "value": "100nF",
-      "lcsc": "C14663"
-    },
-    {
-      "designator": "C7",
-      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
-      "value": "100nF",
-      "lcsc": "C14663"
-    },
-    {
-      "designator": "C8",
-      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
-      "value": "100nF",
-      "lcsc": "C14663"
-    },
-    {
-      "designator": "C9",
-      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
-      "value": "100nF",
-      "lcsc": "C14663"
-    },
-    {
-      "designator": "C10",
-      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
-      "value": "100nF",
-      "lcsc": "C14663"
-    },
-    {
-      "designator": "C11",
-      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
-      "value": "100nF",
-      "lcsc": "C14663"
-    },
-    {
-      "designator": "C12",
-      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
-      "value": "100nF",
-      "lcsc": "C14663"
-    },
-    {
-      "designator": "C13",
-      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
-      "value": "100nF",
-      "lcsc": "C14663"
-    },
-    {
-      "designator": "C14",
-      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
-      "value": "100nF",
-      "lcsc": "C14663"
-    },
-    {
-      "designator": "C15",
-      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
-      "value": "100nF",
-      "lcsc": "C14663"
-    },
-    {
-      "designator": "C16",
-      "deviceUuid": "ad1b2fdc99ef4ce998dd40fce460c2d4",
-      "value": "22pF",
-      "lcsc": "C1653"
-    },
-    {
-      "designator": "C17",
-      "deviceUuid": "ad1b2fdc99ef4ce998dd40fce460c2d4",
-      "value": "22pF",
-      "lcsc": "C1653"
-    },
-    {
-      "designator": "C18",
-      "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
-      "value": "1uF",
-      "lcsc": "C15849"
-    },
-    {
-      "designator": "C19",
-      "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
-      "value": "1uF",
-      "lcsc": "C15849"
-    },
-    {
-      "designator": "C20",
-      "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
-      "value": "1uF",
-      "lcsc": "C15849"
-    },
-    {
-      "designator": "C21",
-      "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
-      "value": "1uF",
-      "lcsc": "C15849"
-    },
-    {
-      "designator": "C22",
-      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
-      "value": "100nF",
-      "lcsc": "C14663"
-    },
-    {
-      "designator": "R1",
-      "deviceUuid": "0f0661658cdd4f45888ea39caf7e9650",
-      "value": "4.7k",
-      "lcsc": "C23162"
-    },
-    {
-      "designator": "R2",
-      "deviceUuid": "0f0661658cdd4f45888ea39caf7e9650",
-      "value": "4.7k",
-      "lcsc": "C23162"
-    },
-    {
-      "designator": "R3",
-      "deviceUuid": "0f0661658cdd4f45888ea39caf7e9650",
-      "value": "4.7k",
-      "lcsc": "C23162"
-    },
-    {
-      "designator": "R4",
-      "deviceUuid": "0f0661658cdd4f45888ea39caf7e9650",
-      "value": "4.7k",
-      "lcsc": "C23162"
-    },
-    {
-      "designator": "R5",
-      "deviceUuid": "b948db94476e4027ac8953235755ec96",
-      "value": "10k",
-      "lcsc": "C25804"
-    },
-    {
-      "designator": "R6",
-      "deviceUuid": "b948db94476e4027ac8953235755ec96",
-      "value": "10k",
-      "lcsc": "C25804"
-    },
-    {
-      "designator": "R7",
-      "deviceUuid": "b948db94476e4027ac8953235755ec96",
-      "value": "10k",
-      "lcsc": "C25804"
-    },
-    {
-      "designator": "R8",
-      "deviceUuid": "b948db94476e4027ac8953235755ec96",
-      "value": "10k",
-      "lcsc": "C25804"
-    },
-    {
-      "designator": "R9",
-      "deviceUuid": "b948db94476e4027ac8953235755ec96",
-      "value": "10k",
-      "lcsc": "C25804"
-    },
-    {
-      "designator": "R10",
-      "deviceUuid": "b948db94476e4027ac8953235755ec96",
-      "value": "10k",
-      "lcsc": "C25804"
-    },
-    {
-      "designator": "R11",
-      "deviceUuid": "200cee1d797e4e7da9d0277b33dc9d06",
-      "value": "0.1R",
-      "lcsc": "C25334"
-    },
-    {
-      "designator": "R12",
-      "deviceUuid": "200cee1d797e4e7da9d0277b33dc9d06",
-      "value": "0.1R",
-      "lcsc": "C25334"
-    },
-    {
-      "designator": "R13",
-      "deviceUuid": "fae44c5eabf5418c8a536b1b47cce954",
-      "value": "120R",
-      "lcsc": "C365379"
-    },
-    {
-      "designator": "R14",
-      "deviceUuid": "18db11499a04403ba8c98e2f7a687fbc",
-      "value": "1k",
-      "lcsc": "C21190"
-    },
-    {
-      "designator": "R15",
-      "deviceUuid": "18db11499a04403ba8c98e2f7a687fbc",
-      "value": "1k",
-      "lcsc": "C21190"
-    },
-    {
-      "designator": "R16",
-      "deviceUuid": "65b9e16c1311437e8bb18b2d6a073ceb",
-      "value": "51k",
-      "lcsc": "C176148"
-    },
-    {
-      "designator": "R17",
-      "deviceUuid": "b948db94476e4027ac8953235755ec96",
-      "value": "10k",
-      "lcsc": "C25804"
-    },
-    {
-      "designator": "R18",
-      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
-      "value": "100k",
-      "lcsc": "C25803"
-    },
-    {
-      "designator": "R19",
-      "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
-      "value": "100k",
-      "lcsc": "C25803"
-    },
-    {
-      "designator": "R20",
-      "deviceUuid": "18db11499a04403ba8c98e2f7a687fbc",
-      "value": "1k",
-      "lcsc": "C21190"
-    },
-    {
-      "designator": "R21",
-      "deviceUuid": "b948db94476e4027ac8953235755ec96",
-      "value": "10k",
-      "lcsc": "C25804"
-    },
-    {
-      "designator": "R22",
-      "deviceUuid": "b948db94476e4027ac8953235755ec96",
-      "value": "10k",
-      "lcsc": "C25804"
-    },
-    {
-      "designator": "R23",
-      "deviceUuid": "b948db94476e4027ac8953235755ec96",
-      "value": "10k",
-      "lcsc": "C25804"
-    },
-    {
-      "designator": "LED1",
-      "deviceUuid": "044668f4d8a64015bfbf32f95a0f5c4c",
-      "value": "RED",
-      "lcsc": "C2286"
-    },
-    {
-      "designator": "LED2",
-      "deviceUuid": "044668f4d8a64015bfbf32f95a0f5c4c",
-      "value": "RED",
-      "lcsc": "C2286"
-    },
-    {
-      "designator": "Y1",
-      "deviceUuid": "23019adeff204dd59b9a896c7abe3768",
-      "value": "8MHz",
-      "lcsc": "C9900008189"
-    },
-    {
-      "designator": "F1",
-      "deviceUuid": "940114b907884a5c866dd39d4f1e8ec9",
-      "value": "PTC 3A/30V",
-      "lcsc": "C9900016272"
-    },
-    {
-      "designator": "SW1",
-      "deviceUuid": "9b1d934c3e3a4920af227bab22a915b2",
-      "value": "KEY",
-      "lcsc": "C318884"
-    },
-    {
-      "designator": "SW2",
-      "deviceUuid": "9b1d934c3e3a4920af227bab22a915b2",
-      "value": "KEY",
-      "lcsc": "C318884"
-    },
-    {
-      "designator": "SW3",
-      "deviceUuid": "9b1d934c3e3a4920af227bab22a915b2",
-      "value": "KEY",
-      "lcsc": "C318884"
-    },
-    {
-      "designator": "J_PWR",
-      "deviceUuid": "9dfd39f9c444454897062e667b85a6be",
-      "value": "24V IN",
-      "lcsc": "C9900094659"
-    },
-    {
-      "designator": "J_MOTOR",
-      "deviceUuid": "35bd1c52e873454ea7a5e2a07b04af7c",
-      "value": "MOTOR",
-      "lcsc": "C9900132811"
-    },
-    {
-      "designator": "J_CAN1",
-      "deviceUuid": "413e1ee0270e47adab3cd56aebe55635",
-      "value": "CAN1",
-      "lcsc": "C124375"
-    },
-    {
-      "designator": "J_CAN2",
-      "deviceUuid": "413e1ee0270e47adab3cd56aebe55635",
-      "value": "CAN2",
-      "lcsc": "C124375"
-    },
-    {
-      "designator": "J_LIM1",
-      "deviceUuid": "413e1ee0270e47adab3cd56aebe55635",
-      "value": "LIMIT1",
-      "lcsc": "C124375"
-    },
-    {
-      "designator": "J_LIM2",
-      "deviceUuid": "413e1ee0270e47adab3cd56aebe55635",
-      "value": "LIMIT2",
-      "lcsc": "C124375"
-    },
-    {
-      "designator": "J_UART",
-      "deviceUuid": "03f2d26dc66a4070bdf551926e792598",
-      "value": "UART",
-      "lcsc": "C124378"
-    },
-    {
-      "designator": "J_SWD",
-      "deviceUuid": "03f2d26dc66a4070bdf551926e792598",
-      "value": "SWD",
-      "lcsc": "C124378"
-    },
-    {
-      "designator": "OLED1",
-      "deviceUuid": "03f2d26dc66a4070bdf551926e792598",
-      "value": "0.42\" OLED 4P-2.54 插座",
-      "lcsc": "C124378"
-    },
-    {
-      "designator": "U8",
-      "deviceUuid": "76118a1a02374c23a35737a27a47aa57",
-      "value": "AS5600-ASOM",
-      "lcsc": "C79815"
-    },
-    {
-      "designator": "C23",
-      "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
-      "value": "100nF",
-      "lcsc": "C14663"
-    }
-  ],
-  "nets": {
-    "VIN_RAW": [
-      "J_PWR:1",
-      "F1:1"
-    ],
-    "VIN_F": [
-      "F1:2",
-      "D1:2",
-      "Q1:5",
-      "Q1:6",
-      "Q1:7",
-      "Q1:8"
-    ],
-    "24V": [
-      "Q1:1",
-      "Q1:2",
-      "Q1:3",
-      "C1:1",
-      "C2:1",
-      "C5:1",
-      "C14:1",
-      "U5:7",
-      "R18:1",
-      "R21:1",
-      "U2:22",
-      "U2:28",
-      "C13:2",
-      "J_LIM1:1",
-      "J_LIM2:1"
-    ],
-    "Q1_G": [
-      "Q1:4",
-      "R21:2",
-      "R22:1"
-    ],
-    "GND": [
-      "J_PWR:2",
-      "D1:1",
-      "R22:2",
-      "C1:2",
-      "C2:2",
-      "C3:2",
-      "C4:2",
-      "C5:2",
-      "C6:2",
-      "C7:2",
-      "C8:2",
-      "C9:2",
-      "C10:2",
-      "C11:2",
-      "C14:2",
-      "C15:2",
-      "C16:2",
-      "C17:2",
-      "C18:2",
-      "C19:2",
-      "C20:2",
-      "C21:2",
-      "R3:2",
-      "R4:2",
-      "R6:2",
-      "R7:2",
-      "R10:2",
-      "R11:2",
-      "R12:2",
-      "R17:2",
-      "R19:2",
-      "U1:8",
-      "U1:23",
-      "U1:35",
-      "U1:47",
-      "U2:3",
-      "U2:18",
-      "U2:29",
-      "U2:9",
-      "U2:10",
-      "U2:7",
-      "U2:13",
-      "U2:20",
-      "U3:1",
-      "U4:2",
-      "U5:5",
-      "U5:9",
-      "U6:3",
-      "U7:3",
-      "D2:2",
-      "D3:3",
-      "Y1:2",
-      "Y1:4",
-      "LED1:2",
-      "LED2:2",
-      "SW1:3",
-      "SW1:4",
-      "SW2:3",
-      "SW2:4",
-      "SW3:3",
-      "SW3:4",
-      "J_UART:4",
-      "J_SWD:4",
-      "OLED1:1",
-      "U8:GND",
-      "U8:DIR",
-      "C23:2",
-      "U8:PGO"
-    ],
-    "5V": [
-      "L1:2",
-      "C3:1",
-      "C19:1",
-      "C21:1",
-      "U3:3",
-      "R16:1"
-    ],
-    "BUCK_EN": [
-      "U5:2",
-      "R18:2"
-    ],
-    "SW": [
-      "U5:1",
-      "L1:1",
-      "D2:1",
-      "C22:1"
-    ],
-    "BST": [
-      "U5:8",
-      "C22:2"
-    ],
-    "FB": [
-      "U5:4",
-      "R16:2",
-      "R17:1"
-    ],
-    "FREQ": [
-      "U5:6",
-      "R19:1"
-    ],
-    "COMP": [
-      "U5:3",
-      "R23:1"
-    ],
-    "COMP_RC": [
-      "R23:2",
-      "C15:1"
-    ],
-    "3V3": [
-      "U3:2",
-      "U3:4",
-      "C4:1",
-      "C20:1",
-      "C6:1",
-      "C7:1",
-      "C8:1",
-      "C9:1",
-      "U1:1",
-      "U1:9",
-      "U1:24",
-      "U1:36",
-      "U1:48",
-      "U2:15",
-      "U2:17",
-      "C10:1",
-      "R5:1",
-      "R8:1",
-      "R9:1",
-      "R1:1",
-      "R2:1",
-      "U4:3",
-      "J_UART:1",
-      "J_SWD:1",
-      "OLED1:2",
-      "U8:VDD*",
-      "C23:1"
-    ],
-    "NRST": [
-      "U1:7",
-      "R5:2",
-      "C18:1"
-    ],
-    "BOOT0": [
-      "U1:44",
-      "R6:1"
-    ],
-    "OSC_IN": [
-      "U1:5",
-      "Y1:1",
-      "C16:1"
-    ],
-    "OSC_OUT": [
-      "U1:6",
-      "Y1:3",
-      "C17:1"
-    ],
-    "SWDIO": [
-      "U1:34",
-      "J_SWD:2"
-    ],
-    "SWCLK": [
-      "U1:37",
-      "J_SWD:3"
-    ],
-    "MCU_TX": [
-      "U1:30",
-      "J_UART:2"
-    ],
-    "MCU_RX": [
-      "U1:31",
-      "J_UART:3"
-    ],
-    "I2C_SCL": [
-      "U1:42",
-      "R1:2",
-      "OLED1:3",
-      "U8:SCL"
-    ],
-    "I2C_SDA": [
-      "U1:43",
-      "R2:2",
-      "OLED1:4",
-      "U8:SDA"
-    ],
-    "CAN_TX": [
-      "U1:33",
-      "U4:1"
-    ],
-    "CAN_RX": [
-      "U1:32",
-      "U4:4"
-    ],
-    "CAN_RS": [
-      "U4:8",
-      "R7:1"
-    ],
-    "CAN_H": [
-      "U4:7",
-      "R13:1",
-      "D3:1",
-      "J_CAN1:1",
-      "J_CAN2:1"
-    ],
-    "CAN_L": [
-      "U4:6",
-      "R13:2",
-      "D3:2",
-      "J_CAN1:2",
-      "J_CAN2:2"
-    ],
-    "KEY1": [
-      "U1:15",
-      "SW1:1",
-      "SW1:2"
-    ],
-    "KEY2": [
-      "U1:16",
-      "SW2:1",
-      "SW2:2"
-    ],
-    "KEY3": [
-      "U1:17",
-      "SW3:1",
-      "SW3:2"
-    ],
-    "LED1_DRV": [
-      "U1:18",
-      "R15:1"
-    ],
-    "LED1_R": [
-      "R15:2",
-      "LED1:1"
-    ],
-    "LED2_DRV": [
-      "U1:19",
-      "R20:1"
-    ],
-    "LED2_R": [
-      "R20:2",
-      "LED2:1"
-    ],
-    "LIM1_IN": [
-      "J_LIM1:2",
-      "U6:1"
-    ],
-    "LIM1_R": [
-      "U6:2",
-      "R3:1"
-    ],
-    "LIM2_IN": [
-      "J_LIM2:2",
-      "U7:1"
-    ],
-    "LIM2_R": [
-      "U7:2",
-      "R4:1"
-    ],
-    "LIM1_OUT": [
-      "U6:4",
-      "U1:25",
-      "R8:2"
-    ],
-    "LIM2_OUT": [
-      "U7:4",
-      "U1:26",
-      "R9:2"
-    ],
-    "TMC_ENN": [
-      "U1:12",
-      "U2:2",
-      "R10:1"
-    ],
-    "TMC_STEP": [
-      "U1:10",
-      "U2:16"
-    ],
-    "TMC_DIR": [
-      "U1:11",
-      "U2:19"
-    ],
-    "TMC_TX": [
-      "U1:14",
-      "R14:1"
-    ],
-    "TMC_UART": [
-      "R14:2",
-      "U2:14",
-      "U1:13"
-    ],
-    "TMC_BRA": [
-      "U2:23",
-      "R11:1"
-    ],
-    "TMC_BRB": [
-      "U2:27",
-      "R12:1"
-    ],
-    "TMC_5VOUT": [
-      "U2:8",
-      "C11:1"
-    ],
-    "TMC_VCP": [
-      "U2:6",
-      "C13:1"
-    ],
-    "TMC_CPO": [
-      "U2:4",
-      "C12:1"
-    ],
-    "TMC_CPI": [
-      "U2:5",
-      "C12:2"
-    ],
-    "TMC_OA1": [
-      "U2:24",
-      "J_MOTOR:1"
-    ],
-    "TMC_OA2": [
-      "U2:21",
-      "J_MOTOR:2"
-    ],
-    "TMC_OB1": [
-      "U2:26",
-      "J_MOTOR:3"
-    ],
-    "TMC_OB2": [
-      "U2:1",
-      "J_MOTOR:4"
-    ]
+  {
+   "designator": "U2",
+   "deviceUuid": "7a406fa5960d48a1936b2b186aba16b7",
+   "value": "TMC2209-LA",
+   "lcsc": "C465949"
   },
-  "sheet": {
-    "size": "A2",
-    "width": 2338,
-    "height": 1652
+  {
+   "designator": "U3",
+   "deviceUuid": "710e85d0901e4548925bb3e21a646fdd",
+   "value": "AMS1117-3.3",
+   "lcsc": "C2891839"
   },
-  "schBlocks": [
-    {
-      "id": "pwr-in",
-      "title": "1. 24V 电源输入与保护",
-      "x": 30,
-      "y": 1220,
-      "w": 1120,
-      "h": 400
-    },
-    {
-      "id": "pwr-conv",
-      "title": "2. 5V 降压 (MP1584) + 3.3V LDO (AMS1117)",
-      "x": 30,
-      "y": 720,
-      "w": 1120,
-      "h": 480
-    },
-    {
-      "id": "mcu",
-      "title": "3. STM32F103C8T6 主控 + 晶振/复位/去耦",
-      "x": 30,
-      "y": 280,
-      "w": 1120,
-      "h": 420
-    },
-    {
-      "id": "hmi",
-      "title": "4. 按键 / LED 指示",
-      "x": 30,
-      "y": 25,
-      "w": 1120,
-      "h": 235
-    },
-    {
-      "id": "tmc",
-      "title": "5. TMC2209 步进驱动 + 电机接口",
-      "x": 1190,
-      "y": 1195,
-      "w": 1120,
-      "h": 425
-    },
-    {
-      "id": "can",
-      "title": "6. CAN 收发 (SN65HVD230) + 双 CAN 接口",
-      "x": 1190,
-      "y": 890,
-      "w": 1120,
-      "h": 285
-    },
-    {
-      "id": "oled",
-      "title": "7. I2C 外设：OLED + AS5600 磁编码器",
-      "x": 1190,
-      "y": 620,
-      "w": 1120,
-      "h": 250
-    },
-    {
-      "id": "dbg",
-      "title": "8. UART / SWD 调试接口",
-      "x": 1190,
-      "y": 445,
-      "w": 1120,
-      "h": 155
-    },
-    {
-      "id": "limit",
-      "title": "9. 限位开关输入（光耦隔离）",
-      "x": 1190,
-      "y": 205,
-      "w": 1120,
-      "h": 220
-    }
-  ],
-  "schLayout": {
-    "U1": {
-      "x": 620,
-      "y": 480,
-      "rot": 0
-    },
-    "U2": {
-      "x": 1620,
-      "y": 1400,
-      "rot": 0
-    },
-    "U3": {
-      "x": 950,
-      "y": 920,
-      "rot": 180
-    },
-    "U4": {
-      "x": 1420,
-      "y": 1020,
-      "rot": 0
-    },
-    "U5": {
-      "x": 380,
-      "y": 1000,
-      "rot": 180
-    },
-    "U6": {
-      "x": 1540,
-      "y": 315,
-      "rot": 0
-    },
-    "U7": {
-      "x": 1540,
-      "y": 245,
-      "rot": 0
-    },
-    "Q1": {
-      "x": 620,
-      "y": 1420,
-      "rot": 180
-    },
-    "D1": {
-      "x": 400,
-      "y": 1355,
-      "rot": 90
-    },
-    "D2": {
-      "x": 445,
-      "y": 900,
-      "rot": 270
-    },
-    "D3": {
-      "x": 2180,
-      "y": 1020,
-      "rot": 270
-    },
-    "L1": {
-      "x": 550,
-      "y": 985,
-      "rot": 0
-    },
-    "C1": {
-      "x": 780,
-      "y": 1340,
-      "rot": 270
-    },
-    "C2": {
-      "x": 860,
-      "y": 1340,
-      "rot": 270
-    },
-    "C3": {
-      "x": 615,
-      "y": 965,
-      "rot": 270
-    },
-    "C4": {
-      "x": 920,
-      "y": 860,
-      "rot": 270
-    },
-    "C5": {
-      "x": 940,
-      "y": 1340,
-      "rot": 270
-    },
-    "C6": {
-      "x": 810,
-      "y": 325,
-      "rot": 270
-    },
-    "C7": {
-      "x": 890,
-      "y": 325,
-      "rot": 270
-    },
-    "C8": {
-      "x": 970,
-      "y": 325,
-      "rot": 270
-    },
-    "C9": {
-      "x": 1050,
-      "y": 325,
-      "rot": 270
-    },
-    "C10": {
-      "x": 1480,
-      "y": 1330,
-      "rot": 180
-    },
-    "C11": {
-      "x": 1500,
-      "y": 1400,
-      "rot": 180
-    },
-    "C12": {
-      "x": 1500,
-      "y": 1440,
-      "rot": 180
-    },
-    "C13": {
-      "x": 1500,
-      "y": 1420,
-      "rot": 180
-    },
-    "C14": {
-      "x": 1020,
-      "y": 1340,
-      "rot": 270
-    },
-    "C15": {
-      "x": 630,
-      "y": 1075,
-      "rot": 270
-    },
-    "C22": {
-      "x": 410,
-      "y": 920,
-      "rot": 180
-    },
-    "C23": {
-      "x": 1270,
-      "y": 690,
-      "rot": 270
-    },
-    "C16": {
-      "x": 330,
-      "y": 605,
-      "rot": 270
-    },
-    "C17": {
-      "x": 300,
-      "y": 575,
-      "rot": 90
-    },
-    "C18": {
-      "x": 350,
-      "y": 480,
-      "rot": 180
-    },
-    "C19": {
-      "x": 660,
-      "y": 965,
-      "rot": 270
-    },
-    "C20": {
-      "x": 990,
-      "y": 860,
-      "rot": 270
-    },
-    "C21": {
-      "x": 705,
-      "y": 965,
-      "rot": 270
-    },
-    "R1": {
-      "x": 1620,
-      "y": 760,
-      "rot": 270
-    },
-    "R2": {
-      "x": 1680,
-      "y": 695,
-      "rot": 270
-    },
-    "R3": {
-      "x": 1450,
-      "y": 305,
-      "rot": 180
-    },
-    "R4": {
-      "x": 1450,
-      "y": 235,
-      "rot": 180
-    },
-    "R5": {
-      "x": 350,
-      "y": 505,
-      "rot": 0
-    },
-    "R6": {
-      "x": 830,
-      "y": 555,
-      "rot": 0
-    },
-    "R7": {
-      "x": 1510,
-      "y": 1055,
-      "rot": 0
-    },
-    "R8": {
-      "x": 1700,
-      "y": 345,
-      "rot": 270
-    },
-    "R9": {
-      "x": 1700,
-      "y": 275,
-      "rot": 270
-    },
-    "R10": {
-      "x": 1500,
-      "y": 1475,
-      "rot": 180
-    },
-    "R17": {
-      "x": 1090,
-      "y": 1035,
-      "rot": 270
-    },
-    "R21": {
-      "x": 740,
-      "y": 1465,
-      "rot": 270
-    },
-    "R22": {
-      "x": 740,
-      "y": 1425,
-      "rot": 270
-    },
-    "R23": {
-      "x": 575,
-      "y": 1095,
-      "rot": 0
-    },
-    "R11": {
-      "x": 1800,
-      "y": 1405,
-      "rot": 0
-    },
-    "R12": {
-      "x": 1800,
-      "y": 1445,
-      "rot": 0
-    },
-    "R13": {
-      "x": 1720,
-      "y": 1020,
-      "rot": 270
-    },
-    "R14": {
-      "x": 1440,
-      "y": 1340,
-      "rot": 0
-    },
-    "R15": {
-      "x": 275,
-      "y": 85,
-      "rot": 0
-    },
-    "R20": {
-      "x": 615,
-      "y": 85,
-      "rot": 0
-    },
-    "R16": {
-      "x": 1090,
-      "y": 1090,
-      "rot": 270
-    },
-    "R18": {
-      "x": 490,
-      "y": 1035,
-      "rot": 270
-    },
-    "R19": {
-      "x": 260,
-      "y": 985,
-      "rot": 270
-    },
-    "LED1": {
-      "x": 355,
-      "y": 85,
-      "rot": 180
-    },
-    "LED2": {
-      "x": 695,
-      "y": 85,
-      "rot": 180
-    },
-    "Y1": {
-      "x": 400,
-      "y": 570,
-      "rot": 180
-    },
-    "F1": {
-      "x": 305,
-      "y": 1385,
-      "rot": 0
-    },
-    "SW1": {
-      "x": 260,
-      "y": 170,
-      "rot": 0
-    },
-    "SW2": {
-      "x": 480,
-      "y": 170,
-      "rot": 0
-    },
-    "SW3": {
-      "x": 700,
-      "y": 170,
-      "rot": 0
-    },
-    "J_PWR": {
-      "x": 120,
-      "y": 1410,
-      "rot": 180
-    },
-    "J_MOTOR": {
-      "x": 2170,
-      "y": 1405,
-      "rot": 0
-    },
-    "J_CAN1": {
-      "x": 1900,
-      "y": 1020,
-      "rot": 0
-    },
-    "J_CAN2": {
-      "x": 2040,
-      "y": 1020,
-      "rot": 0
-    },
-    "J_LIM1": {
-      "x": 1255,
-      "y": 320,
-      "rot": 180
-    },
-    "J_LIM2": {
-      "x": 1255,
-      "y": 250,
-      "rot": 180
-    },
-    "J_UART": {
-      "x": 1500,
-      "y": 515,
-      "rot": 0
-    },
-    "J_SWD": {
-      "x": 1900,
-      "y": 515,
-      "rot": 0
-    },
-    "OLED1": {
-      "x": 1900,
-      "y": 745,
-      "rot": 0
-    },
-    "U8": {
-      "x": 1400,
-      "y": 735,
-      "rot": 0
-    }
+  {
+   "designator": "U4",
+   "deviceUuid": "397d168fe3af49c4a65d2791e22d52e2",
+   "value": "SN65HVD230QD",
+   "lcsc": "C2864310"
   },
-  "pcbLayout": {
-    "U1": {
-      "x": 1199,
-      "y": 933,
-      "rot": 0,
-      "layer": "top"
-    },
-    "U2": {
-      "x": 734,
-      "y": 1232,
-      "rot": 0,
-      "layer": "top"
-    },
-    "U3": {
-      "x": 1429,
-      "y": 228,
-      "rot": 0,
-      "layer": "top"
-    },
-    "U4": {
-      "x": 1343,
-      "y": 1453,
-      "rot": 0,
-      "layer": "top"
-    },
-    "U5": {
-      "x": 380,
-      "y": 1236,
-      "rot": 0,
-      "layer": "top"
-    },
-    "U6": {
-      "x": 630,
-      "y": 754,
-      "rot": 90,
-      "layer": "top"
-    },
-    "U7": {
-      "x": 858,
-      "y": 736,
-      "rot": 90,
-      "layer": "top"
-    },
-    "Q1": {
-      "x": 427,
-      "y": 354,
-      "rot": 90,
-      "layer": "top"
-    },
-    "D1": {
-      "x": 394,
-      "y": 976,
-      "rot": 0,
-      "layer": "top"
-    },
-    "D2": {
-      "x": 228,
-      "y": 1435,
-      "rot": 90,
-      "layer": "top"
-    },
-    "D3": {
-      "x": 1423,
-      "y": 772,
-      "rot": 90,
-      "layer": "top"
-    },
-    "L1": {
-      "x": 1295,
-      "y": 1209,
-      "rot": 0,
-      "layer": "top"
-    },
-    "C1": {
-      "x": 463,
-      "y": 652,
-      "rot": 90,
-      "layer": "top"
-    },
-    "C2": {
-      "x": 618,
-      "y": 1175,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "C3": {
-      "x": 963,
-      "y": 1030,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "C4": {
-      "x": 1309,
-      "y": 565,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "C5": {
-      "x": 1045,
-      "y": 1181,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "C6": {
-      "x": 1193,
-      "y": 774,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "C7": {
-      "x": 1313,
-      "y": 754,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "C8": {
-      "x": 1429,
-      "y": 766,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "C9": {
-      "x": 1278,
-      "y": 921,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "C10": {
-      "x": 770,
-      "y": 1171,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "C11": {
-      "x": 890,
-      "y": 1169,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "C12": {
-      "x": 817,
-      "y": 1238,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "C13": {
-      "x": 687,
-      "y": 1264,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "C14": {
-      "x": 455,
-      "y": 823,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "C15": {
-      "x": 669,
-      "y": 931,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "C16": {
-      "x": 1077,
-      "y": 620,
-      "rot": 90,
-      "layer": "top"
-    },
-    "C17": {
-      "x": 1191,
-      "y": 431,
-      "rot": 90,
-      "layer": "top"
-    },
-    "C18": {
-      "x": 1154,
-      "y": 976,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "C19": {
-      "x": 1171,
-      "y": 549,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "C20": {
-      "x": 1447,
-      "y": 567,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "C21": {
-      "x": 1169,
-      "y": 626,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "C22": {
-      "x": 549,
-      "y": 969,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "R1": {
-      "x": 900,
-      "y": 490,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "R2": {
-      "x": 949,
-      "y": 317,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "R3": {
-      "x": 600,
-      "y": 720,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "R4": {
-      "x": 600,
-      "y": 585,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "R5": {
-      "x": 1150,
-      "y": 892,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "R6": {
-      "x": 1396,
-      "y": 965,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "R7": {
-      "x": 1242,
-      "y": 1106,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "R8": {
-      "x": 1028,
-      "y": 728,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "R9": {
-      "x": 1047,
-      "y": 589,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "R10": {
-      "x": 969,
-      "y": 1252,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "R11": {
-      "x": 530,
-      "y": 1317,
-      "rot": 90,
-      "layer": "top"
-    },
-    "R12": {
-      "x": 945,
-      "y": 1317,
-      "rot": 90,
-      "layer": "top"
-    },
-    "R13": {
-      "x": 1480,
-      "y": 1354,
-      "rot": 90,
-      "layer": "top"
-    },
-    "R14": {
-      "x": 963,
-      "y": 1104,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "R15": {
-      "x": 1433,
-      "y": 417,
-      "rot": 0,
-      "layer": "top"
-    },
-    "R16": {
-      "x": 555,
-      "y": 1045,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "R17": {
-      "x": 685,
-      "y": 1093,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "R18": {
-      "x": 539,
-      "y": 890,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "R19": {
-      "x": 665,
-      "y": 860,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "R20": {
-      "x": 1419,
-      "y": 488,
-      "rot": 0,
-      "layer": "top"
-    },
-    "R21": {
-      "x": 421,
-      "y": 683,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "R22": {
-      "x": 411,
-      "y": 752,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "R23": {
-      "x": 707,
-      "y": 1018,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "LED1": {
-      "x": 1305,
-      "y": 421,
-      "rot": 0,
-      "layer": "top"
-    },
-    "LED2": {
-      "x": 1362,
-      "y": 352,
-      "rot": 0,
-      "layer": "top"
-    },
-    "Y1": {
-      "x": 1246,
-      "y": 561,
-      "rot": 0,
-      "layer": "top"
-    },
-    "F1": {
-      "x": 299,
-      "y": 748,
-      "rot": 90,
-      "layer": "top"
-    },
-    "SW1": {
-      "x": 722,
-      "y": 195,
-      "rot": 90,
-      "layer": "top"
-    },
-    "SW2": {
-      "x": 935,
-      "y": 193,
-      "rot": 90,
-      "layer": "top"
-    },
-    "SW3": {
-      "x": 1144,
-      "y": 193,
-      "rot": 90,
-      "layer": "top"
-    },
-    "J_PWR": {
-      "x": 189,
-      "y": 1154,
-      "rot": 90,
-      "layer": "top"
-    },
-    "J_MOTOR": {
-      "x": 827,
-      "y": 1472,
-      "rot": 0,
-      "layer": "top"
-    },
-    "J_CAN1": {
-      "x": 1563,
-      "y": 760,
-      "rot": 270,
-      "layer": "top"
-    },
-    "J_CAN2": {
-      "x": 1563,
-      "y": 543,
-      "rot": 270,
-      "layer": "top"
-    },
-    "J_LIM1": {
-      "x": 91,
-      "y": 500,
-      "rot": 270,
-      "layer": "top"
-    },
-    "J_LIM2": {
-      "x": 496,
-      "y": 91,
-      "rot": 0,
-      "layer": "top"
-    },
-    "J_UART": {
-      "x": 1563,
-      "y": 1091,
-      "rot": 270,
-      "layer": "top"
-    },
-    "J_SWD": {
-      "x": 88,
-      "y": 811,
-      "rot": 270,
-      "layer": "top"
-    },
-    "OLED1": {
-      "x": 787,
-      "y": 402,
-      "rot": 0,
-      "layer": "top"
-    },
-    "U8": {
-      "x": 827,
-      "y": 827,
-      "rot": 0,
-      "layer": "bottom"
-    },
-    "C23": {
-      "x": 1006,
-      "y": 821,
-      "rot": 0,
-      "layer": "bottom"
-    }
+  {
+   "designator": "U5",
+   "deviceUuid": "0f70de8269ea435b84f044f376c260f4",
+   "value": "MP1584EN",
+   "lcsc": "C454188"
+  },
+  {
+   "designator": "U6",
+   "deviceUuid": "2320118b40a64aed854c46aef8eefaed",
+   "value": "PC817",
+   "lcsc": "C130469"
+  },
+  {
+   "designator": "U7",
+   "deviceUuid": "2320118b40a64aed854c46aef8eefaed",
+   "value": "PC817",
+   "lcsc": "C130469"
+  },
+  {
+   "designator": "Q1",
+   "deviceUuid": "a8c4b1f1e9ac42c3bad64dc28a01c51f",
+   "value": "AO4407A",
+   "lcsc": "C3019374"
+  },
+  {
+   "designator": "D1",
+   "deviceUuid": "15556046d1184c928fa69d9212cd96cc",
+   "value": "SMBJ28A",
+   "lcsc": "C356769"
+  },
+  {
+   "designator": "D2",
+   "deviceUuid": "8f5432cbd8844407abbc4f3dfc4821ff",
+   "value": "SS34",
+   "lcsc": "C9900023345"
+  },
+  {
+   "designator": "D3",
+   "deviceUuid": "c1cdb0fb9f35445280bd2ff5dbae561e",
+   "value": "PESD1CAN",
+   "lcsc": "C2977575"
+  },
+  {
+   "designator": "L1",
+   "deviceUuid": "70064afff7a24b0ca09f576b54ed848e",
+   "value": "10uH/3A",
+   "lcsc": "C9900015114"
+  },
+  {
+   "designator": "C1",
+   "deviceUuid": "6cd9fde715c94d26991a6335eb7b13ae",
+   "value": "100uF/35V",
+   "lcsc": "C9900110116"
+  },
+  {
+   "designator": "C2",
+   "deviceUuid": "8c1f4a9e9d204b148b36ce719c891bd1",
+   "value": "10uF/25V",
+   "lcsc": "C15850"
+  },
+  {
+   "designator": "C3",
+   "deviceUuid": "8c1f4a9e9d204b148b36ce719c891bd1",
+   "value": "10uF/25V",
+   "lcsc": "C15850"
+  },
+  {
+   "designator": "C4",
+   "deviceUuid": "8c1f4a9e9d204b148b36ce719c891bd1",
+   "value": "10uF/25V",
+   "lcsc": "C15850"
+  },
+  {
+   "designator": "C5",
+   "deviceUuid": "8c1f4a9e9d204b148b36ce719c891bd1",
+   "value": "10uF/25V",
+   "lcsc": "C15850"
+  },
+  {
+   "designator": "C6",
+   "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+   "value": "100nF",
+   "lcsc": "C14663"
+  },
+  {
+   "designator": "C7",
+   "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+   "value": "100nF",
+   "lcsc": "C14663"
+  },
+  {
+   "designator": "C8",
+   "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+   "value": "100nF",
+   "lcsc": "C14663"
+  },
+  {
+   "designator": "C9",
+   "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+   "value": "100nF",
+   "lcsc": "C14663"
+  },
+  {
+   "designator": "C10",
+   "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+   "value": "100nF",
+   "lcsc": "C14663"
+  },
+  {
+   "designator": "C11",
+   "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+   "value": "100nF",
+   "lcsc": "C14663"
+  },
+  {
+   "designator": "C12",
+   "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+   "value": "100nF",
+   "lcsc": "C14663"
+  },
+  {
+   "designator": "C13",
+   "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+   "value": "100nF",
+   "lcsc": "C14663"
+  },
+  {
+   "designator": "C14",
+   "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+   "value": "100nF",
+   "lcsc": "C14663"
+  },
+  {
+   "designator": "C15",
+   "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+   "value": "100nF",
+   "lcsc": "C14663"
+  },
+  {
+   "designator": "C16",
+   "deviceUuid": "ad1b2fdc99ef4ce998dd40fce460c2d4",
+   "value": "22pF",
+   "lcsc": "C1653"
+  },
+  {
+   "designator": "C17",
+   "deviceUuid": "ad1b2fdc99ef4ce998dd40fce460c2d4",
+   "value": "22pF",
+   "lcsc": "C1653"
+  },
+  {
+   "designator": "C18",
+   "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
+   "value": "1uF",
+   "lcsc": "C15849"
+  },
+  {
+   "designator": "C19",
+   "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
+   "value": "1uF",
+   "lcsc": "C15849"
+  },
+  {
+   "designator": "C20",
+   "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
+   "value": "1uF",
+   "lcsc": "C15849"
+  },
+  {
+   "designator": "C21",
+   "deviceUuid": "f4744ff7405a46a48e360c2c6fadeca3",
+   "value": "1uF",
+   "lcsc": "C15849"
+  },
+  {
+   "designator": "C22",
+   "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+   "value": "100nF",
+   "lcsc": "C14663"
+  },
+  {
+   "designator": "R1",
+   "deviceUuid": "0f0661658cdd4f45888ea39caf7e9650",
+   "value": "4.7k",
+   "lcsc": "C23162"
+  },
+  {
+   "designator": "R2",
+   "deviceUuid": "0f0661658cdd4f45888ea39caf7e9650",
+   "value": "4.7k",
+   "lcsc": "C23162"
+  },
+  {
+   "designator": "R3",
+   "deviceUuid": "0f0661658cdd4f45888ea39caf7e9650",
+   "value": "4.7k",
+   "lcsc": "C23162"
+  },
+  {
+   "designator": "R4",
+   "deviceUuid": "0f0661658cdd4f45888ea39caf7e9650",
+   "value": "4.7k",
+   "lcsc": "C23162"
+  },
+  {
+   "designator": "R5",
+   "deviceUuid": "b948db94476e4027ac8953235755ec96",
+   "value": "10k",
+   "lcsc": "C25804"
+  },
+  {
+   "designator": "R6",
+   "deviceUuid": "b948db94476e4027ac8953235755ec96",
+   "value": "10k",
+   "lcsc": "C25804"
+  },
+  {
+   "designator": "R7",
+   "deviceUuid": "b948db94476e4027ac8953235755ec96",
+   "value": "10k",
+   "lcsc": "C25804"
+  },
+  {
+   "designator": "R8",
+   "deviceUuid": "b948db94476e4027ac8953235755ec96",
+   "value": "10k",
+   "lcsc": "C25804"
+  },
+  {
+   "designator": "R9",
+   "deviceUuid": "b948db94476e4027ac8953235755ec96",
+   "value": "10k",
+   "lcsc": "C25804"
+  },
+  {
+   "designator": "R10",
+   "deviceUuid": "b948db94476e4027ac8953235755ec96",
+   "value": "10k",
+   "lcsc": "C25804"
+  },
+  {
+   "designator": "R11",
+   "deviceUuid": "200cee1d797e4e7da9d0277b33dc9d06",
+   "value": "0.1R",
+   "lcsc": "C25334"
+  },
+  {
+   "designator": "R12",
+   "deviceUuid": "200cee1d797e4e7da9d0277b33dc9d06",
+   "value": "0.1R",
+   "lcsc": "C25334"
+  },
+  {
+   "designator": "R13",
+   "deviceUuid": "fae44c5eabf5418c8a536b1b47cce954",
+   "value": "120R",
+   "lcsc": "C365379"
+  },
+  {
+   "designator": "R14",
+   "deviceUuid": "18db11499a04403ba8c98e2f7a687fbc",
+   "value": "1k",
+   "lcsc": "C21190"
+  },
+  {
+   "designator": "R15",
+   "deviceUuid": "18db11499a04403ba8c98e2f7a687fbc",
+   "value": "1k",
+   "lcsc": "C21190"
+  },
+  {
+   "designator": "R16",
+   "deviceUuid": "65b9e16c1311437e8bb18b2d6a073ceb",
+   "value": "51k",
+   "lcsc": "C176148"
+  },
+  {
+   "designator": "R17",
+   "deviceUuid": "b948db94476e4027ac8953235755ec96",
+   "value": "10k",
+   "lcsc": "C25804"
+  },
+  {
+   "designator": "R18",
+   "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+   "value": "100k",
+   "lcsc": "C25803"
+  },
+  {
+   "designator": "R19",
+   "deviceUuid": "40ff282b3d594c33b798d1707d8406cb",
+   "value": "100k",
+   "lcsc": "C25803"
+  },
+  {
+   "designator": "R20",
+   "deviceUuid": "18db11499a04403ba8c98e2f7a687fbc",
+   "value": "1k",
+   "lcsc": "C21190"
+  },
+  {
+   "designator": "R21",
+   "deviceUuid": "b948db94476e4027ac8953235755ec96",
+   "value": "10k",
+   "lcsc": "C25804"
+  },
+  {
+   "designator": "R22",
+   "deviceUuid": "b948db94476e4027ac8953235755ec96",
+   "value": "10k",
+   "lcsc": "C25804"
+  },
+  {
+   "designator": "R23",
+   "deviceUuid": "b948db94476e4027ac8953235755ec96",
+   "value": "10k",
+   "lcsc": "C25804"
+  },
+  {
+   "designator": "LED1",
+   "deviceUuid": "044668f4d8a64015bfbf32f95a0f5c4c",
+   "value": "RED",
+   "lcsc": "C2286"
+  },
+  {
+   "designator": "LED2",
+   "deviceUuid": "044668f4d8a64015bfbf32f95a0f5c4c",
+   "value": "RED",
+   "lcsc": "C2286"
+  },
+  {
+   "designator": "Y1",
+   "deviceUuid": "23019adeff204dd59b9a896c7abe3768",
+   "value": "8MHz",
+   "lcsc": "C9900008189"
+  },
+  {
+   "designator": "F1",
+   "deviceUuid": "940114b907884a5c866dd39d4f1e8ec9",
+   "value": "PTC 3A/30V",
+   "lcsc": "C9900016272"
+  },
+  {
+   "designator": "SW1",
+   "deviceUuid": "9b1d934c3e3a4920af227bab22a915b2",
+   "value": "KEY",
+   "lcsc": "C318884"
+  },
+  {
+   "designator": "SW2",
+   "deviceUuid": "9b1d934c3e3a4920af227bab22a915b2",
+   "value": "KEY",
+   "lcsc": "C318884"
+  },
+  {
+   "designator": "SW3",
+   "deviceUuid": "9b1d934c3e3a4920af227bab22a915b2",
+   "value": "KEY",
+   "lcsc": "C318884"
+  },
+  {
+   "designator": "J_PWR",
+   "deviceUuid": "9dfd39f9c444454897062e667b85a6be",
+   "value": "24V IN",
+   "lcsc": "C9900094659"
+  },
+  {
+   "designator": "J_MOTOR",
+   "deviceUuid": "35bd1c52e873454ea7a5e2a07b04af7c",
+   "value": "MOTOR",
+   "lcsc": "C9900132811"
+  },
+  {
+   "designator": "J_CAN1",
+   "deviceUuid": "413e1ee0270e47adab3cd56aebe55635",
+   "value": "CAN1",
+   "lcsc": "C124375"
+  },
+  {
+   "designator": "J_CAN2",
+   "deviceUuid": "413e1ee0270e47adab3cd56aebe55635",
+   "value": "CAN2",
+   "lcsc": "C124375"
+  },
+  {
+   "designator": "J_LIM1",
+   "deviceUuid": "413e1ee0270e47adab3cd56aebe55635",
+   "value": "LIMIT1",
+   "lcsc": "C124375"
+  },
+  {
+   "designator": "J_LIM2",
+   "deviceUuid": "413e1ee0270e47adab3cd56aebe55635",
+   "value": "LIMIT2",
+   "lcsc": "C124375"
+  },
+  {
+   "designator": "J_UART",
+   "deviceUuid": "03f2d26dc66a4070bdf551926e792598",
+   "value": "UART",
+   "lcsc": "C124378"
+  },
+  {
+   "designator": "J_SWD",
+   "deviceUuid": "03f2d26dc66a4070bdf551926e792598",
+   "value": "SWD",
+   "lcsc": "C124378"
+  },
+  {
+   "designator": "OLED1",
+   "deviceUuid": "03f2d26dc66a4070bdf551926e792598",
+   "value": "0.42\" OLED 4P-2.54 插座",
+   "lcsc": "C124378"
+  },
+  {
+   "designator": "U8",
+   "deviceUuid": "76118a1a02374c23a35737a27a47aa57",
+   "value": "AS5600-ASOM",
+   "lcsc": "C79815"
+  },
+  {
+   "designator": "C23",
+   "deviceUuid": "96b39256cc3f4d80bd3b503deb4f3328",
+   "value": "100nF",
+   "lcsc": "C14663"
   }
+ ],
+ "nets": {
+  "VIN_RAW": [
+   "J_PWR:1",
+   "F1:1"
+  ],
+  "VIN_F": [
+   "F1:2",
+   "D1:2",
+   "Q1:5",
+   "Q1:6",
+   "Q1:7",
+   "Q1:8"
+  ],
+  "24V": [
+   "Q1:1",
+   "Q1:2",
+   "Q1:3",
+   "C1:1",
+   "C2:1",
+   "C5:1",
+   "C14:1",
+   "U5:7",
+   "R18:1",
+   "R21:1",
+   "U2:22",
+   "U2:28",
+   "C13:2",
+   "J_LIM1:1",
+   "J_LIM2:1"
+  ],
+  "Q1_G": [
+   "Q1:4",
+   "R21:2",
+   "R22:1"
+  ],
+  "GND": [
+   "J_PWR:2",
+   "D1:1",
+   "R22:2",
+   "C1:2",
+   "C2:2",
+   "C3:2",
+   "C4:2",
+   "C5:2",
+   "C6:2",
+   "C7:2",
+   "C8:2",
+   "C9:2",
+   "C10:2",
+   "C11:2",
+   "C14:2",
+   "C15:2",
+   "C16:2",
+   "C17:2",
+   "C18:2",
+   "C19:2",
+   "C20:2",
+   "C21:2",
+   "R3:2",
+   "R4:2",
+   "R6:2",
+   "R7:2",
+   "R10:2",
+   "R11:2",
+   "R12:2",
+   "R17:2",
+   "R19:2",
+   "U1:8",
+   "U1:23",
+   "U1:35",
+   "U1:47",
+   "U2:3",
+   "U2:18",
+   "U2:29",
+   "U2:9",
+   "U2:10",
+   "U2:7",
+   "U2:13",
+   "U2:20",
+   "U3:1",
+   "U4:2",
+   "U5:5",
+   "U5:9",
+   "U6:3",
+   "U7:3",
+   "D2:2",
+   "D3:3",
+   "Y1:2",
+   "Y1:4",
+   "LED1:2",
+   "LED2:2",
+   "SW1:3",
+   "SW1:4",
+   "SW2:3",
+   "SW2:4",
+   "SW3:3",
+   "SW3:4",
+   "J_UART:4",
+   "J_SWD:4",
+   "OLED1:1",
+   "U8:GND",
+   "U8:DIR",
+   "C23:2",
+   "U8:PGO"
+  ],
+  "5V": [
+   "L1:2",
+   "C3:1",
+   "C19:1",
+   "C21:1",
+   "U3:3",
+   "R16:1"
+  ],
+  "BUCK_EN": [
+   "U5:2",
+   "R18:2"
+  ],
+  "SW": [
+   "U5:1",
+   "L1:1",
+   "D2:1",
+   "C22:1"
+  ],
+  "BST": [
+   "U5:8",
+   "C22:2"
+  ],
+  "FB": [
+   "U5:4",
+   "R16:2",
+   "R17:1"
+  ],
+  "FREQ": [
+   "U5:6",
+   "R19:1"
+  ],
+  "COMP": [
+   "U5:3",
+   "R23:1"
+  ],
+  "COMP_RC": [
+   "R23:2",
+   "C15:1"
+  ],
+  "3V3": [
+   "U3:2",
+   "U3:4",
+   "C4:1",
+   "C20:1",
+   "C6:1",
+   "C7:1",
+   "C8:1",
+   "C9:1",
+   "U1:1",
+   "U1:9",
+   "U1:24",
+   "U1:36",
+   "U1:48",
+   "U2:15",
+   "U2:17",
+   "C10:1",
+   "R5:1",
+   "R8:1",
+   "R9:1",
+   "R1:1",
+   "R2:1",
+   "U4:3",
+   "J_UART:1",
+   "J_SWD:1",
+   "OLED1:2",
+   "U8:VDD*",
+   "C23:1"
+  ],
+  "NRST": [
+   "U1:7",
+   "R5:2",
+   "C18:1"
+  ],
+  "BOOT0": [
+   "U1:44",
+   "R6:1"
+  ],
+  "OSC_IN": [
+   "U1:5",
+   "Y1:1",
+   "C16:1"
+  ],
+  "OSC_OUT": [
+   "U1:6",
+   "Y1:3",
+   "C17:1"
+  ],
+  "SWDIO": [
+   "U1:34",
+   "J_SWD:2"
+  ],
+  "SWCLK": [
+   "U1:37",
+   "J_SWD:3"
+  ],
+  "MCU_TX": [
+   "U1:30",
+   "J_UART:2"
+  ],
+  "MCU_RX": [
+   "U1:31",
+   "J_UART:3"
+  ],
+  "I2C_SCL": [
+   "U1:42",
+   "R1:2",
+   "OLED1:3",
+   "U8:SCL"
+  ],
+  "I2C_SDA": [
+   "U1:43",
+   "R2:2",
+   "OLED1:4",
+   "U8:SDA"
+  ],
+  "CAN_TX": [
+   "U1:33",
+   "U4:1"
+  ],
+  "CAN_RX": [
+   "U1:32",
+   "U4:4"
+  ],
+  "CAN_RS": [
+   "U4:8",
+   "R7:1"
+  ],
+  "CAN_H": [
+   "U4:7",
+   "R13:1",
+   "D3:1",
+   "J_CAN1:1",
+   "J_CAN2:1"
+  ],
+  "CAN_L": [
+   "U4:6",
+   "R13:2",
+   "D3:2",
+   "J_CAN1:2",
+   "J_CAN2:2"
+  ],
+  "KEY1": [
+   "U1:15",
+   "SW1:1",
+   "SW1:2"
+  ],
+  "KEY2": [
+   "U1:16",
+   "SW2:1",
+   "SW2:2"
+  ],
+  "KEY3": [
+   "U1:17",
+   "SW3:1",
+   "SW3:2"
+  ],
+  "LED1_DRV": [
+   "U1:18",
+   "R15:1"
+  ],
+  "LED1_R": [
+   "R15:2",
+   "LED1:1"
+  ],
+  "LED2_DRV": [
+   "U1:19",
+   "R20:1"
+  ],
+  "LED2_R": [
+   "R20:2",
+   "LED2:1"
+  ],
+  "LIM1_IN": [
+   "J_LIM1:2",
+   "U6:1"
+  ],
+  "LIM1_R": [
+   "U6:2",
+   "R3:1"
+  ],
+  "LIM2_IN": [
+   "J_LIM2:2",
+   "U7:1"
+  ],
+  "LIM2_R": [
+   "U7:2",
+   "R4:1"
+  ],
+  "LIM1_OUT": [
+   "U6:4",
+   "U1:25",
+   "R8:2"
+  ],
+  "LIM2_OUT": [
+   "U7:4",
+   "U1:26",
+   "R9:2"
+  ],
+  "TMC_ENN": [
+   "U1:12",
+   "U2:2",
+   "R10:1"
+  ],
+  "TMC_STEP": [
+   "U1:10",
+   "U2:16"
+  ],
+  "TMC_DIR": [
+   "U1:11",
+   "U2:19"
+  ],
+  "TMC_TX": [
+   "U1:14",
+   "R14:1"
+  ],
+  "TMC_UART": [
+   "R14:2",
+   "U2:14",
+   "U1:13"
+  ],
+  "TMC_BRA": [
+   "U2:23",
+   "R11:1"
+  ],
+  "TMC_BRB": [
+   "U2:27",
+   "R12:1"
+  ],
+  "TMC_5VOUT": [
+   "U2:8",
+   "C11:1"
+  ],
+  "TMC_VCP": [
+   "U2:6",
+   "C13:1"
+  ],
+  "TMC_CPO": [
+   "U2:4",
+   "C12:1"
+  ],
+  "TMC_CPI": [
+   "U2:5",
+   "C12:2"
+  ],
+  "TMC_OA1": [
+   "U2:24",
+   "J_MOTOR:1"
+  ],
+  "TMC_OA2": [
+   "U2:21",
+   "J_MOTOR:2"
+  ],
+  "TMC_OB1": [
+   "U2:26",
+   "J_MOTOR:3"
+  ],
+  "TMC_OB2": [
+   "U2:1",
+   "J_MOTOR:4"
+  ]
+ },
+ "sheet": {
+  "size": "A2",
+  "width": 2338,
+  "height": 1652
+ },
+ "schBlocks": [
+  {
+   "id": "pwr-in",
+   "title": "1. 24V 电源输入与保护",
+   "x": 30,
+   "y": 1220,
+   "w": 1120,
+   "h": 400
+  },
+  {
+   "id": "pwr-conv",
+   "title": "2. 5V 降压 (MP1584) + 3.3V LDO (AMS1117)",
+   "x": 30,
+   "y": 720,
+   "w": 1120,
+   "h": 480
+  },
+  {
+   "id": "mcu",
+   "title": "3. STM32F103C8T6 主控 + 晶振/复位/去耦",
+   "x": 30,
+   "y": 280,
+   "w": 1120,
+   "h": 420
+  },
+  {
+   "id": "hmi",
+   "title": "4. 按键 / LED 指示",
+   "x": 30,
+   "y": 25,
+   "w": 1120,
+   "h": 235
+  },
+  {
+   "id": "tmc",
+   "title": "5. TMC2209 步进驱动 + 电机接口",
+   "x": 1190,
+   "y": 1195,
+   "w": 1120,
+   "h": 425
+  },
+  {
+   "id": "can",
+   "title": "6. CAN 收发 (SN65HVD230) + 双 CAN 接口",
+   "x": 1190,
+   "y": 890,
+   "w": 1120,
+   "h": 285
+  },
+  {
+   "id": "oled",
+   "title": "7. I2C 外设：OLED + AS5600 磁编码器",
+   "x": 1190,
+   "y": 620,
+   "w": 1120,
+   "h": 250
+  },
+  {
+   "id": "dbg",
+   "title": "8. UART / SWD 调试接口",
+   "x": 1190,
+   "y": 445,
+   "w": 1120,
+   "h": 155
+  },
+  {
+   "id": "limit",
+   "title": "9. 限位开关输入（光耦隔离）",
+   "x": 1190,
+   "y": 205,
+   "w": 1120,
+   "h": 220
+  }
+ ],
+ "schLayout": {
+  "U1": {
+   "x": 620,
+   "y": 480,
+   "rot": 0
+  },
+  "U2": {
+   "x": 1620,
+   "y": 1400,
+   "rot": 0
+  },
+  "U3": {
+   "x": 870,
+   "y": 920,
+   "rot": 180
+  },
+  "U4": {
+   "x": 1420,
+   "y": 1020,
+   "rot": 0
+  },
+  "U5": {
+   "x": 380,
+   "y": 1000,
+   "rot": 180
+  },
+  "U6": {
+   "x": 1540,
+   "y": 315,
+   "rot": 0
+  },
+  "U7": {
+   "x": 1540,
+   "y": 245,
+   "rot": 0
+  },
+  "Q1": {
+   "x": 620,
+   "y": 1420,
+   "rot": 180
+  },
+  "D1": {
+   "x": 400,
+   "y": 1355,
+   "rot": 90
+  },
+  "D2": {
+   "x": 445,
+   "y": 900,
+   "rot": 270
+  },
+  "D3": {
+   "x": 2180,
+   "y": 1020,
+   "rot": 270
+  },
+  "L1": {
+   "x": 550,
+   "y": 985,
+   "rot": 0
+  },
+  "C1": {
+   "x": 780,
+   "y": 1340,
+   "rot": 270
+  },
+  "C2": {
+   "x": 860,
+   "y": 1340,
+   "rot": 270
+  },
+  "C3": {
+   "x": 615,
+   "y": 965,
+   "rot": 270
+  },
+  "C4": {
+   "x": 840,
+   "y": 860,
+   "rot": 270
+  },
+  "C5": {
+   "x": 940,
+   "y": 1340,
+   "rot": 270
+  },
+  "C6": {
+   "x": 810,
+   "y": 325,
+   "rot": 270
+  },
+  "C7": {
+   "x": 890,
+   "y": 325,
+   "rot": 270
+  },
+  "C8": {
+   "x": 970,
+   "y": 325,
+   "rot": 270
+  },
+  "C9": {
+   "x": 1050,
+   "y": 325,
+   "rot": 270
+  },
+  "C10": {
+   "x": 1480,
+   "y": 1330,
+   "rot": 180
+  },
+  "C11": {
+   "x": 1500,
+   "y": 1400,
+   "rot": 180
+  },
+  "C12": {
+   "x": 1500,
+   "y": 1440,
+   "rot": 180
+  },
+  "C13": {
+   "x": 1500,
+   "y": 1420,
+   "rot": 180
+  },
+  "C14": {
+   "x": 1020,
+   "y": 1340,
+   "rot": 270
+  },
+  "C15": {
+   "x": 605,
+   "y": 1075,
+   "rot": 270
+  },
+  "C22": {
+   "x": 410,
+   "y": 920,
+   "rot": 180
+  },
+  "C23": {
+   "x": 1270,
+   "y": 690,
+   "rot": 270
+  },
+  "C16": {
+   "x": 330,
+   "y": 605,
+   "rot": 270
+  },
+  "C17": {
+   "x": 300,
+   "y": 575,
+   "rot": 90
+  },
+  "C18": {
+   "x": 350,
+   "y": 480,
+   "rot": 180
+  },
+  "C19": {
+   "x": 660,
+   "y": 965,
+   "rot": 270
+  },
+  "C20": {
+   "x": 910,
+   "y": 860,
+   "rot": 270
+  },
+  "C21": {
+   "x": 705,
+   "y": 965,
+   "rot": 270
+  },
+  "R1": {
+   "x": 1620,
+   "y": 760,
+   "rot": 270
+  },
+  "R2": {
+   "x": 1680,
+   "y": 695,
+   "rot": 270
+  },
+  "R3": {
+   "x": 1450,
+   "y": 305,
+   "rot": 180
+  },
+  "R4": {
+   "x": 1450,
+   "y": 235,
+   "rot": 180
+  },
+  "R5": {
+   "x": 350,
+   "y": 505,
+   "rot": 0
+  },
+  "R6": {
+   "x": 830,
+   "y": 555,
+   "rot": 0
+  },
+  "R7": {
+   "x": 1510,
+   "y": 1055,
+   "rot": 0
+  },
+  "R8": {
+   "x": 1700,
+   "y": 345,
+   "rot": 270
+  },
+  "R9": {
+   "x": 1700,
+   "y": 275,
+   "rot": 270
+  },
+  "R10": {
+   "x": 1500,
+   "y": 1475,
+   "rot": 180
+  },
+  "R17": {
+   "x": 740,
+   "y": 1090,
+   "rot": 270
+  },
+  "R21": {
+   "x": 740,
+   "y": 1465,
+   "rot": 270
+  },
+  "R22": {
+   "x": 740,
+   "y": 1425,
+   "rot": 270
+  },
+  "R23": {
+   "x": 550,
+   "y": 1095,
+   "rot": 0
+  },
+  "R11": {
+   "x": 1800,
+   "y": 1405,
+   "rot": 0
+  },
+  "R12": {
+   "x": 1800,
+   "y": 1445,
+   "rot": 0
+  },
+  "R13": {
+   "x": 1720,
+   "y": 1020,
+   "rot": 270
+  },
+  "R14": {
+   "x": 1440,
+   "y": 1340,
+   "rot": 0
+  },
+  "R15": {
+   "x": 275,
+   "y": 85,
+   "rot": 0
+  },
+  "R20": {
+   "x": 615,
+   "y": 85,
+   "rot": 0
+  },
+  "R16": {
+   "x": 740,
+   "y": 1150,
+   "rot": 270
+  },
+  "R18": {
+   "x": 490,
+   "y": 1035,
+   "rot": 270
+  },
+  "R19": {
+   "x": 260,
+   "y": 985,
+   "rot": 270
+  },
+  "LED1": {
+   "x": 355,
+   "y": 85,
+   "rot": 180
+  },
+  "LED2": {
+   "x": 695,
+   "y": 85,
+   "rot": 180
+  },
+  "Y1": {
+   "x": 400,
+   "y": 570,
+   "rot": 180
+  },
+  "F1": {
+   "x": 305,
+   "y": 1385,
+   "rot": 0
+  },
+  "SW1": {
+   "x": 260,
+   "y": 170,
+   "rot": 0
+  },
+  "SW2": {
+   "x": 480,
+   "y": 170,
+   "rot": 0
+  },
+  "SW3": {
+   "x": 700,
+   "y": 170,
+   "rot": 0
+  },
+  "J_PWR": {
+   "x": 120,
+   "y": 1410,
+   "rot": 180
+  },
+  "J_MOTOR": {
+   "x": 2170,
+   "y": 1405,
+   "rot": 0
+  },
+  "J_CAN1": {
+   "x": 1900,
+   "y": 1020,
+   "rot": 0
+  },
+  "J_CAN2": {
+   "x": 2040,
+   "y": 1020,
+   "rot": 0
+  },
+  "J_LIM1": {
+   "x": 1255,
+   "y": 320,
+   "rot": 180
+  },
+  "J_LIM2": {
+   "x": 1255,
+   "y": 250,
+   "rot": 180
+  },
+  "J_UART": {
+   "x": 1500,
+   "y": 515,
+   "rot": 0
+  },
+  "J_SWD": {
+   "x": 1900,
+   "y": 515,
+   "rot": 0
+  },
+  "OLED1": {
+   "x": 1900,
+   "y": 745,
+   "rot": 0
+  },
+  "U8": {
+   "x": 1400,
+   "y": 735,
+   "rot": 0
+  }
+ },
+ "pcbLayout": {
+  "U1": {
+   "x": 1199,
+   "y": 933,
+   "rot": 0,
+   "layer": "top"
+  },
+  "U2": {
+   "x": 734,
+   "y": 1232,
+   "rot": 0,
+   "layer": "top"
+  },
+  "U3": {
+   "x": 1429,
+   "y": 228,
+   "rot": 0,
+   "layer": "top"
+  },
+  "U4": {
+   "x": 1343,
+   "y": 1453,
+   "rot": 0,
+   "layer": "top"
+  },
+  "U5": {
+   "x": 380,
+   "y": 1236,
+   "rot": 0,
+   "layer": "top"
+  },
+  "U6": {
+   "x": 630,
+   "y": 754,
+   "rot": 90,
+   "layer": "top"
+  },
+  "U7": {
+   "x": 858,
+   "y": 736,
+   "rot": 90,
+   "layer": "top"
+  },
+  "Q1": {
+   "x": 427,
+   "y": 354,
+   "rot": 90,
+   "layer": "top"
+  },
+  "D1": {
+   "x": 394,
+   "y": 976,
+   "rot": 0,
+   "layer": "top"
+  },
+  "D2": {
+   "x": 228,
+   "y": 1435,
+   "rot": 90,
+   "layer": "top"
+  },
+  "D3": {
+   "x": 1423,
+   "y": 772,
+   "rot": 90,
+   "layer": "top"
+  },
+  "L1": {
+   "x": 1295,
+   "y": 1209,
+   "rot": 0,
+   "layer": "top"
+  },
+  "C1": {
+   "x": 463,
+   "y": 652,
+   "rot": 90,
+   "layer": "top"
+  },
+  "C2": {
+   "x": 618,
+   "y": 1175,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "C3": {
+   "x": 963,
+   "y": 1030,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "C4": {
+   "x": 1309,
+   "y": 565,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "C5": {
+   "x": 1045,
+   "y": 1181,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "C6": {
+   "x": 1193,
+   "y": 774,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "C7": {
+   "x": 1313,
+   "y": 754,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "C8": {
+   "x": 1429,
+   "y": 766,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "C9": {
+   "x": 1278,
+   "y": 921,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "C10": {
+   "x": 770,
+   "y": 1171,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "C11": {
+   "x": 890,
+   "y": 1169,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "C12": {
+   "x": 817,
+   "y": 1238,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "C13": {
+   "x": 687,
+   "y": 1264,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "C14": {
+   "x": 455,
+   "y": 823,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "C15": {
+   "x": 669,
+   "y": 931,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "C16": {
+   "x": 1077,
+   "y": 620,
+   "rot": 90,
+   "layer": "top"
+  },
+  "C17": {
+   "x": 1191,
+   "y": 431,
+   "rot": 90,
+   "layer": "top"
+  },
+  "C18": {
+   "x": 1154,
+   "y": 976,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "C19": {
+   "x": 1171,
+   "y": 549,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "C20": {
+   "x": 1447,
+   "y": 567,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "C21": {
+   "x": 1169,
+   "y": 626,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "C22": {
+   "x": 549,
+   "y": 969,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "R1": {
+   "x": 900,
+   "y": 490,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "R2": {
+   "x": 949,
+   "y": 317,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "R3": {
+   "x": 600,
+   "y": 720,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "R4": {
+   "x": 600,
+   "y": 585,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "R5": {
+   "x": 1150,
+   "y": 892,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "R6": {
+   "x": 1396,
+   "y": 965,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "R7": {
+   "x": 1242,
+   "y": 1106,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "R8": {
+   "x": 1028,
+   "y": 728,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "R9": {
+   "x": 1047,
+   "y": 589,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "R10": {
+   "x": 969,
+   "y": 1252,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "R11": {
+   "x": 530,
+   "y": 1317,
+   "rot": 90,
+   "layer": "top"
+  },
+  "R12": {
+   "x": 945,
+   "y": 1317,
+   "rot": 90,
+   "layer": "top"
+  },
+  "R13": {
+   "x": 1480,
+   "y": 1354,
+   "rot": 90,
+   "layer": "top"
+  },
+  "R14": {
+   "x": 963,
+   "y": 1104,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "R15": {
+   "x": 1433,
+   "y": 417,
+   "rot": 0,
+   "layer": "top"
+  },
+  "R16": {
+   "x": 555,
+   "y": 1045,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "R17": {
+   "x": 685,
+   "y": 1093,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "R18": {
+   "x": 539,
+   "y": 890,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "R19": {
+   "x": 665,
+   "y": 860,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "R20": {
+   "x": 1419,
+   "y": 488,
+   "rot": 0,
+   "layer": "top"
+  },
+  "R21": {
+   "x": 421,
+   "y": 683,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "R22": {
+   "x": 411,
+   "y": 752,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "R23": {
+   "x": 707,
+   "y": 1018,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "LED1": {
+   "x": 1305,
+   "y": 421,
+   "rot": 0,
+   "layer": "top"
+  },
+  "LED2": {
+   "x": 1362,
+   "y": 352,
+   "rot": 0,
+   "layer": "top"
+  },
+  "Y1": {
+   "x": 1246,
+   "y": 561,
+   "rot": 0,
+   "layer": "top"
+  },
+  "F1": {
+   "x": 299,
+   "y": 748,
+   "rot": 90,
+   "layer": "top"
+  },
+  "SW1": {
+   "x": 722,
+   "y": 195,
+   "rot": 90,
+   "layer": "top"
+  },
+  "SW2": {
+   "x": 935,
+   "y": 193,
+   "rot": 90,
+   "layer": "top"
+  },
+  "SW3": {
+   "x": 1144,
+   "y": 193,
+   "rot": 90,
+   "layer": "top"
+  },
+  "J_PWR": {
+   "x": 189,
+   "y": 1154,
+   "rot": 90,
+   "layer": "top"
+  },
+  "J_MOTOR": {
+   "x": 827,
+   "y": 1472,
+   "rot": 0,
+   "layer": "top"
+  },
+  "J_CAN1": {
+   "x": 1563,
+   "y": 760,
+   "rot": 270,
+   "layer": "top"
+  },
+  "J_CAN2": {
+   "x": 1563,
+   "y": 543,
+   "rot": 270,
+   "layer": "top"
+  },
+  "J_LIM1": {
+   "x": 91,
+   "y": 500,
+   "rot": 270,
+   "layer": "top"
+  },
+  "J_LIM2": {
+   "x": 496,
+   "y": 91,
+   "rot": 0,
+   "layer": "top"
+  },
+  "J_UART": {
+   "x": 1563,
+   "y": 1091,
+   "rot": 270,
+   "layer": "top"
+  },
+  "J_SWD": {
+   "x": 88,
+   "y": 811,
+   "rot": 270,
+   "layer": "top"
+  },
+  "OLED1": {
+   "x": 787,
+   "y": 402,
+   "rot": 0,
+   "layer": "top"
+  },
+  "U8": {
+   "x": 827,
+   "y": 827,
+   "rot": 0,
+   "layer": "bottom"
+  },
+  "C23": {
+   "x": 1006,
+   "y": 821,
+   "rot": 0,
+   "layer": "bottom"
+  }
+ }
 }
