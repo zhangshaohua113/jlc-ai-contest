@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 // 原理图布局规则检查 —— 只读
 // 规则（来自用户经验）：
-//   BENT_WIRE       导线折弯 > 1 处（七拐八拐）
-//   NETFLAG_FACING  符号朝向未背离导线（算出应有角度，不符即 error 并给目标值）
+//   BENT_WIRE       导线折弯过多（两折 Z 形绕行记 info；无分叉 >=3 折才 warn）
+//   NETFLAG_FACING  符号朝向背离导线：竖线须反向；横线须垂直（GND 朝下/电源朝上，倒置 warn；顺线压线 error）
 //   PORT_AXIS       端口图形未顺着导线方向朝外（横向导线横放、竖向导线竖放）
 //   SYMBOL_DANGLING 符号锚点未落在任何导线端点
-//   DANGLING_WIRE   导线端点没接到任何引脚/符号/其它导线（废线）
+//   DANGLING_WIRE   无网名的导线端点没接到任何引脚/符号/其它导线（废线）
+//   LABELED_STUB    带可见网名的 stub 自由端（跨模块连接，合法，info）
 //   PIN_NOT_WIRED   引脚没有导线经过（已标 No-Connect 的除外）
 //   LABEL_FOLD      网络名标签折叠：压自己导线 / 压别的标签或名字（折返自压）
+//   (GND 符号本身即接地标识，不计入 NO_NAME_NET)
 // skipped 语义：算不出的检查项记入 skipped（附原因），不参与 error/warn 判定，不许假绿
 // 用法：node eda-bridge/scripts/layout_lint.mjs [--save]
 // 退出码：0=无 error，1=有 error，2=环境不通
@@ -166,6 +168,9 @@ function analyze(snap) {
     if (junctions || foldbacks) {
       // 有 T 型分叉点或"原路返回"分叉时，折弯是拓扑结构带来的，不算"七拐八拐"
       add('info', 'BENT_WIRE', `net=${w.net || '(无名)'} 折弯 ${corners} 处，含 ${junctions ? junctions + ' 个分叉点' : ''}${junctions && foldbacks ? ' + ' : ''}${foldbacks ? '原路返回分叉' : ''}（结构性折弯）`);
+    } else if (corners <= 2) {
+      // 2026-12-23 样板修订：两点错位用 Z 形两折绕行是正常走法，不告警
+      add('info', 'BENT_WIRE', `net=${w.net || '(无名)'} 折弯 ${corners} 处（Z 形两折绕行，允许）`);
     } else {
       add('warn', 'BENT_WIRE', `net=${w.net || '(无名)'} 折弯 ${corners} 处（无分叉，属可优化）`);
     }
@@ -219,17 +224,42 @@ function analyze(snap) {
     // 轴向匹配（2026-12-13 用包围盒实测确定，stored rotation → 图形朝向）：
     //   GND  r0=下 r90=右 r180=上 r270=左
     //   电源 r0=上 r90=左 r180=下 r270=右
-    // 规则统一为：图形必须背离导线（导线往哪走，图形就朝反方向）
+    // 2026-12-23 修订（用户 v4.4 样板确认为经验指南）：
+    //   竖线：旗标须朝导线反方向（背离导线），横躺/顺线 = error
+    //   横线：旗标垂直挂最规范（GND 朝下 r0 / 电源朝上 r0）；倒置（GND 朝上/电源朝下）只 warn
+    //         （空间受限时允许）；顺着导线方向伸出 = 压线 error；反向水平伸出 = 允许
     const isGnd = /^(GND|AGND|PGND|DGND)/i.test(s.net);
-    const want = isGnd
-      ? { up: 0, down: 180, left: 90, right: 270 }[dir]
-      : { up: 180, down: 0, left: 270, right: 90 }[dir];
-    if (((s.r % 360) + 360) % 360 !== want) {
-      add('error', 'NETFLAG_FACING', `${s.net}@(${s.x},${s.y}) 导线朝${dir}，符号应 rot=${want}（图形背离导线），实际 rot=${s.r}`);
+    const rNorm = ((s.r % 360) + 360) % 360;
+    const gdir = isGnd
+      ? { 0: 'down', 90: 'right', 180: 'up', 270: 'left' }[rNorm]
+      : { 0: 'up', 90: 'left', 180: 'down', 270: 'right' }[rNorm];
+    if (dir === 'up' || dir === 'down') {
+      const want = isGnd ? { up: 0, down: 180 }[dir] : { up: 180, down: 0 }[dir];
+      if (rNorm !== want) {
+        add('error', 'NETFLAG_FACING', `${s.net}@(${s.x},${s.y}) 竖线朝${dir}，符号应 rot=${want}（图形背离导线），实际 rot=${s.r}`);
+      }
+    } else {
+      if (gdir === dir) {
+        add('error', 'NETFLAG_FACING', `${s.net}@(${s.x},${s.y}) 横线朝${dir}，符号图形却朝${gdir}（顺线压线），应垂直背离导线`);
+      } else if (gdir === 'left' || gdir === 'right') {
+        // 反向水平伸出（横躺）：不压线但不规范，能竖直就竖直
+        const pref = isGnd ? 'down' : 'up';
+        add('warn', 'NETFLAG_FACING', `${s.net}@(${s.x},${s.y}) 横线旗标横躺（图形朝${gdir}）；规范首选竖直朝${pref}`);
+      } else {
+        const pref = isGnd ? 'down' : 'up';
+        const flipped = isGnd ? gdir === 'up' : gdir === 'down';
+        if (flipped) {
+          add('warn', 'NETFLAG_FACING', `${s.net}@(${s.x},${s.y}) 横线挂旗标但图形朝${gdir}（倒置；规范首选朝${pref}，空间受限可保留）`);
+        }
+      }
     }
+    continue;
   }
 
   // 4. 废线：导线端点没接到任何引脚 / 符号 / 其它导线
+  //    带可见网名的自由端 = 跨模块连接用的 stub（读图靠网名对接），合法记 info
+  const labeledWires = new Map();
+  for (const wl of (snap.wireLabels || [])) if (wl && wl.txt && wl.parent) labeledWires.set(wl.parent, wl.txt);
   const pinSet = new Set();
   for (const c of snap.comps) for (const p of c.pins || []) pinSet.add(p.x + ',' + p.y);
   const symSet = new Set(snap.syms.map((s) => s.x + ',' + s.y));
@@ -266,7 +296,11 @@ function analyze(snap) {
       if (segs.some((s) => s.wi !== wi && onSeg(px, py, s))) continue;
       dead.push(key);
     }
-    if (dead.length) add('error', 'DANGLING_WIRE', `net=${w.net || '(无名)'} 端点悬空 ${dead.join(' ')}`);
+    if (dead.length) {
+      const lbl = w.id ? labeledWires.get(w.id) : null;
+      if (lbl) add('info', 'LABELED_STUB', `net=${w.net || lbl} 带网名 stub 端点 ${dead.join(' ')}（跨模块连接，合法）`);
+      else add('error', 'DANGLING_WIRE', `net=${w.net || '(无名)'} 端点悬空 ${dead.join(' ')}`);
+    }
   });
 
   // 5. 引脚是否落在导线端点
@@ -377,7 +411,8 @@ function analyze(snap) {
   const allNets = new Set();
   for (const s of snap.syms) if (s.net) allNets.add(s.net);
   for (const w of snap.wires) if (w.net) allNets.add(w.net);
-  const nameless = [...allNets].filter((n) => !nameShown.has(n) && !/^\$/.test(n));
+  // GND/AGND/PGND 符号本身就是读图标识，不靠文字；不计入"无可见名"
+  const nameless = [...allNets].filter((n) => !nameShown.has(n) && !/^\$/.test(n) && !/^(A|P|D)?GND$/i.test(n));
   if (nameless.length) {
     add('warn', 'NO_NAME_NET', `${nameless.length} 个网络全页没有任何可见名字：${nameless.join(' ')}`);
   }
