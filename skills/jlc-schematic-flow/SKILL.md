@@ -25,7 +25,7 @@ agent_created: true
 
 ## 依据（单一事实来源，先读再动）
 仓库 `jlc-ai-contest`（本机 `D:/嘉立创比赛/jlc-ai-contest`）内：
-- 规范：`docs/原理图绘制规范-实战定稿.md`（§0.1 开图协议 / §0.2 封板协议 / §1–§7 做法坐标 / §8 美化方法论 / §9 优化总账 O1–O44）
+- 规范：`docs/原理图绘制规范-实战定稿.md`（§0.1 开图协议 / §0.2 封板协议 / §1–§7 做法坐标（§7 只列现行 v4.10 坐标）/ §8 美化方法论 / §9.1 优化总账 O1–O44 / **§9.2 被取代·作废画法 S1–S13（禁止照画）**）
 - 流程图：`docs/assets/原理图工作流.svg`
 - 实拍：`eda-bridge/shots/`；设计数据：`eda-bridge/designs/42-sch-wires-a2.json`、`42-stepper.json`（schLayout）
 - 操作坑：规范 §6；临时脚本习惯放 `.workbuddy/tmp/v3/`
@@ -33,13 +33,13 @@ agent_created: true
 ## 强制执行顺序（不许跳步、不许先动工具再读）
 
 1) **接单定界**：先说是哪个模块、范围、不动区。
-2) **读规则**：读规范 §0.1 + 本模块对应 §3.x（电源 §3.2 / 晶振 §3.3 / 驱动右侧 §3.4 / 驱动左侧 §3.5 / 标注 §3.7）+ §8.1 症状表 + §9 里标 🔁 的禁用画法。
+2) **读规则**：读规范 §0.1 + 本模块对应 §3.x（电源 §3.2 / 晶振 §3.3 / 驱动右侧 §3.4 / 驱动左侧 §3.5 / 标注 §3.7）+ §8.1 症状表 + **§9.2 被取代画法（S1–S13，禁止照画）** + §9.1 里标 🔁 的行。
 3) **交预检单**：12 项逐条写 适用/不适用/例外，贴在回复里（模板见 §0.1）。
 4) **量现状**：`node .workbuddy/tmp/v3/dump_snap.mjs` → `snap_now.json` 量 bb/字宽/引脚/合并线；目标数值只用 5 栅格或 10 整数倍。
 5) **改/画**：`dump wires[]` 先查合并长线；删旧建新；`create(pts,'NET')` 新线标签落中点要再 `modify` 到端点；netflag 只能 delete+createNetFlag；改器件勿重复移属性；每批 5~8 个写操作、顺序 await、禁用 setTimeoutTimer；保存 `sch_Document.save()` timeout ≥60000。
 6) **收工门禁**：DRC（仅既有 2 warn ATTRMATCHCODE）/ 网表 57 网 251 脚 issues 0 / `node eda-bridge/scripts/layout_lint.mjs --save`（error 0、warn 不超基线 6）/ 四测 `node schemas/test_board_outline.mjs` 等 37/36/33/38 / 渲染整块+局部特写逐张看遮挡。
 7) **交图**：贴实拍，说清改了哪几处、数字多少、为什么；问一句"这块可以的话我就封板入库"。
-8) **封板归档（用户点头后立即做，不需再问）**：按 §0.2 五件套——写 §3.x 样板、续 §9 总账新行（O45…）、冻结实拍与 JSON 版本（`gen_v4xx.mjs` 重建 + 刷新 schLayout）、写验证数字、commit + 双推（GitHub 失败可 `git -c http.version=HTTP/1.1 push origin master`）+ 进度日志 + 三层记忆。
+8) **封板归档（用户点头后立即做，不需再问）**：按 §0.2 五件套——写 §3.x 样板（旧画法删出正文→抽 §9.2 续 S 行）、续 §9.1 总账新行（O45…）、冻结实拍与 JSON 版本（`gen_v4xx.mjs` 重建 + 刷新 schLayout）、写验证数字、commit + 双推（GitHub 失败可 `git -c http.version=HTTP/1.1 push origin master`）+ 进度日志 + 三层记忆。§7 只保留现行坐标总表。
 
 ## 红线（美观不能换的）
 - 网表逐脚一致（57/251 issues 0）；不新增 DRC/lint 告警（结构必需 OB2 外环与 5 处指定保留除外）。
