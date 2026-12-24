@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 750" width="680" height="750" role="img" aria-labelledby="t d">
+  <title id="t">原理图改图画图工作流（规则驱动 · 单模块闭环）</title>
+  <desc id="d">八步流程：接单定界、读规则、写预检单、量现状定数字、改或画、收工门禁、交图给用户、用户点头后封板归档；用户不点头则回到改或画并只改该模块。</desc>
+  <rect x="0" y="0" width="680" height="750" fill="#ffffff"/>
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+    <text x="340" y="24" text-anchor="middle" font-size="14" font-weight="500" fill="#0f172a">原理图改图 / 画图工作流（规则驱动 · 单模块闭环）</text>
+
+    <!-- step 1 -->
+    <g>
+      <rect x="150" y="44" width="380" height="56" rx="8" fill="#eff4ff" stroke="#8fb0f5" stroke-width="0.5"/>
+      <text x="340" y="65" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#1f2f55">① 接单定界</text>
+      <text x="340" y="84" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#46587a">锁定要改的模块，先圈出不动区</text>
+    </g>
+    <line x1="340" y1="100" x2="340" y2="122" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+    <!-- step 2 -->
+    <g>
+      <rect x="150" y="124" width="380" height="56" rx="8" fill="#eff4ff" stroke="#8fb0f5" stroke-width="0.5"/>
+      <text x="340" y="145" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#1f2f55">② 读规则（不读不动工具）</text>
+      <text x="340" y="164" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#46587a">§8.1 → 模块样板 §3.2–§3.7 → §2/§4 → §5/§6 → §9 禁用画法</text>
+    </g>
+    <line x1="340" y1="180" x2="340" y2="202" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+    <!-- step 3 -->
+    <g>
+      <rect x="150" y="204" width="380" height="56" rx="8" fill="#eff4ff" stroke="#8fb0f5" stroke-width="0.5"/>
+      <text x="340" y="225" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#1f2f55">③ 写预检单（12 项）</text>
+      <text x="340" y="244" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#46587a">逐条写 适用 / 不适用 / 例外 + 理由</text>
+    </g>
+    <line x1="340" y1="260" x2="340" y2="282" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+    <!-- step 4 -->
+    <g>
+      <rect x="150" y="284" width="380" height="56" rx="8" fill="#eff4ff" stroke="#8fb0f5" stroke-width="0.5"/>
+      <text x="340" y="305" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#1f2f55">④ 量现状 · 定数字</text>
+      <text x="340" y="324" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#46587a">快照量 bb / 字宽 / 合并线，目标取 5 栅格或 10 整数倍</text>
+    </g>
+    <line x1="340" y1="340" x2="340" y2="362" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+    <!-- step 5 -->
+    <g>
+      <rect x="150" y="364" width="380" height="56" rx="8" fill="#eff4ff" stroke="#8fb0f5" stroke-width="0.5"/>
+      <text x="340" y="385" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#1f2f55">⑤ 改 / 画</text>
+      <text x="340" y="404" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#46587a">顺序 await，先删后建，守栅格，改完立即 dump 复核</text>
+    </g>
+    <line x1="340" y1="420" x2="340" y2="442" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+    <!-- step 6 -->
+    <g>
+      <rect x="150" y="444" width="380" height="56" rx="8" fill="#eff4ff" stroke="#8fb0f5" stroke-width="0.5"/>
+      <text x="340" y="465" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#1f2f55">⑥ 收工门禁</text>
+      <text x="340" y="484" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#46587a">DRC 2warn · 网表 57/251 · lint 0/6/51 · 四测 · 实拍</text>
+    </g>
+    <line x1="340" y1="500" x2="340" y2="522" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+    <!-- step 7 -->
+    <g>
+      <rect x="150" y="524" width="380" height="56" rx="8" fill="#eff4ff" stroke="#8fb0f5" stroke-width="0.5"/>
+      <text x="340" y="545" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#1f2f55">⑦ 交图给用户验收</text>
+      <text x="340" y="564" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#46587a">贴实拍 + 说清改了哪几处、数字多少、为什么</text>
+    </g>
+    <line x1="340" y1="580" x2="340" y2="602" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+    <!-- decision -->
+    <g>
+      <rect x="220" y="604" width="240" height="44" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.5"/>
+      <text x="340" y="626" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0f172a">用户：这一块可以了？</text>
+    </g>
+
+    <!-- yes arrow -->
+    <line x1="340" y1="648" x2="340" y2="672" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+    <text x="350" y="663" dominant-baseline="central" font-size="12" fill="#14532d">是</text>
+
+    <!-- no return -->
+    <polyline points="460,626 600,626 600,392 532,392" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowhead)"/>
+    <text x="594" y="354" text-anchor="end" font-size="12" fill="#b45309">否 → 按 §8.1 只改该模块，再交图</text>
+
+    <!-- step 8 -->
+    <g>
+      <rect x="150" y="674" width="380" height="56" rx="8" fill="#ecfbf2" stroke="#6fcf9a" stroke-width="0.5"/>
+      <text x="340" y="695" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#14532d">⑧ 封板归档</text>
+      <text x="340" y="714" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#22633f">入 §3.x 样板 · 续 §9 总账 · 冻结 JSON+实拍 · 提交推送</text>
+    </g>
+  </g>
+</svg>
